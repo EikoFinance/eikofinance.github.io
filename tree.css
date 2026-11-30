@@ -1,0 +1,263 @@
+/* =========================================================
+   EIKO FINANCE - LES SIX BOUTONS DE L'ACCUEIL
+   Cinq chemins de leçons et un bloc Outils, sur deux lignes de trois.
+   Chaque bouton affiche, juste en dessous, la liste de ses leçons ou de ses outils.
+   ========================================================= */
+
+.tree {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 3rem 5% 4rem;
+    text-align: center;
+    scroll-margin-top: 80px;
+}
+.tree h2 {
+    font-family: var(--font-title);
+    font-size: 1.6rem;
+    letter-spacing: 0.03em;
+    color: var(--primary-blue);
+    margin-bottom: 0.5rem;
+}
+.tree .tree-lead { color: var(--text-muted); margin-bottom: 2rem; }
+
+/* ---------- Les six boutons : deux lignes de trois ---------- */
+.roots {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    max-width: none;
+    margin: 0 auto;
+}
+
+.root {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    font: inherit;
+    cursor: pointer;
+    padding: 1.3rem 1rem 1.1rem;
+    /* gris légèrement glossy : dégradé défini dans style.css (--grad-gloss, --grad-card) */
+    background: var(--grad-gloss), var(--grad-card);
+    color: var(--primary-blue);
+    border: 1px solid #D9DEE5;
+    border-top: 4px solid var(--gold-accent);
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.25s ease, opacity 0.25s ease;
+}
+.root-title {
+    display: block;
+    font-family: var(--font-title);
+    font-size: 1.35rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+}
+.root small {
+    display: block;
+    margin-top: 0.45rem;
+    font-size: 0.85rem;
+    line-height: 1.4;
+    color: var(--text-on-grey);
+}
+.root:hover { transform: translateY(-3px) scale(1.03); box-shadow: 0 12px 24px rgba(16, 42, 86, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.9); }
+.root:focus-visible { outline: 2px solid var(--gold-accent); outline-offset: 3px; }
+.root[aria-expanded="true"] { background: var(--primary-blue); border-color: var(--primary-blue); border-top-color: var(--gold-bright); transform: none; }
+.root[aria-expanded="true"] .root-title { color: #FFFFFF; }
+.root[aria-expanded="true"] small { color: #C9D3E6; }
+.tree.has-open .root[aria-expanded="false"] { opacity: 0.6; }
+.tree.has-open .root[aria-expanded="false"]:hover { opacity: 1; }
+
+/* ---------- Les leçons (ou les outils) du bloc choisi ---------- */
+.branch { padding-top: 1.8rem; }
+.branch[hidden] { display: none; }
+
+.leaves {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(var(--cols, 4), 1fr);
+    grid-auto-rows: 1fr;   /* tous les blocs ont la hauteur du plus grand */
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+}
+.leaf {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 6.2rem;
+    padding: 1.1rem 1.1rem 1rem;
+    background: var(--grad-gloss), var(--grad-card);
+    border: 1px solid #E1E6ED;
+    border-top: 3px solid var(--gold-accent);
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.leaf h3 { font-family: var(--font-title); font-size: 1.05rem; line-height: 1.3; margin: 0; }
+.leaf h3 a { color: var(--primary-blue); text-decoration: none; }
+/* toute la carte est cliquable */
+.leaf h3 a::after { content: ""; position: absolute; inset: 0; }
+.leaf p { font-size: 0.9rem; line-height: 1.5; color: var(--text-on-grey); }
+.leaf:hover { transform: translateY(-3px) scale(1.03); box-shadow: 0 12px 24px rgba(16, 42, 86, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.9); }
+.leaf:hover h3 a { color: var(--gold-accent); }
+
+.leaf-sub { position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.8rem; }
+.leaf-sub a {
+    padding: 0.2rem 0.6rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--primary-blue);
+    text-decoration: none;
+    background: var(--bg-subtle);
+    border: 1px solid #D9DEE5;
+    border-radius: 999px;
+}
+.leaf-sub a:hover { background: var(--primary-blue); color: #FFFFFF; border-color: var(--primary-blue); }
+
+/* ---------- Reflet diffus qui traverse le bloc au survol ---------- */
+/* Un voile blanc incliné et flou passe une fois de gauche à droite, derrière le texte. */
+.root::before,
+.leaf::before {
+    content: "";
+    position: absolute;
+    top: -25%;
+    bottom: -25%;
+    left: 0;
+    width: 55%;
+    z-index: -1;                               /* au-dessus du fond, sous le texte */
+    pointer-events: none;
+    opacity: 0;
+    background: linear-gradient(100deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.70) 50%, rgba(255, 255, 255, 0) 100%);
+    filter: blur(6px);
+    transform: translateX(-140%) skewX(-18deg);
+}
+.root:hover::before,
+.root:focus-visible::before,
+.leaf:hover::before {
+    opacity: 1;
+    animation: eiko-reflet 1s ease-out;
+}
+@keyframes eiko-reflet {
+    from { transform: translateX(-140%) skewX(-18deg); }
+    to   { transform: translateX(270%)  skewX(-18deg); }
+}
+/* Sur un bouton ouvert (fond bleu), le reflet est plus discret */
+.root[aria-expanded="true"]::before { background: linear-gradient(100deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.28) 50%, rgba(255, 255, 255, 0) 100%); }
+
+/* Respect du réglage « réduire les animations » */
+@media (prefers-reduced-motion: reduce) {
+    .root, .leaf { transition: none; }
+    .root:hover, .leaf:hover { transform: none; }
+    .root::before, .leaf::before { display: none; }
+}
+
+/* ---------- Tablette : deux colonnes de blocs ---------- */
+@media (max-width: 1000px) { .leaves { grid-template-columns: repeat(2, 1fr); } }
+
+/* ---------- Mobile : deux colonnes, trois lignes ---------- */
+@media (max-width: 760px) {
+    .tree { padding: 2rem 1rem 3rem; }
+    .roots { grid-template-columns: 1fr 1fr; gap: 0.7rem; }
+    .root { padding: 1rem 0.6rem 0.9rem; }
+    .root-title { font-size: 1.1rem; }
+    .root small { font-size: 0.78rem; }
+    .branch { padding-top: 1.2rem; }
+    .leaves { grid-template-columns: 1fr; gap: 0.8rem; }
+}
+
+/* =========================================================
+   ANIMATIONS : évaporation en particules, recentrage du bloc choisi,
+   bouton « Retour », apparition des sous-blocs (voir buildTree dans js/site.js)
+   ========================================================= */
+
+/* Canvas plein écran où se dessinent les particules (fonction evaporate) */
+.evap-canvas { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 900; }
+
+/* Blocs écartés : invisibles, leur place est gardée jusqu'au recentrage */
+.root.is-gone,
+.leaf.is-gone { visibility: hidden; }
+
+/* ---------- Bloc choisi : centré, bouton « Retour » à sa gauche ---------- */
+.roots.is-focus { grid-template-columns: 1fr minmax(0, 340px) 1fr; align-items: center; }
+.roots.is-focus .root:not(.is-picked) { display: none; }
+.roots.is-focus .root.is-picked { grid-column: 2; grid-row: 1; }
+.roots.is-focus .back-btn { grid-column: 1; grid-row: 1; justify-self: end; }
+
+.leaves.is-focus { grid-template-columns: 1fr minmax(0, 320px) 1fr; align-items: center; }
+.leaves.is-focus > .leaf:not(.is-picked) { display: none; }
+.leaves.is-focus > .leaf.is-picked { grid-column: 2; grid-row: 1; }
+.leaves.is-focus > .back-li { grid-column: 1; grid-row: 1; justify-self: end; }
+
+/* Une leçon choisie prend le même habillage bleu qu'un chemin ouvert */
+.leaf.is-picked { background: var(--primary-blue); border-color: var(--primary-blue); border-top-color: var(--gold-bright); }
+.leaf.is-picked h3 a,
+.leaf.is-picked:hover h3 a { color: #FFFFFF; }
+.leaf.is-picked:hover { transform: none; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04); }
+.leaf.is-picked .leaf-sub { display: none; }
+.leaf-main { border-top-color: var(--primary-blue); }
+.sub-branch { padding-top: 1.8rem; }
+.sub-branch[hidden] { display: none; }
+
+/* ---------- Bouton « Retour » ---------- */
+.back-btn {
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+    padding: 0.6rem 1.1rem;
+    color: var(--primary-blue);
+    background: #FFFFFF;
+    border: 1.5px solid var(--gold-accent);
+    border-radius: 999px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+    transition: background 0.25s ease, color 0.25s ease, transform 0.25s ease;
+}
+.back-btn:hover { background: var(--primary-blue); color: #FFFFFF; transform: translateX(-3px); }
+.back-btn:focus-visible { outline: 2px solid var(--gold-accent); outline-offset: 3px; }
+.back-btn[hidden],
+.back-li[hidden] { display: none; }
+.back-li { list-style: none; }
+.back-btn.back-in { animation: eiko-back-in 0.5s 0.3s cubic-bezier(0.22, 1, 0.36, 1) backwards; }
+@keyframes eiko-back-in {
+    from { opacity: 0; transform: translateX(28px); }
+    to   { opacity: 1; transform: none; }
+}
+
+/* ---------- Apparition des blocs, l'un après l'autre ---------- */
+.branch.reveal .leaf,
+.pop-in {
+    animation: eiko-pop 0.55s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    animation-delay: calc(var(--i, 0) * 70ms);
+}
+@keyframes eiko-pop {
+    from { opacity: 0; transform: translateY(14px) scale(0.96); }
+    to   { opacity: 1; transform: none; }
+}
+.branch.is-leaving,
+.sub-branch.is-leaving { animation: eiko-fade-out 0.22s ease forwards; }
+@keyframes eiko-fade-out { to { opacity: 0; transform: translateY(8px); } }
+
+/* ---------- Mobile : le bouton « Retour » passe au-dessus du bloc choisi ---------- */
+@media (max-width: 760px) {
+    .roots.is-focus,
+    .leaves.is-focus { grid-template-columns: minmax(0, 1fr); justify-items: center; row-gap: 0.8rem; }
+    .roots.is-focus .back-btn,
+    .leaves.is-focus > .back-li { grid-column: 1; grid-row: 1; justify-self: start; }
+    .roots.is-focus .root.is-picked,
+    .leaves.is-focus > .leaf.is-picked { grid-column: 1; grid-row: 2; width: min(100%, 340px); }
+}
+
+/* Réglage « réduire les animations » : tout apparaît sans mouvement */
+@media (prefers-reduced-motion: reduce) {
+    .branch.reveal .leaf, .pop-in, .back-btn.back-in,
+    .branch.is-leaving, .sub-branch.is-leaving { animation: none; }
+    .evap-canvas { display: none; }
+}
