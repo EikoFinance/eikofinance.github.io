@@ -8,6 +8,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="preload" as="image" href="images/logoeiko.jpg" fetchpriority="high">
+    <link rel="preload" as="image" href="images/scene-accueil.webp" type="image/webp">
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/menu.css">
     <link rel="stylesheet" href="css/art.css">
@@ -64,7 +66,7 @@
 
     <!-- Écran d'accueil (splash) -->
     <div class="splash-screen">
-        <img src="images/logoeiko.jpg" alt="Eiko Finance Logo" class="splash-logo" onerror="this.src='images/logoeiko.jpg';">
+        <img src="images/logoeiko.jpg" alt="Eiko Finance Logo" class="splash-logo" fetchpriority="high" onerror="this.src='images/logoeiko.jpg';">
     </div>
 
     <header>
