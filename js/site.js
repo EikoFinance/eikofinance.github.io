@@ -607,7 +607,19 @@
 
   function evaporate(els) {
     if (REDUCED || !els.length || !document.body.animate) return;
+    /* Pendant l'effet, les animations de fond des bandeaux sont figées pour libérer la carte graphique */
+    document.body.classList.add('evaporating');
+    setTimeout(function () { document.body.classList.remove('evaporating'); }, 2100);
     if (!evaporateGL(els)) evaporate2d(els);
+  }
+
+  /* Les bandeaux animés (classe .scene) ne tournent que lorsqu'ils sont visibles à l'écran */
+  function pauseScenesOffscreen() {
+    if (!('IntersectionObserver' in window)) return;
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { en.target.classList.toggle('scene-off', !en.isIntersecting); });
+    }, { rootMargin: '80px' });
+    document.querySelectorAll('.scene').forEach(function (el) { io.observe(el); });
   }
 
   /* Fait glisser un élément depuis son ancienne position jusqu'à la nouvelle (technique « FLIP ») */
@@ -939,6 +951,7 @@
   function init() {
     buildNav();
     buildTree();
+    pauseScenesOffscreen();
     buildTools();
     injectStyles();
     addSources();   /* d'abord les sources, puis l'avertissement tout en bas */
