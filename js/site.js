@@ -337,8 +337,9 @@
   /* ---------- Animations de l'arbre : évaporation en particules, recentrage, bouton retour ---------- */
   var REDUCED = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
-  /* Les blocs écartés se dissolvent en particules grises, dessinées sur un canvas plein écran.
-     Réglages : STEP (finesse de la grille), 9000 (nombre maximal de particules), durées dans « d » et « dur ». */
+  /* Les blocs écartés se dissolvent en fines particules rondes, dessinées sur un canvas plein écran.
+     Réglages : STEP (finesse de la grille : plus petit = plus de particules), MAX (plafond de particules),
+     RADIUS (taille de départ, en part de STEP), et « d » / « dur » (départ en vague, durée de vie). */
   function evaporate(els) {
     if (REDUCED || !els.length || !document.body.animate) return;
     var dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -356,8 +357,29 @@
       return r;
     }).filter(function (r) { return r.width > 0 && r.bottom > 0 && r.top < H; });
     if (!rects.length) return;
+    var small = W < 760;
+    var MAX = small ? 12000 : 24000;
     var area = rects.reduce(function (s, r) { return s + r.width * r.height; }, 0);
-    var STEP = Math.max(W < 760 ? 6 : 5, Math.sqrt(area / 9000));
+    var STEP = Math.max(small ? 4 : 3, Math.sqrt(area / MAX));
+    var RADIUS = 0.85;
+
+    /* Une pastille ronde pré-dessinée par teinte : bien plus rapide que de tracer chaque cercle */
+    var sprites = {};
+    function sprite(c) {
+      var key = Math.round(c[0] / 5) + ',' + Math.round(c[1] / 5) + ',' + Math.round(c[2] / 5);
+      if (!sprites[key]) {
+        var s = document.createElement('canvas');
+        s.width = s.height = 24;
+        var g = s.getContext('2d');
+        g.fillStyle = 'rgb(' + Math.round(c[0]) + ',' + Math.round(c[1]) + ',' + Math.round(c[2]) + ')';
+        g.beginPath();
+        g.arc(12, 12, 11.5, 0, Math.PI * 2);
+        g.fill();
+        sprites[key] = s;
+      }
+      return sprites[key];
+    }
+
     var parts = [];
     rects.forEach(function (r) {
       for (var y = r.top; y < r.bottom; y += STEP) {
@@ -367,8 +389,10 @@
           var c = (y - r.top < 4) ? r.rim                                 /* liseré du haut */
                                   : [228 - 37 * k, 232 - 34 * k, 237 - 29 * k]; /* dégradé gris du bloc */
           parts.push({
-            x: x, y: y, s: STEP + 0.5,
-            col: 'rgb(' + Math.round(c[0]) + ',' + Math.round(c[1]) + ',' + Math.round(c[2]) + ')',
+            x: x + STEP / 2 + (Math.random() - 0.5) * STEP * 0.6,
+            y: y + STEP / 2 + (Math.random() - 0.5) * STEP * 0.6,
+            img: sprite(c),
+            r: STEP * RADIUS * (0.7 + Math.random() * 0.6),
             vx: (Math.random() - 0.35) * 0.035,
             vy: -(0.035 + Math.random() * 0.10),
             ph: Math.random() * 6.28,
@@ -384,19 +408,18 @@
       var t = now - t0, alive = false;
       ctx.clearRect(0, 0, W, H);
       for (var i = 0; i < parts.length; i++) {
-        var p = parts[i], e = t - p.d, x = p.x, y = p.y, s = p.s, a = 1;
+        var p = parts[i], e = t - p.d, x = p.x, y = p.y, r = p.r, a = 1;
         if (e > 0) {
           if (e >= p.dur) continue;
           var q = e / p.dur;
           x += p.vx * e + Math.sin(p.ph + e * 0.006) * 4 * q;
           y += p.vy * e * (1 + q);
           a = Math.pow(1 - q, 1.4);
-          s *= 1 - 0.65 * q;
+          r *= 1 - 0.75 * q;
         }
         alive = true;
         ctx.globalAlpha = a;
-        ctx.fillStyle = p.col;
-        ctx.fillRect(x, y, s, s);
+        ctx.drawImage(p.img, x - r, y - r, r * 2, r * 2);
       }
       if (alive) requestAnimationFrame(frame); else cv.remove();
     })(t0);
