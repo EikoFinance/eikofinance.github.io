@@ -337,12 +337,13 @@
   /* ---------- Animations de l'arbre : évaporation en particules, recentrage, bouton retour ---------- */
   var REDUCED = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
+  /* Repli sans WebGL : même effet dessiné par le processeur (plus lourd, donc moins de particules). */
   /* Les blocs écartés se dissolvent en fines particules rondes, dessinées sur un canvas.
      Réglages : STEP (finesse de la grille : plus petit = plus de particules), MAX (plafond de particules),
      RADIUS (taille de départ, en part de STEP), et « d » / « dur » (départ en vague, durée de vie).
      Pour rester fluide : le canvas ne couvre que la zone utile, les particules mortes sont retirées,
      et si l'écran peine, le nombre de particules est réduit automatiquement en cours d'animation. */
-  function evaporate(els) {
+  function evaporate2d(els) {
     if (REDUCED || !els.length || !document.body.animate) return;
     var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
     var W = window.innerWidth, H = window.innerHeight;
@@ -454,6 +455,159 @@
       }
       if (alive) requestAnimationFrame(frame); else cv.remove();
     })(t0);
+  }
+
+  /* ---------- Évaporation sur la carte graphique (WebGL) ----------
+     Toutes les particules sont animées par le GPU : le navigateur ne calcule plus rien image par image,
+     ce qui reste fluide même avec des dizaines de milliers de particules fines et rondes.
+     Réglages : MAX (plafond de particules), STEP (finesse de la grille), RADIUS (taille de départ, en part de STEP),
+     « d » et « dur » (départ en vague, durée de vie). Si WebGL n'est pas disponible, on retombe sur evaporate2d. */
+  var EVAP_VS =
+    'attribute vec2 aPos; attribute vec2 aVel; attribute vec4 aMisc; attribute vec3 aCol;' +
+    'uniform float uT; uniform vec2 uRes; uniform float uDpr;' +
+    'varying float vA; varying vec3 vCol;' +
+    'void main() {' +
+    '  float e = uT - aMisc.y; vec2 p = aPos; float a = 1.0; float r = aMisc.w;' +
+    '  if (e > 0.0) {' +
+    '    float q = e / aMisc.z;' +
+    '    if (q >= 1.0) { gl_Position = vec4(2.0, 2.0, 0.0, 1.0); gl_PointSize = 0.0; vA = 0.0; vCol = aCol; return; }' +
+    '    p.x += aVel.x * e + sin(aMisc.x + e * 0.006) * 4.0 * q;' +
+    '    p.y += aVel.y * e * (1.0 + q);' +
+    '    a = pow(1.0 - q, 1.4);' +
+    '    r *= 1.0 - 0.75 * q;' +
+    '  }' +
+    '  gl_Position = vec4(p.x / uRes.x * 2.0 - 1.0, 1.0 - p.y / uRes.y * 2.0, 0.0, 1.0);' +
+    '  gl_PointSize = max(r * 2.0 * uDpr, 1.0);' +
+    '  vA = a; vCol = aCol;' +
+    '}';
+  var EVAP_FS =
+    'precision mediump float;' +
+    'varying float vA; varying vec3 vCol;' +
+    'void main() {' +
+    '  float d = length(gl_PointCoord - 0.5);' +
+    '  float m = 1.0 - smoothstep(0.40, 0.50, d);' +
+    '  if (m <= 0.0) discard;' +
+    '  float al = vA * m;' +
+    '  gl_FragColor = vec4(vCol * al, al);' +
+    '}';
+
+  function evaporateGL(els) {
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var W = window.innerWidth, H = window.innerHeight;
+    var rects = els.map(function (el) {
+      var r = el.getBoundingClientRect();
+      r.rim = el.classList.contains('leaf') ? [201, 122, 68] : [197, 160, 89]; /* cuivre (sous-blocs) ou or (six blocs) */
+      return r;
+    }).filter(function (r) { return r.width > 0 && r.bottom > 0 && r.top < H; });
+    if (!rects.length) return true;
+
+    /* Zone utile : les blocs, plus la hauteur sur laquelle les particules s'envolent */
+    var bx = Math.max(0, Math.min.apply(null, rects.map(function (r) { return r.left; })) - 50);
+    var by = Math.max(0, Math.min.apply(null, rects.map(function (r) { return r.top; })) - 450);
+    var bx1 = Math.min(W, Math.max.apply(null, rects.map(function (r) { return r.right; })) + 50);
+    var by1 = Math.min(H, Math.max.apply(null, rects.map(function (r) { return r.bottom; })) + 30);
+    var bw = bx1 - bx, bh = by1 - by;
+    if (bw <= 0 || bh <= 0) return true;
+
+    var cv = document.createElement('canvas');
+    cv.className = 'evap-canvas';
+    cv.width = Math.round(bw * dpr);
+    cv.height = Math.round(bh * dpr);
+    cv.style.inset = 'auto';
+    cv.style.left = bx + 'px';
+    cv.style.top = by + 'px';
+    cv.style.width = bw + 'px';
+    cv.style.height = bh + 'px';
+    var gl = null;
+    try {
+      gl = cv.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: false, depth: false, stencil: false }) ||
+           cv.getContext('experimental-webgl');
+    } catch (err) { gl = null; }
+    if (!gl) return false;
+
+    function shader(type, src) {
+      var s = gl.createShader(type);
+      gl.shaderSource(s, src);
+      gl.compileShader(s);
+      return gl.getShaderParameter(s, gl.COMPILE_STATUS) ? s : null;
+    }
+    var vs = shader(gl.VERTEX_SHADER, EVAP_VS), fs = shader(gl.FRAGMENT_SHADER, EVAP_FS);
+    if (!vs || !fs) return false;
+    var prog = gl.createProgram();
+    gl.attachShader(prog, vs);
+    gl.attachShader(prog, fs);
+    gl.linkProgram(prog);
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return false;
+
+    var small = W < 760;
+    var MAX = small ? 16000 : 24000;
+    var area = rects.reduce(function (s, r) { return s + r.width * r.height; }, 0);
+    var STEP = Math.max(small ? 3.5 : 3, Math.sqrt(area / MAX));
+    var RADIUS = 0.85;
+    var FLOATS = 11;
+    var data = [];
+    var maxEnd = 0;
+    rects.forEach(function (r) {
+      for (var y = r.top; y < r.bottom; y += STEP) {
+        for (var x = r.left; x < r.right; x += STEP) {
+          var u = (x - r.left) / r.width, v = (y - r.top) / r.height;
+          var k = Math.min(1, Math.max(0, 0.45 * u + 0.55 * v + (Math.random() - 0.5) * 0.25));
+          var c = (y - r.top < 4) ? r.rim                                 /* liseré du haut */
+                                  : [228 - 37 * k, 232 - 34 * k, 237 - 29 * k]; /* dégradé gris du bloc */
+          var d = u * 260 + Math.random() * 170;      /* départ en vague, de gauche à droite */
+          var dur = 800 + Math.random() * 700;
+          if (d + dur > maxEnd) maxEnd = d + dur;
+          data.push(
+            x + STEP / 2 + (Math.random() - 0.5) * STEP * 0.6 - bx,
+            y + STEP / 2 + (Math.random() - 0.5) * STEP * 0.6 - by,
+            (Math.random() - 0.35) * 0.035,
+            -(0.035 + Math.random() * 0.10),
+            Math.random() * 6.28, d, dur, STEP * RADIUS * (0.7 + Math.random() * 0.6),
+            c[0] / 255, c[1] / 255, c[2] / 255
+          );
+        }
+      }
+    });
+    var count = data.length / FLOATS;
+
+    var buf = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(data), gl.STATIC_DRAW);
+    gl.useProgram(prog);
+    var stride = FLOATS * 4;
+    [['aPos', 2, 0], ['aVel', 2, 8], ['aMisc', 4, 16], ['aCol', 3, 32]].forEach(function (a) {
+      var loc = gl.getAttribLocation(prog, a[0]);
+      gl.enableVertexAttribArray(loc);
+      gl.vertexAttribPointer(loc, a[1], gl.FLOAT, false, stride, a[2]);
+    });
+    var uT = gl.getUniformLocation(prog, 'uT');
+    gl.uniform2f(gl.getUniformLocation(prog, 'uRes'), bw, bh);
+    gl.uniform1f(gl.getUniformLocation(prog, 'uDpr'), dpr);
+    gl.viewport(0, 0, cv.width, cv.height);
+    gl.enable(gl.BLEND);
+    gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+    gl.clearColor(0, 0, 0, 0);
+
+    document.body.appendChild(cv);
+    var t0 = performance.now();
+    (function frame(now) {
+      var t = now - t0;
+      gl.clear(gl.COLOR_BUFFER_BIT);
+      gl.uniform1f(uT, t);
+      gl.drawArrays(gl.POINTS, 0, count);
+      if (t < maxEnd + 50) requestAnimationFrame(frame);
+      else {
+        var lose = gl.getExtension('WEBGL_lose_context');
+        if (lose) lose.loseContext();
+        cv.remove();
+      }
+    })(t0);
+    return true;
+  }
+
+  function evaporate(els) {
+    if (REDUCED || !els.length || !document.body.animate) return;
+    if (!evaporateGL(els)) evaporate2d(els);
   }
 
   /* Fait glisser un élément depuis son ancienne position jusqu'à la nouvelle (technique « FLIP ») */
