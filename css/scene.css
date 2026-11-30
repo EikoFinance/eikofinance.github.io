@@ -261,3 +261,18 @@
 @media (prefers-reduced-motion: reduce) {
     .scene::before, .scene::after { animation: none !important; }
 }
+
+/* =========================================================
+   PERFORMANCE : garder le GPU pour ce que l'on regarde
+   ========================================================= */
+/* Chaque bandeau reste sur sa propre couche : son animation n'oblige pas la page à être redessinée */
+.scene { contain: paint; }
+.scene::before { backface-visibility: hidden; }
+.cycles-canvas { will-change: transform; }
+
+/* Les animations d'un bandeau sont mises en pause quand il n'est pas visible à l'écran
+   (classe posée par js/site.js), et pendant l'évaporation des blocs de l'accueil */
+.scene.scene-off::before,
+.scene.scene-off::after,
+body.evaporating .scene::before,
+body.evaporating .scene::after { animation-play-state: paused; }
