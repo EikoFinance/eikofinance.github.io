@@ -169,3 +169,95 @@
     .branch { padding-top: 1.2rem; }
     .leaves { grid-template-columns: 1fr; gap: 0.8rem; }
 }
+
+/* =========================================================
+   ANIMATIONS : évaporation en particules, recentrage du bloc choisi,
+   bouton « Retour », apparition des sous-blocs (voir buildTree dans js/site.js)
+   ========================================================= */
+
+/* Canvas plein écran où se dessinent les particules (fonction evaporate) */
+.evap-canvas { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 900; }
+
+/* Blocs écartés : invisibles, leur place est gardée jusqu'au recentrage */
+.root.is-gone,
+.leaf.is-gone { visibility: hidden; }
+
+/* ---------- Bloc choisi : centré, bouton « Retour » à sa gauche ---------- */
+.roots.is-focus { grid-template-columns: 1fr minmax(0, 340px) 1fr; align-items: center; }
+.roots.is-focus .root:not(.is-picked) { display: none; }
+.roots.is-focus .root.is-picked { grid-column: 2; grid-row: 1; }
+.roots.is-focus .back-btn { grid-column: 1; grid-row: 1; justify-self: end; }
+
+.leaves.is-focus { grid-template-columns: 1fr minmax(0, 320px) 1fr; align-items: center; }
+.leaves.is-focus > .leaf:not(.is-picked) { display: none; }
+.leaves.is-focus > .leaf.is-picked { grid-column: 2; grid-row: 1; }
+.leaves.is-focus > .back-li { grid-column: 1; grid-row: 1; justify-self: end; }
+
+/* Une leçon choisie prend le même habillage bleu qu'un chemin ouvert */
+.leaf.is-picked { background: var(--primary-blue); border-color: var(--primary-blue); border-top-color: var(--gold-bright); }
+.leaf.is-picked h3 a,
+.leaf.is-picked:hover h3 a { color: #FFFFFF; }
+.leaf.is-picked:hover { transform: none; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04); }
+.leaf.is-picked .leaf-sub { display: none; }
+.leaf-main { border-top-color: var(--primary-blue); }
+.sub-branch { padding-top: 1.8rem; }
+.sub-branch[hidden] { display: none; }
+
+/* ---------- Bouton « Retour » ---------- */
+.back-btn {
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+    padding: 0.6rem 1.1rem;
+    color: var(--primary-blue);
+    background: #FFFFFF;
+    border: 1.5px solid var(--gold-accent);
+    border-radius: 999px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+    transition: background 0.25s ease, color 0.25s ease, transform 0.25s ease;
+}
+.back-btn:hover { background: var(--primary-blue); color: #FFFFFF; transform: translateX(-3px); }
+.back-btn:focus-visible { outline: 2px solid var(--gold-accent); outline-offset: 3px; }
+.back-btn[hidden],
+.back-li[hidden] { display: none; }
+.back-li { list-style: none; }
+.back-btn.back-in { animation: eiko-back-in 0.5s 0.3s cubic-bezier(0.22, 1, 0.36, 1) backwards; }
+@keyframes eiko-back-in {
+    from { opacity: 0; transform: translateX(28px); }
+    to   { opacity: 1; transform: none; }
+}
+
+/* ---------- Apparition des blocs, l'un après l'autre ---------- */
+.branch.reveal .leaf,
+.pop-in {
+    animation: eiko-pop 0.55s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    animation-delay: calc(var(--i, 0) * 70ms);
+}
+@keyframes eiko-pop {
+    from { opacity: 0; transform: translateY(14px) scale(0.96); }
+    to   { opacity: 1; transform: none; }
+}
+.branch.is-leaving,
+.sub-branch.is-leaving { animation: eiko-fade-out 0.22s ease forwards; }
+@keyframes eiko-fade-out { to { opacity: 0; transform: translateY(8px); } }
+
+/* ---------- Mobile : le bouton « Retour » passe au-dessus du bloc choisi ---------- */
+@media (max-width: 760px) {
+    .roots.is-focus,
+    .leaves.is-focus { grid-template-columns: minmax(0, 1fr); justify-items: center; row-gap: 0.8rem; }
+    .roots.is-focus .back-btn,
+    .leaves.is-focus > .back-li { grid-column: 1; grid-row: 1; justify-self: start; }
+    .roots.is-focus .root.is-picked,
+    .leaves.is-focus > .leaf.is-picked { grid-column: 1; grid-row: 2; width: min(100%, 340px); }
+}
+
+/* Réglage « réduire les animations » : tout apparaît sans mouvement */
+@media (prefers-reduced-motion: reduce) {
+    .branch.reveal .leaf, .pop-in, .back-btn.back-in,
+    .branch.is-leaving, .sub-branch.is-leaving { animation: none; }
+    .evap-canvas { display: none; }
+}
