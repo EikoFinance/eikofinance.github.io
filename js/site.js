@@ -334,16 +334,110 @@
     return SITE.branches.concat([{ id: 'outils', title: 'Outils', tagline: 'Mesurer, simuler, tester', items: list }]);
   }
 
+  /* ---------- Animations de l'arbre : évaporation en particules, recentrage, bouton retour ---------- */
+  var REDUCED = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+  /* Les blocs écartés se dissolvent en particules grises, dessinées sur un canvas plein écran.
+     Réglages : STEP (finesse de la grille), 9000 (nombre maximal de particules), durées dans « d » et « dur ». */
+  function evaporate(els) {
+    if (REDUCED || !els.length || !document.body.animate) return;
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var W = window.innerWidth, H = window.innerHeight;
+    var cv = document.createElement('canvas');
+    cv.className = 'evap-canvas';
+    cv.width = Math.round(W * dpr);
+    cv.height = Math.round(H * dpr);
+    var ctx = cv.getContext && cv.getContext('2d');
+    if (!ctx) return;
+    ctx.scale(dpr, dpr);
+    var rects = els.map(function (el) { return el.getBoundingClientRect(); })
+      .filter(function (r) { return r.width > 0 && r.bottom > 0 && r.top < H; });
+    if (!rects.length) return;
+    var area = rects.reduce(function (s, r) { return s + r.width * r.height; }, 0);
+    var STEP = Math.max(W < 760 ? 6 : 5, Math.sqrt(area / 9000));
+    var parts = [];
+    rects.forEach(function (r) {
+      for (var y = r.top; y < r.bottom; y += STEP) {
+        for (var x = r.left; x < r.right; x += STEP) {
+          var u = (x - r.left) / r.width, v = (y - r.top) / r.height;
+          var k = Math.min(1, Math.max(0, 0.45 * u + 0.55 * v + (Math.random() - 0.5) * 0.25));
+          var c = (y - r.top < 4) ? [197, 160, 89]                       /* liseré doré du haut */
+                                  : [228 - 37 * k, 232 - 34 * k, 237 - 29 * k]; /* dégradé gris du bloc */
+          parts.push({
+            x: x, y: y, s: STEP + 0.5,
+            col: 'rgb(' + Math.round(c[0]) + ',' + Math.round(c[1]) + ',' + Math.round(c[2]) + ')',
+            vx: (Math.random() - 0.35) * 0.035,
+            vy: -(0.035 + Math.random() * 0.10),
+            ph: Math.random() * 6.28,
+            d: u * 260 + Math.random() * 170,      /* départ en vague, de gauche à droite */
+            dur: 800 + Math.random() * 700
+          });
+        }
+      }
+    });
+    document.body.appendChild(cv);
+    var t0 = performance.now();
+    (function frame(now) {
+      var t = now - t0, alive = false;
+      ctx.clearRect(0, 0, W, H);
+      for (var i = 0; i < parts.length; i++) {
+        var p = parts[i], e = t - p.d, x = p.x, y = p.y, s = p.s, a = 1;
+        if (e > 0) {
+          if (e >= p.dur) continue;
+          var q = e / p.dur;
+          x += p.vx * e + Math.sin(p.ph + e * 0.006) * 4 * q;
+          y += p.vy * e * (1 + q);
+          a = Math.pow(1 - q, 1.4);
+          s *= 1 - 0.65 * q;
+        }
+        alive = true;
+        ctx.globalAlpha = a;
+        ctx.fillStyle = p.col;
+        ctx.fillRect(x, y, s, s);
+      }
+      if (alive) requestAnimationFrame(frame); else cv.remove();
+    })(t0);
+  }
+
+  /* Fait glisser un élément depuis son ancienne position jusqu'à la nouvelle (technique « FLIP ») */
+  function flip(el, first) {
+    if (REDUCED || !el.animate) return;
+    var last = el.getBoundingClientRect();
+    if (!last.width) return;
+    var dx = (first.left + first.width / 2) - (last.left + last.width / 2);
+    var dy = (first.top + first.height / 2) - (last.top + last.height / 2);
+    var s = first.width / last.width;
+    el.animate(
+      [{ transform: 'translate(' + dx + 'px,' + dy + 'px) scale(' + s + ')' }, { transform: 'none' }],
+      { duration: 650, easing: 'cubic-bezier(.22,1,.36,1)' }
+    );
+  }
+
+  function backButton(label) {
+    return h('button', { type: 'button', class: 'back-btn', 'aria-label': label, hidden: '' }, [
+      h('span', { class: 'back-arrow', 'aria-hidden': 'true', text: '←' }),
+      h('span', { text: 'Retour' })
+    ]);
+  }
+  function later(ms, fn) { if (ms <= 0) fn(); else setTimeout(fn, ms); }
+
   /* ---------- Accueil : six boutons (cinq chemins et les outils), chacun donne accès à son contenu ---------- */
+  /* Niveau 1 : les six blocs. Niveau 2 : les leçons du bloc choisi. Niveau 3 : le contenu d'une leçon qui a des
+     sous-éléments (propriété « sub » dans l'arborescence). À chaque niveau, un clic fait s'évaporer les autres blocs,
+     recentre le bloc choisi avec un bouton « Retour » à sa gauche, puis fait apparaître le niveau suivant. */
   function buildTree() {
     var box = document.querySelector('[data-eiko="tree"]');
     if (!box) return;
 
     var roots = h('div', { class: 'roots', role: 'group', 'aria-label': 'Choisissez un chemin' });
     var branches = h('div', { class: 'branches' });
+    var rootBack = backButton('Retour aux six chemins');
     var views = {};
+    var ids = [];
+    var state = { root: null, leaf: null, busy: false };
 
     treeBranches().forEach(function (b) {
+      ids.push(b.id);
       var btn = h('button', {
         type: 'button', class: 'root', 'data-id': b.id,
         'aria-expanded': 'false', 'aria-controls': 'branch-' + b.id
@@ -353,54 +447,192 @@
       var list = h('ol', { class: 'leaves' });
       list.style.setProperty('--n', b.items.length);
       list.style.setProperty('--cols', colsFor(b.items.length));
+      var leaves = {};
+      var subs = [];
       b.items.forEach(function (it, j) {
-        var li = h('li', { class: 'leaf' }, [
-          h('h3', {}, [h('a', { href: it.file, text: it.title })])
-        ]);
+        var a = h('a', { href: it.file, text: it.title });
+        var li = h('li', { class: 'leaf' }, [h('h3', {}, [a])]);
+        li.style.setProperty('--i', j);
         if (it.sub) {
           var chips = h('div', { class: 'leaf-sub' });
           it.sub.forEach(function (s) { chips.appendChild(h('a', { href: s.file, text: s.title })); });
           li.appendChild(chips);
+
+          /* Niveau 3 : la leçon elle-même, puis ses sous-éléments */
+          var entries = [{ title: 'Ouvrir : ' + it.title, file: it.file, main: true }].concat(it.sub);
+          var subList = h('ol', { class: 'leaves sub-leaves' });
+          subList.style.setProperty('--cols', colsFor(entries.length));
+          entries.forEach(function (s, k) {
+            var sli = h('li', { class: 'leaf' + (s.main ? ' leaf-main' : '') }, [
+              h('h3', {}, [h('a', { href: s.file, text: s.title })])
+            ]);
+            sli.style.setProperty('--i', k);
+            subList.appendChild(sli);
+          });
+          var sub = h('div', { class: 'sub-branch', hidden: '', role: 'region', 'aria-label': it.title + ' : contenu' }, [subList]);
+          a.setAttribute('aria-expanded', 'false');
+          leaves[j] = { li: li, a: a, sub: sub };
+          subs.push(sub);
         }
         list.appendChild(li);
       });
+      var leafBack = backButton('Retour à ' + b.title);
+      var backLi = h('li', { class: 'back-li', hidden: '' }, [leafBack]);
+      list.appendChild(backLi);
+
       var br = h('div', { class: 'branch', id: 'branch-' + b.id, role: 'region', 'aria-label': b.title + ' : leçons', hidden: '' }, [list]);
+      subs.forEach(function (s) { br.appendChild(s); });
       branches.appendChild(br);
-      views[b.id] = { btn: btn, br: br };
+      views[b.id] = { btn: btn, br: br, list: list, leaves: leaves, backLi: backLi, leafBack: leafBack };
     });
 
+    roots.appendChild(rootBack);
     box.appendChild(roots);
     box.appendChild(branches);
 
-    var openId = null;
-    function close() {
-      if (!openId) return;
-      views[openId].btn.setAttribute('aria-expanded', 'false');
-      views[openId].br.hidden = true;
-      box.classList.remove('has-open');
-      openId = null;
-    }
-    function open(id) {
-      close();
-      views[id].btn.setAttribute('aria-expanded', 'true');
-      views[id].br.hidden = false;
-      box.classList.add('has-open');
-      openId = id;
+    function allBtns() { return ids.map(function (id) { return views[id].btn; }); }
+
+    /* ----- Niveau 1 ----- */
+    function enterRoot(id, animate) {
+      if (state.busy || state.root === id) return;
+      if (state.root) resetAll();
+      var v = views[id];
+      var others = allBtns().filter(function (x) { return x !== v.btn; });
+      animate = animate && !REDUCED;
+      state.root = id;
+      state.busy = animate;
+      var go = function () {
+        var first = v.btn.getBoundingClientRect();
+        roots.classList.add('is-focus');
+        v.btn.classList.add('is-picked');
+        v.btn.setAttribute('aria-expanded', 'true');
+        rootBack.hidden = false;
+        box.classList.add('has-open');
+        if (animate) { flip(v.btn, first); rootBack.classList.add('back-in'); }
+        later(animate ? 420 : 0, function () {
+          v.br.hidden = false;
+          v.br.classList.add('reveal');
+          state.busy = false;
+        });
+      };
+      if (animate) evaporate(others);
+      others.forEach(function (o) { o.classList.add('is-gone'); });
+      later(animate ? 450 : 0, go);
     }
 
-    treeBranches().forEach(function (b) {
-      views[b.id].btn.addEventListener('click', function () {
-        if (openId === b.id) { close(); history.replaceState(null, '', location.pathname); }
-        else { open(b.id); history.replaceState(null, '', '#' + b.id); }
+    function leaveRoot(animate) {
+      var id = state.root;
+      if (!id) return;
+      var v = views[id];
+      animate = animate && !REDUCED;
+      if (state.leaf) leaveLeaf(false);
+      var finish = function () {
+        v.br.classList.remove('reveal', 'is-leaving');
+        v.br.hidden = true;
+        roots.classList.remove('is-focus');
+        v.btn.classList.remove('is-picked');
+        v.btn.setAttribute('aria-expanded', 'false');
+        rootBack.hidden = true;
+        rootBack.classList.remove('back-in');
+        box.classList.remove('has-open');
+        allBtns().forEach(function (b, i) {
+          b.classList.remove('is-gone');
+          if (animate) { b.style.setProperty('--i', i); b.classList.add('pop-in'); }
+        });
+        if (animate) later(1000, function () { allBtns().forEach(function (b) { b.classList.remove('pop-in'); }); });
+        state.root = null;
+        state.busy = false;
+      };
+      if (animate) { state.busy = true; v.br.classList.add('is-leaving'); later(220, finish); }
+      else finish();
+    }
+
+    /* ----- Niveau 2 : une leçon qui a des sous-éléments ----- */
+    function enterLeaf(id, idx, animate) {
+      var v = views[id], lv = v.leaves[idx];
+      if (!lv || state.busy || state.leaf) return;
+      animate = animate && !REDUCED;
+      var others = Array.prototype.filter.call(v.list.children, function (n) {
+        return n.classList.contains('leaf') && n !== lv.li;
+      });
+      state.leaf = { id: id, idx: idx };
+      state.busy = animate;
+      var go = function () {
+        var first = lv.li.getBoundingClientRect();
+        v.list.classList.add('is-focus');
+        lv.li.classList.add('is-picked');
+        lv.a.setAttribute('aria-expanded', 'true');
+        v.backLi.hidden = false;
+        if (animate) { flip(lv.li, first); v.leafBack.classList.add('back-in'); }
+        later(animate ? 420 : 0, function () {
+          lv.sub.hidden = false;
+          lv.sub.classList.add('reveal');
+          state.busy = false;
+        });
+      };
+      if (animate) evaporate(others);
+      others.forEach(function (o) { o.classList.add('is-gone'); });
+      later(animate ? 450 : 0, go);
+    }
+
+    function leaveLeaf(animate) {
+      var s = state.leaf;
+      if (!s) return;
+      var v = views[s.id], lv = v.leaves[s.idx];
+      animate = animate && !REDUCED;
+      var finish = function () {
+        lv.sub.classList.remove('reveal', 'is-leaving');
+        lv.sub.hidden = true;
+        v.list.classList.remove('is-focus');
+        lv.li.classList.remove('is-picked');
+        lv.a.setAttribute('aria-expanded', 'false');
+        v.backLi.hidden = true;
+        v.leafBack.classList.remove('back-in');
+        Array.prototype.forEach.call(v.list.children, function (n) { n.classList.remove('is-gone'); });
+        state.leaf = null;
+        state.busy = false;
+      };
+      if (animate) { state.busy = true; lv.sub.classList.add('is-leaving'); later(220, finish); }
+      else finish();
+    }
+
+    function resetAll() {
+      if (state.leaf) leaveLeaf(false);
+      if (state.root) leaveRoot(false);
+    }
+
+    /* ----- Clics ----- */
+    ids.forEach(function (id) {
+      var v = views[id];
+      v.btn.addEventListener('click', function () {
+        if (state.busy) return;
+        if (state.root === id) { leaveRoot(true); history.replaceState(null, '', location.pathname); }
+        else { enterRoot(id, true); history.replaceState(null, '', '#' + id); }
+      });
+      v.leafBack.addEventListener('click', function () { if (!state.busy) leaveLeaf(true); });
+      Object.keys(v.leaves).forEach(function (j) {
+        var lv = v.leaves[j];
+        lv.a.addEventListener('click', function (e) {
+          if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button > 0) return; /* ouverture dans un nouvel onglet */
+          e.preventDefault();
+          if (state.busy) return;
+          if (state.leaf && state.leaf.id === id && state.leaf.idx === +j) leaveLeaf(true);
+          else enterLeaf(id, +j, true);
+        });
       });
     });
+    rootBack.addEventListener('click', function () {
+      if (state.busy) return;
+      leaveRoot(true);
+      history.replaceState(null, '', location.pathname);
+    });
 
-    /* Un lien du type index.html#investir ouvre directement le bon chemin */
+    /* Un lien du type index.html#investir ouvre directement le bon chemin (sans animation) */
     function fromHash() {
       var id = location.hash.replace('#', '');
       if (id === 'mesurer') id = 'planifier'; /* anciens liens */
-      if (views[id] && id !== openId) {
-        open(id);
+      if (views[id] && id !== state.root) {
+        enterRoot(id, false);
         box.scrollIntoView({ block: 'start' });
       }
     }
