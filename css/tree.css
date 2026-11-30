@@ -93,7 +93,7 @@
     padding: 1.1rem 1.1rem 1rem;
     background: var(--grad-gloss), var(--grad-card);
     border: 1px solid #E1E6ED;
-    border-top: 3px solid var(--gold-accent);
+    border-top: 3px solid var(--copper);
     border-radius: 8px;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.9);
     transition: transform 0.3s ease, box-shadow 0.3s ease;
@@ -194,12 +194,11 @@
 .leaves.is-focus > .back-li { grid-column: 1; grid-row: 1; justify-self: end; }
 
 /* Une leçon choisie prend le même habillage bleu qu'un chemin ouvert */
-.leaf.is-picked { background: var(--primary-blue); border-color: var(--primary-blue); border-top-color: var(--gold-bright); }
+.leaf.is-picked { background: var(--primary-blue); border-color: var(--primary-blue); border-top-color: var(--copper-bright); }
 .leaf.is-picked h3 a,
 .leaf.is-picked:hover h3 a { color: #FFFFFF; }
 .leaf.is-picked:hover { transform: none; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04); }
 .leaf.is-picked .leaf-sub { display: none; }
-.leaf-main { border-top-color: var(--primary-blue); }
 .sub-branch { padding-top: 1.8rem; }
 .sub-branch[hidden] { display: none; }
 

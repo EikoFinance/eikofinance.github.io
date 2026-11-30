@@ -19,6 +19,10 @@
     --grad-gloss: linear-gradient(180deg, rgba(255, 255, 255, 0.70) 0%, rgba(255, 255, 255, 0.22) 48%, rgba(255, 255, 255, 0) 52%);
     --grad-card: linear-gradient(165deg, #E4E8ED 0%, #BFC6D0 100%);
     --text-on-grey: #374151;
+
+    /* Cuivre : même teinte que la courbe de Kondratiev du bandeau d'accueil (js/cycles.js, COPPER) */
+    --copper: #C97A44;
+    --copper-bright: #E0955E;
 }
 
 * {
