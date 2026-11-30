@@ -350,8 +350,11 @@
     var ctx = cv.getContext && cv.getContext('2d');
     if (!ctx) return;
     ctx.scale(dpr, dpr);
-    var rects = els.map(function (el) { return el.getBoundingClientRect(); })
-      .filter(function (r) { return r.width > 0 && r.bottom > 0 && r.top < H; });
+    var rects = els.map(function (el) {
+      var r = el.getBoundingClientRect();
+      r.rim = el.classList.contains('leaf') ? [201, 122, 68] : [197, 160, 89]; /* cuivre (sous-blocs) ou or (six blocs) */
+      return r;
+    }).filter(function (r) { return r.width > 0 && r.bottom > 0 && r.top < H; });
     if (!rects.length) return;
     var area = rects.reduce(function (s, r) { return s + r.width * r.height; }, 0);
     var STEP = Math.max(W < 760 ? 6 : 5, Math.sqrt(area / 9000));
@@ -361,7 +364,7 @@
         for (var x = r.left; x < r.right; x += STEP) {
           var u = (x - r.left) / r.width, v = (y - r.top) / r.height;
           var k = Math.min(1, Math.max(0, 0.45 * u + 0.55 * v + (Math.random() - 0.5) * 0.25));
-          var c = (y - r.top < 4) ? [197, 160, 89]                       /* liseré doré du haut */
+          var c = (y - r.top < 4) ? r.rim                                 /* liseré du haut */
                                   : [228 - 37 * k, 232 - 34 * k, 237 - 29 * k]; /* dégradé gris du bloc */
           parts.push({
             x: x, y: y, s: STEP + 0.5,
