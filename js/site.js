@@ -337,30 +337,46 @@
   /* ---------- Animations de l'arbre : évaporation en particules, recentrage, bouton retour ---------- */
   var REDUCED = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
-  /* Les blocs écartés se dissolvent en fines particules rondes, dessinées sur un canvas plein écran.
+  /* Les blocs écartés se dissolvent en fines particules rondes, dessinées sur un canvas.
      Réglages : STEP (finesse de la grille : plus petit = plus de particules), MAX (plafond de particules),
-     RADIUS (taille de départ, en part de STEP), et « d » / « dur » (départ en vague, durée de vie). */
+     RADIUS (taille de départ, en part de STEP), et « d » / « dur » (départ en vague, durée de vie).
+     Pour rester fluide : le canvas ne couvre que la zone utile, les particules mortes sont retirées,
+     et si l'écran peine, le nombre de particules est réduit automatiquement en cours d'animation. */
   function evaporate(els) {
     if (REDUCED || !els.length || !document.body.animate) return;
-    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
     var W = window.innerWidth, H = window.innerHeight;
-    var cv = document.createElement('canvas');
-    cv.className = 'evap-canvas';
-    cv.width = Math.round(W * dpr);
-    cv.height = Math.round(H * dpr);
-    var ctx = cv.getContext && cv.getContext('2d');
-    if (!ctx) return;
-    ctx.scale(dpr, dpr);
     var rects = els.map(function (el) {
       var r = el.getBoundingClientRect();
       r.rim = el.classList.contains('leaf') ? [201, 122, 68] : [197, 160, 89]; /* cuivre (sous-blocs) ou or (six blocs) */
       return r;
     }).filter(function (r) { return r.width > 0 && r.bottom > 0 && r.top < H; });
     if (!rects.length) return;
-    var small = W < 760;
-    var MAX = small ? 12000 : 24000;
+
+    /* Zone utile : les blocs, plus la hauteur sur laquelle les particules s'envolent */
+    var bx = Math.max(0, Math.min.apply(null, rects.map(function (r) { return r.left; })) - 50);
+    var by = Math.max(0, Math.min.apply(null, rects.map(function (r) { return r.top; })) - 450);
+    var bx1 = Math.min(W, Math.max.apply(null, rects.map(function (r) { return r.right; })) + 50);
+    var by1 = Math.min(H, Math.max.apply(null, rects.map(function (r) { return r.bottom; })) + 30);
+    var bw = bx1 - bx, bh = by1 - by;
+    if (bw <= 0 || bh <= 0) return;
+
+    var cv = document.createElement('canvas');
+    cv.className = 'evap-canvas';
+    cv.width = Math.round(bw * dpr);
+    cv.height = Math.round(bh * dpr);
+    cv.style.inset = 'auto';
+    cv.style.left = bx + 'px';
+    cv.style.top = by + 'px';
+    cv.style.width = bw + 'px';
+    cv.style.height = bh + 'px';
+    var ctx = cv.getContext && cv.getContext('2d');
+    if (!ctx) return;
+    ctx.setTransform(dpr, 0, 0, dpr, -bx * dpr, -by * dpr);
+
+    var MAX = 12000;
     var area = rects.reduce(function (s, r) { return s + r.width * r.height; }, 0);
-    var STEP = Math.max(small ? 4 : 3, Math.sqrt(area / MAX));
+    var STEP = Math.max(W < 760 ? 4 : 3.5, Math.sqrt(area / MAX));
     var RADIUS = 0.85;
 
     /* Une pastille ronde pré-dessinée par teinte : bien plus rapide que de tracer chaque cercle */
@@ -403,10 +419,24 @@
       }
     });
     document.body.appendChild(cv);
-    var t0 = performance.now();
+
+    var t0 = performance.now(), last = t0, slow = 0, n = 0;
     (function frame(now) {
-      var t = now - t0, alive = false;
-      ctx.clearRect(0, 0, W, H);
+      var t = now - t0, alive = false, dt = now - last;
+      last = now;
+      n++;
+      /* Écran qui peine (images trop longues) : on retire une particule sur deux et on grossit les autres */
+      if (n > 3 && dt > 26) {
+        if (++slow >= 3 && parts.length > 1500) {
+          parts = parts.filter(function (p, i) { return i % 2 === 0; });
+          parts.forEach(function (p) { p.r *= 1.3; });
+          slow = 0;
+        }
+      } else slow = 0;
+      /* Les particules éteintes sont retirées de temps en temps */
+      if (n % 12 === 0) parts = parts.filter(function (p) { return t - p.d < p.dur; });
+
+      ctx.clearRect(bx, by, bw, bh);
       for (var i = 0; i < parts.length; i++) {
         var p = parts[i], e = t - p.d, x = p.x, y = p.y, r = p.r, a = 1;
         if (e > 0) {
@@ -416,6 +446,7 @@
           y += p.vy * e * (1 + q);
           a = Math.pow(1 - q, 1.4);
           r *= 1 - 0.75 * q;
+          if (a < 0.04) continue;
         }
         alive = true;
         ctx.globalAlpha = a;
