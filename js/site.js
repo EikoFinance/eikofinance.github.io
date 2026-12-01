@@ -623,7 +623,7 @@
   }
 
   /* Fait glisser un élément depuis son ancienne position jusqu'à la nouvelle (technique « FLIP ») */
-  function flip(el, first) {
+  function flip(el, first, ms) {
     if (REDUCED || !el.animate) return;
     var last = el.getBoundingClientRect();
     if (!last.width) return;
@@ -632,7 +632,7 @@
     var s = first.width / last.width;
     el.animate(
       [{ transform: 'translate(' + dx + 'px,' + dy + 'px) scale(' + s + ')' }, { transform: 'none' }],
-      { duration: 650, easing: 'cubic-bezier(.22,1,.36,1)' }
+      { duration: ms || 650, easing: 'cubic-bezier(.22,1,.36,1)' }
     );
   }
 
@@ -643,6 +643,19 @@
     ]);
   }
   function later(ms, fn) { if (ms <= 0) fn(); else setTimeout(fn, ms); }
+
+  /* ---------- Départ vers une leçon : les autres blocs s'évaporent, le bloc choisi se recentre,
+     puis il devient le bandeau de la page (transition de vue du navigateur, voir style.css).
+     Les navigateurs qui ne savent pas encore faire cette transition voient un voile marine monter à la place. ---------- */
+  var VIEW_TRANSITIONS = 'onpageswap' in window;
+
+  function curtain(href) {
+    var c = document.createElement('div');
+    c.className = 'eiko-curtain';
+    document.body.appendChild(c);
+    requestAnimationFrame(function () { requestAnimationFrame(function () { c.classList.add('is-on'); }); });
+    setTimeout(function () { window.location.href = href; }, 440);
+  }
 
   /* ---------- Accueil : six boutons (cinq chemins et les outils), chacun donne accès à son contenu ---------- */
   /* Niveau 1 : les six blocs. Niveau 2 : les leçons du bloc choisi. Niveau 3 : le contenu d'une leçon qui a des
@@ -658,6 +671,7 @@
     var views = {};
     var ids = [];
     var state = { root: null, leaf: null, busy: false };
+    var leaving = null; /* bloc en cours de départ vers une page (pour le restaurer au retour) */
 
     treeBranches().forEach(function (b) {
       ids.push(b.id);
@@ -686,10 +700,10 @@
           var subList = h('ol', { class: 'leaves sub-leaves' });
           subList.style.setProperty('--cols', colsFor(entries.length));
           entries.forEach(function (s, k) {
-            var sli = h('li', { class: 'leaf' + (s.main ? ' leaf-main' : '') }, [
-              h('h3', {}, [h('a', { href: s.file, text: s.title })])
-            ]);
+            var sa = h('a', { href: s.file, text: s.title });
+            var sli = h('li', { class: 'leaf' + (s.main ? ' leaf-main' : '') }, [h('h3', {}, [sa])]);
             sli.style.setProperty('--i', k);
+            sa.addEventListener('click', function (e) { goToPage(e, sa, sli, subList); });
             subList.appendChild(sli);
           });
           var sub = h('div', { class: 'sub-branch', hidden: '', role: 'region', 'aria-label': it.title + ' : contenu' }, [subList]);
@@ -697,6 +711,7 @@
           leaves[j] = { li: li, a: a, sub: sub };
           subs.push(sub);
         }
+        else a.addEventListener('click', function (e) { goToPage(e, a, li, list); });
         list.appendChild(li);
       });
       var leafBack = backButton('Retour à ' + b.title);
@@ -823,6 +838,50 @@
       if (state.leaf) leaveLeaf(false);
       if (state.root) leaveRoot(false);
     }
+
+    /* ----- Départ vers une page ----- */
+    function goToPage(e, a, li, list) {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button > 0 || a.target === '_blank') return; /* nouvel onglet */
+      e.preventDefault();
+      if (state.busy) return;
+      var href = a.href;
+      if (REDUCED || !document.body.animate) { window.location.href = href; return; }
+      state.busy = true;
+      var siblings = Array.prototype.filter.call(list.children, function (n) {
+        return n.classList.contains('leaf') && n !== li;
+      });
+      leaving = {
+        list: list, li: li, siblings: siblings,
+        wasFocus: list.classList.contains('is-focus'), wasPicked: li.classList.contains('is-picked')
+      };
+      var first = li.getBoundingClientRect();
+      evaporate(siblings);                       /* les particules partent des positions actuelles */
+      siblings.forEach(function (n) { n.classList.add('is-gone'); });
+      list.classList.add('is-focus');
+      li.classList.add('is-picked');
+      flip(li, first, 520);                      /* le bloc glisse au centre pendant l'évaporation */
+      if (VIEW_TRANSITIONS) li.style.setProperty('view-transition-name', 'eiko-hero');
+      later(560, function () {
+        if (VIEW_TRANSITIONS) window.location.href = href; else curtain(href);
+      });
+    }
+
+    /* Retour par le bouton « précédent » du navigateur : la page revient telle qu'elle était partie, on la remet en ordre */
+    window.addEventListener('pageshow', function (e) {
+      if (!e.persisted) return;
+      var c = document.querySelector('.eiko-curtain');
+      if (c) c.remove();
+      var cv = document.querySelector('.evap-canvas');
+      if (cv) cv.remove();
+      if (leaving) {
+        leaving.siblings.forEach(function (n) { n.classList.remove('is-gone'); });
+        if (!leaving.wasFocus) leaving.list.classList.remove('is-focus');
+        if (!leaving.wasPicked) leaving.li.classList.remove('is-picked');
+        leaving.li.style.removeProperty('view-transition-name');
+        leaving = null;
+      }
+      state.busy = false;
+    });
 
     /* ----- Clics ----- */
     ids.forEach(function (id) {
