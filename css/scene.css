@@ -59,9 +59,9 @@
 .img-antifragilite { --img: url(../images/scene-antifragilite.webp); }
 .img-suivi-budget { --img: url(../images/scene-suivi-budget.webp); }
 .img-historiques { --img: url(../images/scene-historiques.webp); }
-/* Outils : fond sobre (dégradé marine) en attendant une image dédiée.
+/* Outils : fond sobre (dégradé marine) en attendant une image dédiée (reste : prêt immo et boîte à outils).
    Pour une image : remplacer le dégradé par url(../images/scene-xxx.webp) */
-.img-suivi-patrimoine { --img: linear-gradient(135deg, #0A1C3B 0%, #17335f 100%); }
+.img-suivi-patrimoine { --img: url(../images/scene-suivi-patrimoine.webp); }
 .img-pret-immo        { --img: linear-gradient(135deg, #0A1C3B 0%, #17335f 100%); }
 .img-outils           { --img: linear-gradient(135deg, #0A1C3B 0%, #17335f 100%); }
 
@@ -214,6 +214,7 @@
 .scene-hero.img-fiscalite,
 .scene-hero.img-transmission,
 .scene-hero.img-trading,
+.scene-hero.img-suivi-patrimoine,
 .scene-hero.img-tradingview,
 .scene-hero.img-tradingview-avance,
 .scene-hero.img-pe,
@@ -316,3 +317,8 @@ body.evaporating .scene::after { animation-play-state: paused; }
     .scene-hero.img-tradingview::before,
     .scene-hero.img-tradingview-avance::before { background-position: 74% 45%; }
 }
+
+/* Cadrage de la banderole « Suivi de patrimoine » (terrasse de chalet) :
+   le visage reste dans le cadre au-dessus du titre ; sur mobile on recentre sur l'homme et ses documents */
+.scene-hero.img-suivi-patrimoine::before { background-position: center 45%; }
+@media (max-width: 768px) { .scene-hero.img-suivi-patrimoine::before { background-position: 68% 40%; } }
