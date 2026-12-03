@@ -31,6 +31,8 @@
 .img-autos    { --img: url(../images/scene-autos.webp); }
 .img-montres   { --img: url(../images/scene-montres.webp); }
 .img-trading   { --img: url(../images/scene-trading.webp); }
+.img-tradingview { --img: url(../images/scene-tradingview.webp); }
+.img-tradingview-avance { --img: url(../images/scene-tradingview-avance.webp); }
 .img-comprendre{ --img: url(../images/scene-comprendre.webp); }
 .img-pe       { --img: url(../images/scene-private-equity.webp); }
 .img-courants { --img: url(../images/scene-courants.webp); }
@@ -212,6 +214,8 @@
 .scene-hero.img-fiscalite,
 .scene-hero.img-transmission,
 .scene-hero.img-trading,
+.scene-hero.img-tradingview,
+.scene-hero.img-tradingview-avance,
 .scene-hero.img-pe,
 .scene-hero.img-macro,
 .scene-hero.img-etudes,
@@ -304,3 +308,11 @@ body.evaporating .scene::after { animation-play-state: paused; }
     .scene-hero h1, .scene-hero p, .scene-hero .btn-gold, .scene-hero h1::after { animation: none; }
 }
 
+/* Cadrage des banderoles « TradingView » : le formateur et l'écran sont à droite de l'image,
+   on les garde dans le cadre sur mobile ; le centre reste libre pour le titre */
+.scene-hero.img-tradingview::before,
+.scene-hero.img-tradingview-avance::before { background-position: center 45%; }
+@media (max-width: 768px) {
+    .scene-hero.img-tradingview::before,
+    .scene-hero.img-tradingview-avance::before { background-position: 74% 45%; }
+}
