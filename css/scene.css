@@ -59,11 +59,11 @@
 .img-antifragilite { --img: url(../images/scene-antifragilite.webp); }
 .img-suivi-budget { --img: url(../images/scene-suivi-budget.webp); }
 .img-historiques { --img: url(../images/scene-historiques.webp); }
-/* Outils : fond sobre (dégradé marine) en attendant une image dédiée (reste : prêt immo et boîte à outils).
+/* Outils : fond sobre (dégradé marine) en attendant une image dédiée (reste : la boîte à outils).
    Pour une image : remplacer le dégradé par url(../images/scene-xxx.webp) */
 .img-suivi-patrimoine { --img: url(../images/scene-suivi-patrimoine.webp); }
 .img-risque { --img: url(../images/scene-risque.webp); }
-.img-pret-immo        { --img: linear-gradient(135deg, #0A1C3B 0%, #17335f 100%); }
+.img-pret-immo        { --img: url(../images/scene-pret-immo.webp); }
 .img-outils           { --img: linear-gradient(135deg, #0A1C3B 0%, #17335f 100%); }
 
 .scene {
@@ -345,4 +345,41 @@ body.evaporating .scene::after { animation-play-state: paused; }
         padding: 2rem 1rem 1.6rem;
     }
     .scene-hero.img-risque::before { background-position: 46% 0%; }
+}
+
+/* Banderole « Simulateur de prêt immobilier » : image très claire (murs blancs, grande baie vitrée).
+   Plutôt qu'un voile marine qui la ternirait, le titre passe en bleu marine sur la partie gauche, vide,
+   sous un voile blanc léger ; le couple reste à droite, intact. Sur mobile, le texte se place en haut,
+   sur le mur, et le couple en bas. */
+.scene-hero.img-pret-immo {
+    align-items: flex-start;
+    text-align: left;
+    padding-left: max(5%, calc((100% - 1200px) / 2));
+    padding-right: 5%;
+}
+.scene-hero.img-pret-immo::after {
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0.62) 0%, rgba(255, 255, 255, 0.32) 50%, rgba(255, 255, 255, 0) 80%);
+}
+.scene-hero.img-pret-immo h1 {
+    color: var(--primary-blue);
+    margin-left: 0;
+    max-width: 680px;
+    text-shadow: 0 1px 14px rgba(255, 255, 255, 0.8), 0 0 3px rgba(255, 255, 255, 0.55);
+}
+.scene-hero.img-pret-immo h1::after { margin-left: 0; }
+.scene-hero.img-pret-immo p {
+    color: var(--text-dark);
+    font-weight: 500;
+    margin-left: 0;
+    max-width: 560px;
+    text-shadow: 0 1px 10px rgba(255, 255, 255, 0.85);
+}
+@media (max-width: 768px) {
+    .scene-hero.img-pret-immo { justify-content: flex-start; min-height: 500px; padding: 2rem 1rem 1.6rem; }
+    .scene-hero.img-pret-immo::before { background-position: 90% 50%; }
+    .scene-hero.img-pret-immo::after {
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.60) 0%, rgba(255, 255, 255, 0.45) 45%, rgba(255, 255, 255, 0) 62%);
+    }
+    .scene-hero.img-pret-immo h1,
+    .scene-hero.img-pret-immo p { max-width: none; }
 }
