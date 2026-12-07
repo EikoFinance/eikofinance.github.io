@@ -645,17 +645,7 @@
   function later(ms, fn) { if (ms <= 0) fn(); else setTimeout(fn, ms); }
 
   /* ---------- Départ vers une leçon : les autres blocs s'évaporent, le bloc choisi se recentre,
-     puis il devient le bandeau de la page (transition de vue du navigateur, voir style.css).
-     Les navigateurs qui ne savent pas encore faire cette transition voient un voile marine monter à la place. ---------- */
-  var VIEW_TRANSITIONS = 'onpageswap' in window;
-
-  function curtain(href) {
-    var c = document.createElement('div');
-    c.className = 'eiko-curtain';
-    document.body.appendChild(c);
-    requestAnimationFrame(function () { requestAnimationFrame(function () { c.classList.add('is-on'); }); });
-    setTimeout(function () { window.location.href = href; }, 440);
-  }
+     puis le contenu s'estompe et la page s'ouvre (le fondu d'arrivée est dans style.css). ---------- */
 
   /* ---------- Accueil : six boutons (cinq chemins et les outils), chacun donne accès à son contenu ---------- */
   /* Niveau 1 : les six blocs. Niveau 2 : les leçons du bloc choisi. Niveau 3 : le contenu d'une leçon qui a des
@@ -860,24 +850,24 @@
       list.classList.add('is-focus');
       li.classList.add('is-picked');
       flip(li, first, 520);                      /* le bloc glisse au centre pendant l'évaporation */
-      if (VIEW_TRANSITIONS) li.style.setProperty('view-transition-name', 'eiko-hero');
       later(560, function () {
-        if (VIEW_TRANSITIONS) window.location.href = href; else curtain(href);
+        var main = document.querySelector('main');
+        if (main) main.classList.add('eiko-leaving');
+        setTimeout(function () { window.location.href = href; }, 230);
       });
     }
 
     /* Retour par le bouton « précédent » du navigateur : la page revient telle qu'elle était partie, on la remet en ordre */
     window.addEventListener('pageshow', function (e) {
       if (!e.persisted) return;
-      var c = document.querySelector('.eiko-curtain');
-      if (c) c.remove();
+      var main = document.querySelector('main');
+      if (main) main.classList.remove('eiko-leaving');
       var cv = document.querySelector('.evap-canvas');
       if (cv) cv.remove();
       if (leaving) {
         leaving.siblings.forEach(function (n) { n.classList.remove('is-gone'); });
         if (!leaving.wasFocus) leaving.list.classList.remove('is-focus');
         if (!leaving.wasPicked) leaving.li.classList.remove('is-picked');
-        leaving.li.style.removeProperty('view-transition-name');
         leaving = null;
       }
       state.busy = false;
