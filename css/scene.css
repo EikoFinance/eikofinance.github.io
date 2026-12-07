@@ -289,9 +289,9 @@ body.evaporating .scene::after { animation-play-state: paused; }
    ========================================================= */
 .scene-hero h1,
 .scene-hero p,
-.scene-hero .btn-gold { animation: eiko-rise 0.6s 0.38s cubic-bezier(0.22, 1, 0.36, 1) backwards; }
-.scene-hero p { animation-delay: 0.46s; }
-.scene-hero .btn-gold { animation-delay: 0.54s; }
+.scene-hero .btn-gold { animation: eiko-rise 0.6s 0.15s cubic-bezier(0.22, 1, 0.36, 1) backwards; }
+.scene-hero p { animation-delay: 0.22s; }
+.scene-hero .btn-gold { animation-delay: 0.29s; }
 
 .scene-hero h1::after {
     content: "";
@@ -302,7 +302,7 @@ body.evaporating .scene::after { animation-play-state: paused; }
     border-radius: 2px;
     background: var(--copper);
     transform-origin: left center;
-    animation: eiko-draw 0.7s 0.55s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    animation: eiko-draw 0.7s 0.3s cubic-bezier(0.22, 1, 0.36, 1) backwards;
 }
 @keyframes eiko-rise { from { opacity: 0; transform: translateY(12px); } }
 @keyframes eiko-draw { from { transform: scaleX(0); } }
