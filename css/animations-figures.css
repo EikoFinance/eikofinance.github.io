@@ -17,7 +17,11 @@
 .anim-play .fx-fade  { animation: eiko-fig-fade .6s ease-out var(--d, 0s) both; }
 .anim-play .fx-slide { animation: eiko-fig-slide .5s cubic-bezier(.22,1,.36,1) var(--d, 0s) both; }
 .anim-play .fx-line  { animation: eiko-fig-line 1.4s cubic-bezier(.45,0,.25,1) var(--d, 0s) both; transform-origin: 0 50%; }
-.anim-play .fx-draw  { stroke-dasharray: 1; animation: eiko-fig-draw .8s ease-in-out var(--d, 0s) both; }
+.anim-play .fx-draw  { stroke-dasharray: var(--len, 1) var(--len, 1); animation: eiko-fig-draw .8s ease-in-out var(--d, 0s) both; }
+/* Courbes : se tracent de gauche à droite (durée --du) */
+.anim-play .fx-trace { stroke-dasharray: var(--len, 1) var(--len, 1); animation: eiko-fig-trace var(--du, 1.6s) ease-in-out var(--d, 0s) both; }
+/* Barres : s'allongent depuis la gauche (durée --du) */
+.anim-play .fx-grow  { animation: eiko-fig-grow var(--du, .7s) cubic-bezier(.22,1,.36,1) var(--d, 0s) both; transform-origin: 0 50%; }
 .anim-play .fx-bar   { animation: eiko-fig-bar 1.6s ease-in-out var(--d, 0s) both; transform-origin: 50% 100%; }
 .anim-play .fx-flash { animation: eiko-fig-flash 1.4s ease-in-out var(--d, 0s) both; }
 
@@ -30,7 +34,7 @@
 /* Boîtes de la boucle : apparaissent, puis la boucle s'allume à tour de rôle (relais) */
 .anim-play .fx-pop-relay {
     animation: eiko-fig-pop .6s cubic-bezier(.22,1,.36,1) var(--d, 0s) both,
-               eiko-fig-relay 6s linear var(--r, 0s) infinite;
+               eiko-fig-relay var(--cy, 6s) linear var(--r, 0s) infinite;
 }
 
 /* ---------- Images clés ---------- */
@@ -39,10 +43,16 @@
 @keyframes eiko-fig-slide { from { opacity: 0; transform: translateX(-10px); } to { opacity: 1; transform: none; } }
 @keyframes eiko-fig-line  { from { opacity: 0; transform: scaleX(0); } 10% { opacity: 1; } to { opacity: 1; transform: none; } }
 @keyframes eiko-fig-draw  {
-    0%   { opacity: 0; stroke-dashoffset: 1; }
+    0%   { opacity: 0; stroke-dashoffset: var(--len, 1); }
     60%  { opacity: 1; }
     100% { opacity: 1; stroke-dashoffset: 0; }
 }
+@keyframes eiko-fig-trace {
+    0%   { opacity: 0; stroke-dashoffset: var(--len, 1); }
+    4%   { opacity: 1; }
+    100% { opacity: 1; stroke-dashoffset: 0; }
+}
+@keyframes eiko-fig-grow  { from { opacity: 0; transform: scaleX(0); } 10% { opacity: 1; } to { opacity: 1; transform: none; } }
 /* Barres : elles apparaissent à la hauteur --s0, puis s'ajustent à leur hauteur finale
    (QE : hauteurs égales qui grandissent ; QT : hauteurs égales qui se réduisent) */
 @keyframes eiko-fig-bar {
@@ -54,9 +64,9 @@
 @keyframes eiko-fig-flash { 35%, 60% { stroke: #C5A059; stroke-width: 3.5; } }
 @keyframes eiko-fig-pulse { 50% { transform: scale(1.4); } }
 @keyframes eiko-fig-relay {
-    0%   { fill: #FFFFFF; stroke: var(--bs, #102A56); stroke-width: var(--bw, 1); }
+    0%   { fill: var(--bf, #FFFFFF); stroke: var(--bs, #102A56); stroke-width: var(--bw, 1); }
     8%, 30% { fill: #FFF6DC; stroke: #C5A059; stroke-width: 3; }
-    38%, 100% { fill: #FFFFFF; stroke: var(--bs, #102A56); stroke-width: var(--bw, 1); }
+    38%, 100% { fill: var(--bf, #FFFFFF); stroke: var(--bs, #102A56); stroke-width: var(--bw, 1); }
 }
 
 /* Respect du réglage « réduire les animations » */
