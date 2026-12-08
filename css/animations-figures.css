@@ -1,7 +1,7 @@
 /* =========================================================
    EIKO FINANCE - ANIMATION DES FIGURES SVG
    À charger après scene.css. Piloté par js/animations-figures.js.
-   - svg.anim-fig       : figure animable (data-anim = nom du plan)
+   - .anim-fig          : figure animable, svg ou bloc HTML (data-anim = nom du plan)
    - .anim-ready        : posé par le JS, les éléments planifiés sont masqués
    - .anim-play         : posé quand la figure entre dans l'écran
    - .anim-off          : met en pause les boucles quand la figure sort de l'écran
