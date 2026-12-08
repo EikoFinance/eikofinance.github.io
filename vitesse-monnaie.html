@@ -13,6 +13,7 @@
 <link rel="stylesheet" href="css/lesson.css">
 <link rel="stylesheet" href="css/scene.css">
 <link rel="stylesheet" href="css/cartes.css">
+<link rel="stylesheet" href="css/animations-figures.css">
 <style>
 .bars{margin:1rem 0 .4rem}
 .vb{display:grid;grid-template-columns:200px 1fr 52px;gap:12px;align-items:center;margin-bottom:10px;font-size:.92rem}
@@ -34,6 +35,7 @@
 .res .eq{font-size:.85rem;color:var(--text-muted)}
 </style>
 <script src="js/site.js" defer></script>
+<script src="js/animations-figures.js" defer></script>
 </head>
 <body>
 <header>
@@ -113,7 +115,7 @@
 
     <h2 id="chiffres">La vitesse aux États-Unis en chiffres</h2>
     <p>La Fed de Saint-Louis publie la vitesse de la monnaie M2 (PIB nominal divisé par M2). Trois repères suffisent pour voir la tendance :</p>
-    <div class="bars">
+    <div class="bars anim-fig" data-anim="vitesse">
       <div class="vb"><span>Sommet : 3e trimestre 1997</span><div class="track"><span style="width:87.6%;background:#C5A059"></span></div><b>2,19</b></div>
       <div class="vb"><span>Creux : 2e trimestre 2020</span><div class="track"><span style="width:45.2%;background:#102A56"></span></div><b>1,13</b></div>
       <div class="vb"><span>Dernier point : 3e trimestre 2026</span><div class="track"><span style="width:56.7%;background:#6F8FC4"></span></div><b>1,42</b></div>
