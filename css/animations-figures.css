@@ -1,0 +1,65 @@
+/* =========================================================
+   EIKO FINANCE - ANIMATION DES FIGURES SVG
+   À charger après scene.css. Piloté par js/animations-figures.js.
+   - svg.anim-fig       : figure animable (data-anim = nom du plan)
+   - .anim-ready        : posé par le JS, les éléments planifiés sont masqués
+   - .anim-play         : posé quand la figure entre dans l'écran
+   - .anim-off          : met en pause les boucles quand la figure sort de l'écran
+   Sans JavaScript, ou avec « réduire les animations », les figures restent statiques.
+   ========================================================= */
+
+.anim-fig .fx { transform-box: fill-box; transform-origin: center; }
+.anim-ready:not(.anim-play) .fx { opacity: 0; }
+.anim-off .fx, .anim-off .fx * { animation-play-state: paused !important; }
+
+/* ---------- Effets de base (--d = délai posé par le JS) ---------- */
+.anim-play .fx-pop   { animation: eiko-fig-pop  .6s cubic-bezier(.22,1,.36,1) var(--d, 0s) both; }
+.anim-play .fx-fade  { animation: eiko-fig-fade .6s ease-out var(--d, 0s) both; }
+.anim-play .fx-slide { animation: eiko-fig-slide .5s cubic-bezier(.22,1,.36,1) var(--d, 0s) both; }
+.anim-play .fx-line  { animation: eiko-fig-line 1.4s cubic-bezier(.45,0,.25,1) var(--d, 0s) both; transform-origin: 0 50%; }
+.anim-play .fx-draw  { stroke-dasharray: 1; animation: eiko-fig-draw .8s ease-in-out var(--d, 0s) both; }
+.anim-play .fx-bar   { animation: eiko-fig-bar 1.6s ease-in-out var(--d, 0s) both; transform-origin: 50% 100%; }
+.anim-play .fx-flash { animation: eiko-fig-flash 1.4s ease-in-out var(--d, 0s) both; }
+
+/* ---------- Effets composés ---------- */
+/* Jalon final de la frise : apparaît, puis pulse trois fois */
+.anim-play .fx-pop-pulse {
+    animation: eiko-fig-pop .6s cubic-bezier(.22,1,.36,1) var(--d, 0s) both,
+               eiko-fig-pulse 1.6s ease-in-out var(--r, 0s) 3;
+}
+/* Boîtes de la boucle : apparaissent, puis la boucle s'allume à tour de rôle (relais) */
+.anim-play .fx-pop-relay {
+    animation: eiko-fig-pop .6s cubic-bezier(.22,1,.36,1) var(--d, 0s) both,
+               eiko-fig-relay 6s linear var(--r, 0s) infinite;
+}
+
+/* ---------- Images clés ---------- */
+@keyframes eiko-fig-pop   { from { opacity: 0; transform: translateY(8px) scale(.96); } to { opacity: 1; transform: none; } }
+@keyframes eiko-fig-fade  { from { opacity: 0; } to { opacity: 1; } }
+@keyframes eiko-fig-slide { from { opacity: 0; transform: translateX(-10px); } to { opacity: 1; transform: none; } }
+@keyframes eiko-fig-line  { from { opacity: 0; transform: scaleX(0); } 10% { opacity: 1; } to { opacity: 1; transform: none; } }
+@keyframes eiko-fig-draw  {
+    0%   { opacity: 0; stroke-dashoffset: 1; }
+    60%  { opacity: 1; }
+    100% { opacity: 1; stroke-dashoffset: 0; }
+}
+/* Barres : elles apparaissent à la hauteur --s0, puis s'ajustent à leur hauteur finale
+   (QE : hauteurs égales qui grandissent ; QT : hauteurs égales qui se réduisent) */
+@keyframes eiko-fig-bar {
+    0%   { opacity: 0; transform: scaleY(var(--s0, 1)); }
+    30%  { opacity: 1; transform: scaleY(var(--s0, 1)); }
+    100% { opacity: 1; transform: scaleY(1); }
+}
+/* Éclat doré sur le contour des cartes (le trait est hérité du groupe parent) */
+@keyframes eiko-fig-flash { 35%, 60% { stroke: #C5A059; stroke-width: 3.5; } }
+@keyframes eiko-fig-pulse { 50% { transform: scale(1.4); } }
+@keyframes eiko-fig-relay {
+    0%   { fill: #FFFFFF; stroke: var(--bs, #102A56); stroke-width: var(--bw, 1); }
+    8%, 30% { fill: #FFF6DC; stroke: #C5A059; stroke-width: 3; }
+    38%, 100% { fill: #FFFFFF; stroke: var(--bs, #102A56); stroke-width: var(--bw, 1); }
+}
+
+/* Respect du réglage « réduire les animations » */
+@media (prefers-reduced-motion: reduce) {
+    .anim-fig .fx { animation: none !important; opacity: 1 !important; stroke-dasharray: none !important; }
+}
