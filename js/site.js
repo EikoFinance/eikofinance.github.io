@@ -239,7 +239,22 @@
       '.avertissement{background:#f6f1e4;border-left:5px solid #c9a24b;border-radius:6px;padding:.8rem 1rem;margin:2rem 0 1rem;font-size:.92rem;line-height:1.6;color:#1c2433}' +
       '.avertissement p{margin:0}.avertissement strong{color:#0b1f3a}.avertissement a{color:#13305a;font-weight:600}' +
       '.avertissement .avertissement-meta{margin-top:.4rem;font-size:.85rem;color:#4a5568}' +
+      '.maj-page{margin:2rem 0 1rem;font-size:.85rem;color:#4a5568}' +
       '.sources{margin-top:2rem}.sources ul{line-height:1.8}' +
+      '.tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch}' +
+      '.eiko-table-btn{display:none;align-items:center;gap:.4rem;margin:0 0 .5rem;padding:.4rem .8rem;border:1px solid #c9a24b;border-radius:6px;background:#fff;color:#13305a;font:600 .85rem var(--font-body,inherit);cursor:pointer}' +
+      '@media (max-width:820px) and (orientation:portrait){.eiko-table-btn{display:inline-flex}}' +
+      'html.eiko-land-open,html.eiko-land-open body{overflow:hidden}' +
+      '.eiko-land{position:fixed;inset:0;z-index:10000;background:#fff;overflow:hidden}' +
+      '.eiko-land-box{position:absolute;top:0;left:0;width:100vh;height:100vw;transform-origin:0 0;transform:rotate(90deg) translateY(-100%);display:flex;flex-direction:column;background:#fff}' +
+      '@supports (width:100dvh){.eiko-land-box{width:100dvh;height:100dvw}}' +
+      '@media (orientation:landscape){.eiko-land-box{width:100%;height:100%;transform:none}.eiko-land-hint{display:none}}' +
+      '.eiko-land-bar{display:flex;align-items:center;justify-content:space-between;gap:.8rem;padding:.5rem .8rem;background:#102A56;color:#fff;font-size:.85rem}' +
+      '.eiko-land-close{border:1px solid #c9a24b;background:transparent;color:#fff;border-radius:6px;padding:.35rem .7rem;font:600 .85rem var(--font-body,inherit);cursor:pointer;white-space:nowrap}' +
+      '.eiko-land-scroll{flex:1;overflow:auto;padding:.8rem;-webkit-overflow-scrolling:touch}' +
+      '.eiko-land table{border-collapse:collapse;width:100%;font-size:.95rem;line-height:1.5;color:#1c2433}' +
+      '.eiko-land th,.eiko-land td{border:1px solid #c8d0dc;padding:.55rem .7rem;text-align:left;vertical-align:top}' +
+      '.eiko-land thead th{background:#102A56;color:#fff}.eiko-land tbody th{background:#f4f6f9;font-weight:700}' +
       '.outils-band{background:var(--bg-subtle,#F4F6F9);padding:2.5rem 5%}' +
       '.outils-band h2{font-family:var(--font-title);color:var(--primary-blue);font-size:1.5rem;margin:0 0 .4rem}' +
       '.outils-intro{color:var(--text-muted);margin:0 0 .5rem}' +
@@ -920,6 +935,7 @@
     file: 'avertissement.html'
   };
   var NO_NOTICE = ['index.html', 'avertissement.html']; /* pages sans bandeau */
+  var NO_NOTICE_BRANCHES = ['comprendre'];             /* leçons purement pédagogiques : pas de bandeau (le lien en pied de page reste) */
 
   /* ---------- Boîte à outils : bande de l'accueil et page outils.html ---------- */
   function buildTools() {
@@ -959,8 +975,16 @@
   function addNotice() {
     if (NO_NOTICE.indexOf(page) !== -1) return;
     var main = document.querySelector('main');
-    if (!main || main.querySelector('.avertissement')) return;
+    if (!main || main.querySelector('.avertissement') || main.querySelector('.maj-page')) return;
     injectStyles();
+    if (current && NO_NOTICE_BRANCHES.indexOf(current.id) !== -1) {
+      if (item && item.maj) {
+        var maj = h('p', { class: 'maj-page', text: 'Mis à jour : ' + item.maj });
+        var art0 = main.querySelector('article.chapitre');
+        if (art0) art0.appendChild(maj); else main.appendChild(maj);
+      }
+      return;
+    }
     var box = h('aside', { class: 'avertissement', role: 'note', 'aria-label': 'Avertissement' }, [
       h('p', {}, [
         h('strong', { text: NOTICE.lead }),
@@ -991,6 +1015,88 @@
     if (pager) art.insertBefore(box, pager); else art.appendChild(box);
   }
 
+  /* ---------- Tableaux : bouton « Afficher en paysage » (téléphone tenu en portrait) ----------
+     Le tableau s'ouvre en plein écran. Si l'écran reste en portrait, il est tourné d'un quart de tour :
+     il suffit de tourner le téléphone vers la gauche pour le lire. Dès que l'écran passe en paysage
+     (rotation automatique, ou verrouillage obtenu sur Android), il se redresse tout seul. */
+  function addTableLandscape() {
+    var tables = Array.prototype.filter.call(document.querySelectorAll('main table'), function (t) {
+      var r = t.rows && t.rows[0];
+      return r && r.cells.length >= 3 && !t.closest('.eiko-land') && !t.classList.contains('no-land') &&
+             !t.querySelector('button, input, select, textarea');
+    });
+    if (!tables.length) return;
+    injectStyles();
+    var overlay = null, lastFocus = null, usedFs = false;
+
+    function onKey(e) { if (e.key === 'Escape') closeOverlay(); }
+    function cleanup() {
+      if (!overlay) return;
+      overlay.remove();
+      overlay = null;
+      document.documentElement.classList.remove('eiko-land-open');
+      document.removeEventListener('keydown', onKey);
+      try { if (screen.orientation && screen.orientation.unlock) screen.orientation.unlock(); } catch (err) {}
+      if (usedFs && document.fullscreenElement && document.exitFullscreen) {
+        try { var p = document.exitFullscreen(); if (p && p.catch) p.catch(function () {}); } catch (err) {}
+      }
+      usedFs = false;
+      if (lastFocus && lastFocus.focus) lastFocus.focus();
+    }
+    function closeOverlay() {
+      if (!overlay) return;
+      if (history.state && history.state.eikoTable) history.back();   /* le bouton « retour » du téléphone ferme aussi */
+      else cleanup();
+    }
+    window.addEventListener('popstate', function () { if (overlay) cleanup(); });
+    document.addEventListener('fullscreenchange', function () {
+      if (overlay && usedFs && !document.fullscreenElement) closeOverlay();
+    });
+
+    function openOverlay(table, trigger) {
+      if (overlay) return;
+      lastFocus = trigger;
+      var copy = table.cloneNode(true);
+      copy.removeAttribute('id');
+      Array.prototype.forEach.call(copy.querySelectorAll('[id]'), function (n) { n.removeAttribute('id'); });
+      var closeBtn = h('button', { type: 'button', class: 'eiko-land-close', 'aria-label': 'Fermer le tableau', text: '\u2715 Fermer' });
+      closeBtn.addEventListener('click', closeOverlay);
+      var scroller = h('div', { class: 'eiko-land-scroll', tabindex: '0' }, [copy]);
+      var box = h('div', { class: 'eiko-land-box' }, [
+        h('div', { class: 'eiko-land-bar' }, [
+          h('span', { class: 'eiko-land-hint', text: 'Tournez le téléphone d\u2019un quart de tour vers la gauche' }),
+          closeBtn
+        ]),
+        scroller
+      ]);
+      overlay = h('div', { class: 'eiko-land', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Tableau en plein écran' }, [box]);
+      document.body.appendChild(overlay);
+      document.documentElement.classList.add('eiko-land-open');
+      document.addEventListener('keydown', onKey);
+      try { history.pushState({ eikoTable: true }, ''); } catch (err) {}
+      closeBtn.focus();
+      /* Android (Chrome) : plein écran puis verrouillage en paysage ; ailleurs, le quart de tour prend le relais */
+      if (overlay.requestFullscreen) {
+        try {
+          var req = overlay.requestFullscreen();
+          if (req && req.then) {
+            req.then(function () {
+              usedFs = true;
+              if (screen.orientation && screen.orientation.lock) return screen.orientation.lock('landscape');
+            }).catch(function () {});
+          }
+        } catch (err) {}
+      }
+    }
+
+    tables.forEach(function (t) {
+      var btn = h('button', { type: 'button', class: 'eiko-table-btn', 'aria-haspopup': 'dialog', text: '\u21BB Afficher en paysage' });
+      btn.addEventListener('click', function () { openOverlay(t, btn); });
+      var wrap = (t.closest && t.closest('.tablewrap')) || t;
+      wrap.parentNode.insertBefore(btn, wrap);
+    });
+  }
+
   function addFooterLink() {
     var f = document.querySelector('footer');
     if (!f || f.querySelector('a[href="avertissement.html"]')) return;
@@ -1005,6 +1111,7 @@
     injectStyles();
     addSources();   /* d'abord les sources, puis l'avertissement tout en bas */
     addNotice();
+    addTableLandscape();
     addFooterLink();
     document.querySelectorAll('.subnav').forEach(function (n) { n.remove(); });
   }
