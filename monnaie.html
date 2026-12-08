@@ -13,7 +13,9 @@
 <link rel="stylesheet" href="css/lesson.css">
 <link rel="stylesheet" href="css/scene.css">
 <link rel="stylesheet" href="css/cartes.css">
+<link rel="stylesheet" href="css/animations-figures.css">
 <script src="js/site.js" defer></script>
+<script src="js/animations-figures.js" defer></script>
 </head>
 <body>
 <header>
@@ -58,7 +60,7 @@
     <p>Le troc a d'autres limites. Comment payer une baguette avec une vache, qu'on ne peut pas couper en morceaux ? Comment comparer la valeur d'un sac de blé et d'une paire de sabots, sans <strong>unité de compte</strong> commune ? Et comment garder sa richesse quand le pain rassit ?</p>
     <p>Les sociétés ont donc fini par adopter un bien que tout le monde accepte : sel, coquillages, bétail, puis métaux. C'est la naissance de la <strong>monnaie</strong>.</p>
     <figure>
-      <svg viewBox="0 0 760 230" role="img" aria-label="Trois personnes dont les besoins se répondent en boucle : sans monnaie, l'échange ne marche que si la boucle se referme">
+      <svg class="anim-fig" data-anim="troc" viewBox="0 0 760 230" role="img" aria-label="Trois personnes dont les besoins se répondent en boucle : sans monnaie, l'échange ne marche que si la boucle se referme">
         <defs><marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#C5A059"/></marker></defs>
         <g fill="#FFFFFF" stroke="#102A56" stroke-width="2"><rect x="295" y="8" width="170" height="56" rx="8"/><rect x="60" y="150" width="190" height="56" rx="8"/><rect x="510" y="150" width="190" height="56" rx="8"/></g>
         <g font-size="15" fill="#1F2937" text-anchor="middle">
@@ -105,7 +107,7 @@
     <p>Transporter des sacs de métal est pourtant risqué. On les confie à un orfèvre ou à un banquier, qui remet un <strong>reçu</strong>. Très vite, on échange le reçu plutôt que le métal : en Chine dès le XIe siècle, puis en Europe, ce sont les premiers billets.</p>
     <p>Les banquiers constatent que tous les déposants ne réclament pas leur or le même jour. Ils prêtent donc plus qu'ils ne détiennent : c'est la <strong>monnaie de crédit</strong>. Aujourd'hui, la plus grande part de la monnaie n'est plus ni pièce ni billet, mais une écriture dans un compte en banque.</p>
     <figure>
-      <svg viewBox="0 0 760 120" role="img" aria-label="Évolution de la monnaie : marchandises, pièces, billets, monnaie en compte">
+      <svg class="anim-fig" data-anim="evolution" viewBox="0 0 760 120" role="img" aria-label="Évolution de la monnaie : marchandises, pièces, billets, monnaie en compte">
         <defs><marker id="fl2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#C5A059"/></marker></defs>
         <g fill="#FFFFFF" stroke="#102A56" stroke-width="2"><rect x="8" y="26" width="162" height="66" rx="8"/><rect x="198" y="26" width="162" height="66" rx="8"/><rect x="388" y="26" width="162" height="66" rx="8"/><rect x="578" y="26" width="162" height="66" rx="8"/></g>
         <g stroke="#C5A059" stroke-width="2.5" marker-end="url(#fl2)"><path d="M172 59H194"/><path d="M362 59H384"/><path d="M552 59H574"/></g>
@@ -137,7 +139,7 @@
     <p>En juillet 1944, à Bretton Woods, aux États-Unis, 44 pays bâtissent un nouvel ordre : le <strong>dollar est convertible en or</strong> (35 dollars l'once), et les autres monnaies sont rattachées au dollar. Le FMI et la Banque mondiale naissent à cette occasion.</p>
     <p>Mais les États-Unis émettent de plus en plus de dollars, et beaucoup doutent qu'ils puissent tous être échangés contre de l'or. Le 15 août 1971, le président Nixon suspend la convertibilité. Les monnaies deviennent <strong>fiduciaires</strong> (du latin <em>fiducia</em>, la confiance) et leurs taux de change se mettent à flotter.</p>
     <figure>
-      <svg viewBox="0 0 760 150" role="img" aria-label="Frise : étalon-or, Bretton Woods en 1944, fin de la convertibilité en 1971, monnaies flottantes aujourd'hui">
+      <svg class="anim-fig" data-anim="frise" viewBox="0 0 760 150" role="img" aria-label="Frise : étalon-or, Bretton Woods en 1944, fin de la convertibilité en 1971, monnaies flottantes aujourd'hui">
         <line x1="40" y1="52" x2="720" y2="52" stroke="#102A56" stroke-width="3"/>
         <g fill="#C5A059" stroke="#FFFFFF" stroke-width="3"><circle cx="110" cy="52" r="11"/><circle cx="290" cy="52" r="11"/><circle cx="470" cy="52" r="11"/><circle cx="650" cy="52" r="11"/></g>
         <g text-anchor="middle" fill="#1F2937"><g font-size="15" font-weight="700"><text x="110" y="92">1870-1914</text><text x="290" y="92">1944</text><text x="470" y="92">1971</text><text x="650" y="92">Aujourd'hui</text></g>
@@ -167,7 +169,7 @@
     <p>Quand les taux sont déjà proches de zéro (crise de 2008, pandémie), elles utilisent un autre outil : le <strong>quantitative easing (QE)</strong>, ou assouplissement quantitatif. Elles créent de la monnaie pour acheter des obligations, surtout d'État. Les taux à long terme baissent et la liquidité augmente. En contrepartie, ces achats peuvent nourrir l'inflation et la hausse du prix des actifs.</p>
     <p>L'inverse, le <strong>quantitative tightening (QT)</strong>, ou resserrement quantitatif, consiste à laisser le bilan se réduire : la banque centrale ne remplace plus les titres arrivés à échéance. Exemple : le bilan de la Réserve fédérale américaine est passé d'environ 4 000 milliards de dollars fin 2019 à près de 9 000 milliards en 2022. Il a ensuite reculé d'environ 2 400 milliards, jusqu'à la fin officielle du QT le 1er décembre 2025. La Fed a ensuite recommencé à acheter des bons du Trésor à court terme, pour des raisons techniques de liquidité.</p>
     <figure>
-      <svg viewBox="0 0 760 210" role="img" aria-label="QE : le bilan de la banque centrale gonfle ; QT : il se réduit">
+      <svg class="anim-fig" data-anim="qeqt" viewBox="0 0 760 210" role="img" aria-label="QE : le bilan de la banque centrale gonfle ; QT : il se réduit">
         <g text-anchor="middle" font-size="15" fill="#1F2937"><text x="190" y="24" font-weight="700">QE : le bilan gonfle</text><text x="570" y="24" font-weight="700">QT : le bilan se réduit</text></g>
         <g fill="#C5A059"><rect x="110" y="110" width="40" height="40"/><rect x="170" y="70" width="40" height="80"/><rect x="230" y="30" width="40" height="120"/></g>
         <g fill="#102A56"><rect x="490" y="30" width="40" height="120"/><rect x="550" y="70" width="40" height="80"/><rect x="610" y="110" width="40" height="40"/></g>
@@ -211,7 +213,7 @@
     </div>
     <p>Quand le nombre d'utilisateurs est multiplié par 100 (de 10 à 1 000), le nombre de liens possibles est multiplié par plus de 11 000.</p>
     <figure>
-      <svg viewBox="0 0 600 150" role="img" aria-label="Boucle de l'effet de réseau : plus d'utilisateurs, une monnaie plus utile, encore plus d'utilisateurs">
+      <svg class="anim-fig" data-anim="reseau" viewBox="0 0 600 150" role="img" aria-label="Boucle de l'effet de réseau : plus d'utilisateurs, une monnaie plus utile, encore plus d'utilisateurs">
         <defs><marker id="ar5" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#C5A059"/></marker></defs>
         <text x="300" y="18" text-anchor="middle" font-size="14" font-weight="700" fill="#102A56">La boucle de l'effet de réseau</text>
         <g font-size="12" text-anchor="middle" fill="#1F2937">
