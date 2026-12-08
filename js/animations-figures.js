@@ -3,7 +3,7 @@
    Une entrée = { s: sélecteur, fx: effet, d: délais (s) élément par élément, v: variables CSS optionnelles }. */
 (function () {
   'use strict';
-  var figs = document.querySelectorAll('svg.anim-fig');
+  var figs = document.querySelectorAll('.anim-fig');   /* svg ou bloc HTML */
   if (!figs.length) return;
   if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   if (!('IntersectionObserver' in window)) return;
@@ -42,6 +42,12 @@
       { s: G + '5) > text:nth-child(-n+2)', fx: 'fx-fade', d: [0.5, 2.0] },
       { s: G + '3) > rect', fx: 'fx-bar', d: [3.0, 3.0, 3.0], v: { s0: [1, 1.5, 3] } },
       { s: G + '5) > text:nth-child(n+3)', fx: 'fx-fade', d: [3.2, 4.7] }
+    ],
+    /* 9. Vitesse de la monnaie (bloc HTML de barres) : sommet, creux, dernier point */
+    vitesse: [
+      { s: ':scope > .vb > span', fx: 'fx-fade', d: [0, 0.35, 0.7] },
+      { s: ':scope > .vb > .track > span', fx: 'fx-grow', d: [0.15, 0.5, 0.85], v: { du: ['1.1s'] } },
+      { s: ':scope > .vb > b', fx: 'fx-fade', d: [1.2, 1.55, 1.9] }
     ],
     /* 6. M1 / M2 / M3 : les barres s'emboîtent, de M1 à M3 (page « Liquidité et marchés ») */
     agregats: [
