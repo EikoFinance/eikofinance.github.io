@@ -43,6 +43,36 @@
       { s: G + '3) > rect', fx: 'fx-bar', d: [3.0, 3.0, 3.0], v: { s0: [1, 1.5, 3] } },
       { s: G + '5) > text:nth-child(n+3)', fx: 'fx-fade', d: [3.2, 4.7] }
     ],
+    /* 6. M1 / M2 / M3 : les barres s'emboîtent, de M1 à M3 (page « Liquidité et marchés ») */
+    agregats: [
+      { s: ':scope > text:nth-child(1)', fx: 'fx-fade', d: [0] },
+      { s: ':scope > text:nth-child(2), :scope > text:nth-child(5), :scope > text:nth-child(9)', fx: 'fx-fade', d: [0.2, 1.1, 2.3] },
+      { s: ':scope > rect:nth-child(3)', fx: 'fx-grow', d: [0.3], v: { du: ['0.7s'] } },
+      { s: ':scope > rect:nth-child(6), :scope > rect:nth-child(10)', fx: 'fx-fade', d: [1.2, 2.4] },
+      { s: ':scope > rect:nth-child(7)', fx: 'fx-grow', d: [1.5], v: { du: ['0.7s'] } },
+      { s: ':scope > rect:nth-child(11)', fx: 'fx-fade', d: [2.6] },
+      { s: ':scope > rect:nth-child(12)', fx: 'fx-grow', d: [3.0], v: { du: ['0.6s'] } },
+      { s: ':scope > text:nth-child(4), :scope > text:nth-child(8), :scope > text:nth-child(13)', fx: 'fx-fade', d: [1.0, 2.3, 3.7] },
+      { s: ':scope > text:nth-child(14), :scope > text:nth-child(15), :scope > text:nth-child(16)', fx: 'fx-fade', d: [2.2, 2.9, 3.5] },
+      { s: ':scope > rect:nth-child(n+17), :scope > text:nth-child(n+17)', fx: 'fx-fade', d: [4.0, 4.05, 4.2, 4.25, 4.4, 4.45] }
+    ],
+    /* 7. Corrélations : temps calme (courbes opposées), puis panique (elles baissent ensemble) */
+    correlations: [
+      { s: ':scope > rect:nth-child(1), :scope > rect:nth-child(6)', fx: 'fx-fade', d: [0, 2.4] },
+      { s: ':scope > polyline', fx: 'fx-trace', d: [0.3, 0.45, 2.7, 2.85], v: { du: ['1.6s'] } },
+      { s: ':scope > text:nth-child(4), :scope > text:nth-child(9)', fx: 'fx-fade', d: [0.1, 2.5] },
+      { s: ':scope > text:nth-child(5), :scope > text:nth-child(10)', fx: 'fx-fade', d: [2.0, 4.5] },
+      { s: ':scope > rect:nth-child(n+11), :scope > text:nth-child(12), :scope > text:nth-child(14)', fx: 'fx-fade', d: [0.2, 0.25, 0.3, 0.35] },
+      { s: ':scope > text:nth-child(15)', fx: 'fx-fade', d: [4.8] }
+    ],
+    /* 8. Cercle vicieux des appels de marge : quatre étapes, puis la boucle tourne en continu */
+    marge: [
+      { s: ':scope > rect', fx: 'fx-pop-relay', d: [0, 1.0, 2.0, 3.0],
+        v: { r: ['4.6s', '6.4s', '8.2s', '10s'], cy: ['7.2s'], bs: ['#D9DEE5'], bw: [1], bf: ['#F4F6F9'] } },
+      { s: ':scope > text:nth-child(-n+13)', fx: 'fx-pop', d: [0.05, 0.12, 1.05, 1.12, 2.05, 2.12, 3.05, 3.12] },
+      { s: ':scope > line', fx: 'fx-draw', d: [0.5, 1.5, 2.5, 3.5] },
+      { s: ':scope > text:last-child', fx: 'fx-fade', d: [4.2] }
+    ],
     /* 5. Effet de réseau : les trois boîtes apparaissent, puis la boucle tourne en continu */
     reseau: [
       { s: ':scope > text:nth-child(2)', fx: 'fx-fade', d: [0] },
@@ -54,10 +84,16 @@
     ]
   };
 
+  var LOOPS = { reseau: 1, marge: 1 };   /* figures qui tournent en continu : en pause hors écran */
+
   function prepare(svg, plan) {
     plan.forEach(function (e) {
       svg.querySelectorAll(e.s).forEach(function (el, i) {
-        if (e.fx === 'fx-draw') el.setAttribute('pathLength', '1');
+        if (e.fx === 'fx-draw' || e.fx === 'fx-trace') {          /* longueur réelle du tracé (path, line, polyline) */
+          var len = 0;
+          try { len = el.getTotalLength(); } catch (err) {}
+          el.style.setProperty('--len', String(len ? Math.ceil(len * 100) / 100 : 1));
+        }
         el.classList.add('fx', e.fx);
         el.style.setProperty('--d', (e.d[i] !== undefined ? e.d[i] : e.d[e.d.length - 1]) + 's');
         if (e.v) Object.keys(e.v).forEach(function (k) {
@@ -75,8 +111,8 @@
       if (en.isIntersecting) {
         svg.classList.add('anim-play');
         svg.classList.remove('anim-off');
-        if (svg.dataset.anim !== 'reseau') io.unobserve(svg);   /* une seule fois, sauf la boucle */
-      } else if (svg.dataset.anim === 'reseau') {
+        if (!LOOPS[svg.dataset.anim]) io.unobserve(svg);        /* une seule fois, sauf les boucles */
+      } else if (LOOPS[svg.dataset.anim]) {
         svg.classList.add('anim-off');                          /* boucle en pause hors écran */
       }
     });
