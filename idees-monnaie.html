@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Les idées clés pour comprendre la monnaie - EikoFinance</title>
+<meta name="description" content="Point focal, effet de réseau, lois de Gresham et de Thiers, effet Cantillon, dilemme de Triffin : pourquoi une monnaie naît, s'impose, tient, profite à certains et devient mondiale. Expliqué simplement.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/menu.css">
+<link rel="stylesheet" href="css/lesson.css">
+<link rel="stylesheet" href="css/scene.css">
+<link rel="stylesheet" href="css/cartes.css">
+<link rel="stylesheet" href="css/animations-figures.css">
+<script src="js/site.js" defer></script>
+<script src="js/animations-figures.js" defer></script>
+</head>
+<body>
+<header>
+  <div class="logo-container">
+    <img src="images/logo.jpg" alt="Logo Eiko Finance" class="logo-img">
+    <span class="logo-text">EIKO FINANCE</span>
+  </div>
+  <button class="menu-toggle" aria-label="Ouvrir le menu">☰</button>
+  <!-- Menu : généré par js/site.js (liste de secours si JavaScript est désactivé) -->
+  <nav>
+    <ul>
+      <li><a href="index.html#comprendre">Comprendre</a></li>
+      <li><a href="index.html#investir">Investir</a></li>
+      <li><a href="index.html#mesurer">Mesurer</a></li>
+      <li><a href="index.html#optimiser">Optimiser</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <p class="crumbs"><a href="index.html">Accueil</a> › <a href="index.html#comprendre">Comprendre</a> › Les idées clés pour comprendre la monnaie</p>
+
+  <section class="scene scene-hero img-courants">
+    <h1>Les idées clés pour comprendre la monnaie</h1>
+    <p>Pourquoi une monnaie naît-elle, s'impose-t-elle, tient-elle ? Qui en profite ? Pourquoi une monnaie mondiale est-elle fragile ? Sept idées d'économistes, de Schelling à Triffin, expliquées simplement.</p>
+    <a href="#intro" class="btn-gold">Commencer</a>
+  </section>
+
+  <section class="card-grid" aria-label="Sommaire de la leçon">
+    <a class="card" href="#intro"><h3>Le plan</h3><p>Sept idées, cinq questions.</p></a>
+    <a class="card" href="#chap1"><h3>Le point focal</h3><p>Comment une monnaie naît.</p></a>
+    <a class="card" href="#chap2"><h3>L'effet de réseau</h3><p>Pourquoi elle s'impose.</p></a>
+    <a class="card" href="#chap3"><h3>La loi de Gresham</h3><p>La mauvaise chasse la bonne.</p></a>
+    <a class="card" href="#chap4"><h3>La loi de Thiers</h3><p>La bonne chasse la mauvaise.</p></a>
+    <a class="card" href="#chap5"><h3>Turquie et Argentine</h3><p>Les deux lois dans le monde réel.</p></a>
+    <a class="card" href="#chap6"><h3>L'effet Cantillon</h3><p>Qui profite de la création monétaire ?</p></a>
+    <a class="card" href="#chap7"><h3>Le dilemme de Triffin</h3><p>Le piège d'une monnaie mondiale.</p></a>
+  </section>
+
+  <article class="chapitre" id="intro">
+    <h2>L'histoire raconte ce qui s'est passé, les idées expliquent pourquoi</h2>
+    <p class="accroche">« Sept idées, cinq questions : comment une monnaie naît, s'impose, tient, profite, voyage »</p>
+    <p>Dans <a href="monnaie.html">la leçon précédente</a>, tu as suivi la monnaie du troc aux monnaies numériques. Ici, on prend du recul avec sept idées d'économistes. Chacune répond à une question que l'histoire a posée, et elles s'enchaînent : une monnaie <strong>naît</strong>, elle <strong>s'impose</strong>, elle <strong>tient</strong>, elle <strong>profite</strong> à certains, puis elle devient <strong>mondiale</strong> (et fragile).</p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Idée</th><th>La question qu'elle pose</th><th>En une phrase</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Point de Schelling (chap. 1)</th><td>Pourquoi tout le monde choisit-il la même monnaie ?</td><td>On accepte ce que les autres acceptent</td></tr>
+          <tr><th scope="row">Loi de Metcalfe (chap. 2)</th><td>Pourquoi une monnaie dominante est-elle si difficile à déloger ?</td><td>Plus il y a d'utilisateurs, plus le réseau est utile</td></tr>
+          <tr><th scope="row">Loi de Gresham (chap. 3)</th><td>Que devient une bonne monnaie à côté d'une mauvaise ?</td><td>Si la loi impose la même valeur, on garde la bonne et on dépense la mauvaise</td></tr>
+          <tr><th scope="row">Loi de Thiers (chap. 4)</th><td>Et si chacun est libre de choisir ?</td><td>La bonne monnaie chasse la mauvaise</td></tr>
+          <tr><th scope="row">Effet Cantillon (chap. 6)</th><td>Qui profite de la création monétaire ?</td><td>Ceux qui reçoivent la monnaie en premier</td></tr>
+          <tr><th scope="row">Dilemme de Triffin (chap. 7)</th><td>Une monnaie mondiale peut-elle rester sûre ?</td><td>Pour être abondante, elle doit se multiplier ; en se multipliant, elle inspire moins confiance</td></tr>
+          <tr><th scope="row">Loi de Goodhart (voir <a href="macro.html">Macroéconomie</a>)</th><td>Un objectif chiffré est-il fiable ?</td><td>Quand une mesure devient un objectif, elle cesse souvent d'être une bonne mesure</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="pager"><a href="monnaie.html">← L'histoire de la monnaie</a><a class="next" href="#chap1">Le point focal →</a></div>
+  </article>
+
+  <article class="chapitre" id="chap1">
+    <h2>Le point focal : comment une monnaie naît</h2>
+    <p class="accroche">« Pourquoi tout le monde choisit-il la même chose ? »</p>
+    <p>Imagine deux inconnus qui doivent se retrouver demain à New York, sans pouvoir se parler, sans heure ni lieu convenus. Où vont-ils ? Beaucoup répondent : <strong>à la gare Grand Central, à midi</strong>. Pourquoi ? Non parce que c'est objectivement le meilleur endroit, mais parce que chacun pense que l'autre pensera à la même évidence. L'économiste Thomas Schelling (1921-2016, prix Nobel en 2005) a appelé cela un <strong>point focal</strong>, ou « point de Schelling » : une solution que chacun choisit parce qu'il s'attend à ce que les autres la choisissent aussi.</p>
+    <p>La monnaie fonctionne de cette façon. Dans le village de Camille, plusieurs biens circulent : le sel, les coquillages, le grain. Si la plupart des gens acceptent plutôt le sel, chacun a intérêt à accepter du sel lui aussi, car il sait qu'il pourra le redonner. Peu à peu, tout le monde converge vers le même bien. On l'accepte <strong>non pour lui-même, mais parce que les autres l'acceptent</strong>. L'économiste autrichien Carl Menger décrivait déjà, en 1892, comment la monnaie peut naître spontanément de cette façon.</p>
+    <ul class="liste">
+      <li><strong>Le point focal peut être naturel</strong> : l'or ou l'argent, durables et rares, sont devenus un choix évident pour beaucoup de sociétés.</li>
+      <li><strong>Il peut être imposé</strong> : un État qui exige l'impôt dans sa monnaie crée un point focal que tout le monde est obligé de suivre (c'est la lecture de la théorie dite « chartaliste »).</li>
+      <li><strong>Il peut changer</strong> : quand la confiance disparaît, un nouveau point focal peut émerger, comme on le voit avec les débats sur l'or ou les cryptomonnaies (voir pages <a href="or-argent.html">Or &amp; argent</a> et <a href="crypto.html">Cryptomonnaies</a>).</li>
+    </ul>
+    <p class="renvoi">Dans l'histoire : <a href="monnaie.html#chap1">le troc et ses limites</a>.</p>
+    <div class="retenir">
+      <strong>3 idées à retenir</strong>
+      <ul>
+        <li>Un point focal est une solution que chacun choisit parce qu'il s'attend à ce que les autres la choisissent.</li>
+        <li>Une monnaie peut naître sans que personne ne la décrète : on l'accepte parce que les autres l'acceptent.</li>
+        <li>Le point focal peut être naturel (l'or), imposé (l'impôt payé dans une monnaie) ou changer quand la confiance disparaît.</li>
+      </ul>
+    </div>
+    <div class="pager"><a href="#intro">← Le plan</a><a class="next" href="#chap2">L'effet de réseau →</a></div>
+  </article>
+
+  <article class="chapitre" id="chap2">
+    <h2>L'effet de réseau : comment une monnaie s'impose</h2>
+    <p class="accroche">« Pourquoi une monnaie dominante est-elle si difficile à déloger ? »</p>
+    <p>Le point focal explique <strong>comment</strong> une monnaie est choisie. L'effet de réseau explique pourquoi elle <strong>reste</strong> choisie.</p>
+    <p>Un téléphone seul ne sert à rien. Deux téléphones permettent une conversation. À mesure que le réseau grandit, chaque nouveau téléphone relie le nouvel utilisateur à tous les autres : le réseau devient plus utile pour tout le monde. C'est l'<strong>effet de réseau</strong>. L'ingénieur Robert Metcalfe, co-inventeur d'Ethernet, en a proposé une règle simple, devenue la <strong>loi de Metcalfe</strong> : la valeur d'un réseau croît comme le <strong>carré</strong> du nombre d'utilisateurs, car le nombre de liens possibles entre n utilisateurs est n × (n − 1) ÷ 2.</p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Nombre d'utilisateurs</th><th>Liens possibles entre eux</th></tr></thead>
+        <tbody>
+          <tr><td>10</td><td>45</td></tr>
+          <tr><td>20</td><td>190</td></tr>
+          <tr><td>100</td><td>4 950</td></tr>
+          <tr><td>1 000</td><td>499 500</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Quand le nombre d'utilisateurs est multiplié par 100 (de 10 à 1 000), le nombre de liens possibles est multiplié par plus de 11 000.</p>
+    <figure>
+      <svg class="anim-fig" data-anim="reseau" viewBox="0 0 600 150" role="img" aria-label="Boucle de l'effet de réseau : plus d'utilisateurs, une monnaie plus utile, encore plus d'utilisateurs">
+        <defs><marker id="ar5" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#C5A059"/></marker></defs>
+        <text x="300" y="18" text-anchor="middle" font-size="14" font-weight="700" fill="#102A56">La boucle de l'effet de réseau</text>
+        <g font-size="12" text-anchor="middle" fill="#1F2937">
+          <rect x="10" y="40" width="165" height="70" rx="8" fill="#FFFFFF" stroke="#102A56"/><text x="92" y="70" font-weight="700">Plus de gens</text><text x="92" y="88">acceptent la monnaie</text>
+          <rect x="217" y="40" width="165" height="70" rx="8" fill="#FFFFFF" stroke="#102A56"/><text x="300" y="70" font-weight="700">Elle devient plus</text><text x="300" y="88">utile et plus liquide</text>
+          <rect x="425" y="40" width="165" height="70" rx="8" fill="#FFFFFF" stroke="#C5A059" stroke-width="2"/><text x="507" y="70" font-weight="700">Encore plus de gens</text><text x="507" y="88">veulent l'utiliser</text>
+        </g>
+        <g stroke="#C5A059" stroke-width="3" marker-end="url(#ar5)"><line x1="178" y1="75" x2="212" y2="75"/><line x1="385" y1="75" x2="420" y2="75"/></g>
+        <text x="300" y="140" text-anchor="middle" font-size="12" fill="#4B5563">La boucle peut aussi tourner à l'envers : quand les gens partent, le réseau perd de l'intérêt.</text>
+      </svg>
+      <figcaption>Un cercle vertueux (ou vicieux) : c'est ce qui explique qu'une monnaie dominante est très difficile à déloger.</figcaption>
+    </figure>
+    <div class="alerte"><strong>Attention : une règle, pas une loi exacte.</strong> La loi de Metcalfe est une heuristique, souvent surutilisée. Tous les liens n'ont pas la même valeur (on ne parle pas avec tous les contacts possibles), et des chercheurs ont montré qu'elle surestime la valeur : ils proposent plutôt une croissance en n × log(n). Elle est souvent invoquée pour justifier le prix de réseaux sociaux ou de cryptomonnaies, ce qui doit inciter à la prudence : un réseau a de la valeur s'il est <em>utilisé</em>, pas seulement s'il est grand.</div>
+
+    <p class="renvoi">Cet effet aide à expliquer la place du dollar : les chiffres sont dans <a href="monnaie.html#chap5">la leçon sur l'histoire de la monnaie</a>.</p>
+    <div class="retenir">
+      <strong>3 idées à retenir</strong>
+      <ul>
+        <li>Plus une monnaie est utilisée, plus elle est utile, donc plus elle est utilisée : c'est l'effet de réseau.</li>
+        <li>La loi de Metcalfe est une règle d'estimation : elle surestime souvent la valeur d'un réseau.</li>
+        <li>La boucle peut tourner à l'envers : quand les gens partent, le réseau perd de son intérêt.</li>
+      </ul>
+    </div>
+    <div class="pager"><a href="#chap1">← Le point focal</a><a class="next" href="#chap3">La loi de Gresham →</a></div>
+  </article>
+
+  <article class="chapitre" id="chap3">
+    <h2>La loi de Gresham : la mauvaise monnaie chasse la bonne</h2>
+    <p class="accroche">« Quelle pièce garde-t-on, et laquelle dépense-t-on ? »</p>
+    <p>Quand deux monnaies circulent côte à côte, deux lois décrivent ce que font les gens. Elles ont l'air de se contredire, mais elles s'appliquent à deux situations différentes. Tout se joue sur une seule question : <strong>est-ce que quelqu'un impose le prix ?</strong> Le schéma résume les deux ; la suite détaille Gresham d'abord, puis Thiers.</p>
+    <figure class="graph">
+      <svg class="anim-fig" data-anim="gresham" viewBox="0 0 760 260" role="img" aria-label="Deux schémas côte à côte. Gresham : la loi impose la même valeur, on garde la bonne monnaie et on dépense la mauvaise. Thiers : le choix est libre, on accepte la bonne monnaie et on refuse la mauvaise." xmlns="http://www.w3.org/2000/svg" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="12"><defs><marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#C5A059"/></marker></defs><rect x="10" y="10" width="355" height="240" rx="10" fill="#FFFFFF" stroke="#D9DEE5" stroke-width="1"/><text x="187.5" y="40" text-anchor="middle" font-size="15" font-weight="700" fill="#0A1C3B">Gresham : le prix est imposé</text><text x="187.5" y="58" text-anchor="middle" font-size="11" font-weight="400" fill="#5B6577">la loi fixe la même valeur aux deux</text><rect x="30" y="80" width="125" height="48" rx="8" fill="#FFF6DC" stroke="#C5A059" stroke-width="2"/><text x="92.5" y="109" text-anchor="middle" font-size="12" font-weight="700" fill="#0A1C3B">Bonne monnaie</text><rect x="30" y="150" width="125" height="48" rx="8" fill="#F4F6F9" stroke="#8892A6" stroke-width="1.5"/><text x="92.5" y="179" text-anchor="middle" font-size="12" font-weight="700" fill="#0A1C3B">Mauvaise monnaie</text><line x1="158" y1="104" x2="203" y2="104" stroke="#C5A059" stroke-width="2.5" marker-end="url(#ahg)"/><line x1="158" y1="174" x2="203" y2="174" stroke="#C5A059" stroke-width="2.5" marker-end="url(#ahg)"/><rect x="208" y="80" width="147" height="48" rx="8" fill="#F4F6F9" stroke="#8892A6" stroke-width="1.5" stroke-dasharray="5 4"/><text x="281.5" y="101" text-anchor="middle" font-size="12" font-weight="700" fill="#0A1C3B">On la garde</text><text x="281.5" y="118" text-anchor="middle" font-size="10.5" font-weight="400" fill="#5B6577">dans le coffre</text><rect x="208" y="150" width="147" height="48" rx="8" fill="#102A56" stroke="#102A56" stroke-width="1.5"/><text x="281.5" y="171" text-anchor="middle" font-size="12" font-weight="700" fill="#FFFFFF">On la dépense</text><text x="281.5" y="188" text-anchor="middle" font-size="10.5" font-weight="400" fill="#D9E2F2">elle circule</text><text x="187.5" y="228" text-anchor="middle" font-size="12" font-weight="700" fill="#102A56">On paie avec la mauvaise, on garde la bonne.</text><rect x="395" y="10" width="355" height="240" rx="10" fill="#FFFFFF" stroke="#D9DEE5" stroke-width="1"/><text x="572.5" y="40" text-anchor="middle" font-size="15" font-weight="700" fill="#0A1C3B">Thiers : le choix est libre</text><text x="572.5" y="58" text-anchor="middle" font-size="11" font-weight="400" fill="#5B6577">chacun accepte ou refuse</text><rect x="415" y="80" width="125" height="48" rx="8" fill="#FFF6DC" stroke="#C5A059" stroke-width="2"/><text x="477.5" y="109" text-anchor="middle" font-size="12" font-weight="700" fill="#0A1C3B">Bonne monnaie</text><rect x="415" y="150" width="125" height="48" rx="8" fill="#F4F6F9" stroke="#8892A6" stroke-width="1.5"/><text x="477.5" y="179" text-anchor="middle" font-size="12" font-weight="700" fill="#0A1C3B">Mauvaise monnaie</text><line x1="543" y1="104" x2="588" y2="104" stroke="#C5A059" stroke-width="2.5" marker-end="url(#ahg)"/><line x1="543" y1="174" x2="588" y2="174" stroke="#C5A059" stroke-width="2.5" marker-end="url(#ahg)"/><rect x="593" y="80" width="147" height="48" rx="8" fill="#102A56" stroke="#102A56" stroke-width="1.5"/><text x="666.5" y="101" text-anchor="middle" font-size="12" font-weight="700" fill="#FFFFFF">On l'accepte</text><text x="666.5" y="118" text-anchor="middle" font-size="10.5" font-weight="400" fill="#D9E2F2">elle circule</text><rect x="593" y="150" width="147" height="48" rx="8" fill="#F4F6F9" stroke="#8892A6" stroke-width="1.5" stroke-dasharray="5 4"/><text x="666.5" y="171" text-anchor="middle" font-size="12" font-weight="700" fill="#0A1C3B">On la refuse</text><text x="666.5" y="188" text-anchor="middle" font-size="10.5" font-weight="400" fill="#5B6577">on s'en débarrasse</text><text x="572.5" y="228" text-anchor="middle" font-size="12" font-weight="700" fill="#102A56">On réclame la bonne, on repousse la mauvaise.</text></svg>
+      <figcaption>Même point de départ (une bonne et une mauvaise monnaie), deux issues opposées : tout dépend de qui fixe la valeur.</figcaption>
+    </figure>
+    <p>L'économiste Robert Mundell a résumé la nuance en une phrase : la mauvaise monnaie chasse la bonne <strong>à condition que les deux s'échangent au même prix</strong>. Si on enlève cette condition, c'est le contraire qui se produit.</p>
+    <h3>Un exemple dans un village</h3>
+    <p>Dans le village de Camille circulent deux pièces d'« 1 écu » : l'une de bon poids, l'autre limée sur les bords. Le roi a décidé que les deux valent la même chose. Que fait Camille ? Elle <strong>garde la bonne pièce</strong> et <strong>paie avec la mauvaise</strong>. Tout le monde fait de même : les mauvaises pièces circulent, les bonnes disparaissent dans les coffres.</p>
+    <h3>Pourquoi ce réflexe ?</h3>
+    <p>Pour Camille, le calcul est simple. Imaginons (chiffres fictifs) que la bonne pièce contienne 10 g d'argent et la pièce limée 8 g. Pour le boulanger, les deux valent « 1 écu ». Payer avec la bonne pièce, c'est offrir 2 g d'argent pour rien. Payer avec la limée, c'est garder ces 2 g. Chacun fait donc le même calcul : on paie avec la limée, on garde (ou on fond) la bonne.</p>
+    <div class="alerte"><strong>La condition clé :</strong> la loi de Gresham ne joue que lorsque la loi <strong>oblige</strong> à accepter les deux monnaies au même prix (c'est ce qu'on appelle le « cours légal »). Le boulanger ne peut pas refuser la pièce limée : c'est ce qui permet à Camille de s'en débarrasser.</div>
+    <h3>D'où vient ce nom ?</h3>
+    <p>L'exemple historique le plus célèbre est celui d'Henri VIII d'Angleterre. Pour financer ses guerres, il fait frapper de 1544 à 1551 des pièces contenant de moins en moins d'argent, jusqu'à environ un tiers au lieu de 92,5 %, tout en leur gardant la même valeur affichée. Les anciennes pièces de bonne qualité disparaissent de la circulation. En 1558, le financier Thomas Gresham (1519-1579) explique le phénomène à la reine Élisabeth Ire, qui fait retirer les mauvaises pièces et frapper de nouvelles pièces de bonne qualité en 1560. Ce n'est qu'en 1858 que l'économiste Henry Dunning Macleod donne à cette observation le nom de Gresham. Elle était connue bien avant : le dramaturge grec Aristophane la décrivait déjà au Ve siècle avant notre ère, dans <em>Les Grenouilles</em>.</p>
+    <h3>Un exemple plus récent</h3>
+    <p>Aux États-Unis, la loi de 1965 a remplacé l'argent des pièces de dix et de vingt-cinq cents par des alliages bon marché. Les anciennes pièces en argent, qui valaient plus que leur valeur affichée, ont presque disparu de la circulation, gardées par les particuliers.</p>
+
+        <p class="renvoi">Dans l'histoire : <a href="monnaie.html#chap2">des pièces aux billets</a>.</p>
+    <div class="retenir">
+      <strong>3 idées à retenir</strong>
+      <ul>
+        <li>Gresham joue quand la loi impose la même valeur à deux monnaies de qualité différente (cours légal).</li>
+        <li>On paie avec la mauvaise et on garde la bonne : la bonne monnaie disparaît des échanges.</li>
+        <li>Le phénomène est connu depuis l'Antiquité ; il porte le nom du financier Thomas Gresham (XVIe siècle).</li>
+      </ul>
+    </div>
+    <div class="pager"><a href="#chap2">← L'effet de réseau</a><a class="next" href="#chap4">La loi de Thiers →</a></div>
+  </article>
+
+  <article class="chapitre" id="chap4">
+    <h2>La loi de Thiers : la bonne monnaie chasse la mauvaise</h2>
+    <p class="accroche">« Et si plus personne n'impose le prix ? »</p>
+    <h3>Et si plus personne n'impose le prix ?</h3>
+    <p>Reprenons le village, mais changeons une chose : le roi n'oblige plus personne. Le boulanger peut refuser la pièce limée, ou ne la prendre que pour la moitié d'un écu. Camille ne peut plus « refiler » sa mauvaise pièce au même prix que la bonne. Que se passe-t-il ? Chacun préfère recevoir la bonne monnaie et se méfie de l'autre. La bonne monnaie revient dans les échanges, la mauvaise est refusée ou dépréciée. C'est la <strong>loi de Thiers</strong>, que l'on appelle aussi la « loi de Gresham inversée ».</p>
+    <p>Cela arrive surtout quand une monnaie s'effondre : les commerçants refusent d'être payés avec elle, ou calculent leurs prix en dollars. Les économistes parlent alors de <strong>dollarisation</strong> : une devise étrangère prend peu à peu la place de la monnaie locale.</p>
+    <h3>Pourquoi « Thiers » ?</h3>
+    <p>Adolphe Thiers (1797-1877) fut historien, puis homme d'État : premier président de la IIIe République. Il a raconté l'effondrement des <strong>assignats</strong>, le papier-monnaie de la Révolution française. Mais l'étiquette « loi de Thiers » est bien plus récente : elle a été proposée par l'économiste suisse Peter Bernholz, au début des années 2000.</p>
+    <h3>Les assignats : les deux lois, l'une après l'autre</h3>
+    <p>L'histoire des assignats montre bien comment on passe de l'une à l'autre. Entre 1790 et 1796, l'État émet des dizaines de milliards de livres d'assignats et les impose au même prix que les pièces. Les pièces d'or et d'argent se cachent : c'est <strong>Gresham</strong>. Puis les assignats perdent presque toute leur valeur. Plus personne n'en veut, on les abandonne vers 1796, et les pièces reprennent leur place : c'est <strong>Thiers</strong>.</p>
+    <p>Quand la monnaie devient presque sans valeur, le refus est total : c'est ce qu'on a vu dans l'Allemagne de 1923 ou au Zimbabwe vers 2009, où des devises étrangères ont fini par remplacer la monnaie nationale.</p>
+
+        <h3>Les deux lois côte à côte</h3>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Critère</th><th>Loi de Gresham</th><th>Loi de Thiers</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">La phrase</th><td>« La mauvaise monnaie chasse la bonne »</td><td>« La bonne monnaie chasse la mauvaise »</td></tr>
+          <tr><th scope="row">La condition</th><td>La loi impose la même valeur aux deux monnaies (cours légal, taux de change fixé)</td><td>Chacun est libre d'accepter ou de refuser chaque monnaie</td></tr>
+          <tr><th scope="row">Qui décide du prix</th><td>L'État</td><td>Le marché, c'est-à-dire chacun de nous</td></tr>
+          <tr><th scope="row">Ce que font les gens</th><td>Ils paient avec la mauvaise et gardent la bonne</td><td>Ils refusent la mauvaise et réclament la bonne</td></tr>
+          <tr><th scope="row">Le résultat</th><td>La bonne monnaie disparaît des échanges (coffres, fonte, exportation)</td><td>La mauvaise monnaie perd son rôle (la dollarisation en est la forme moderne)</td></tr>
+          <tr><th scope="row">Exemples</th><td>Pièces limées sous Henri VIII, pièces d'argent américaines après 1965, assignats imposés au pair</td><td>Assignats abandonnés vers 1796, Allemagne en 1923, Zimbabwe vers 2009</td></tr>
+          <tr><th scope="row">La question à se poser</th><td>« Avec laquelle des deux est-ce que je <strong>paie</strong> ? »</td><td>« Dans quelle monnaie est-ce que je <strong>compte et j'épargne</strong> ? »</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+        <div class="retenir">
+      <strong>3 idées à retenir</strong>
+      <ul>
+        <li>Quand chacun est libre de choisir, c'est la bonne monnaie qui reprend sa place.</li>
+        <li>Dans un pays en crise, cela prend la forme de la dollarisation.</li>
+        <li>Les assignats ont connu les deux lois, l'une après l'autre : Gresham quand ils étaient imposés, Thiers quand ils ont été rejetés.</li>
+      </ul>
+    </div>
+    <div class="pager"><a href="#chap3">← La loi de Gresham</a><a class="next" href="#chap5">Turquie et Argentine →</a></div>
+  </article>
+
+  <article class="chapitre" id="chap5">
+    <h2>Gresham et Thiers dans le monde d'aujourd'hui</h2>
+    <p class="accroche">« Que font les gens quand leur monnaie perd sa valeur ? »</p>
+    <h3>La Turquie, 2021-2023</h3>
+    <p>Fin 2021, la lire a perdu la moitié de sa valeur face au dollar en quelques semaines, et l'inflation a atteint 85,5 % sur un an en octobre 2022, son plus haut niveau depuis 1998. Les Turcs se sont débarrassés de leurs lires pour acheter des devises et de l'or : la part des dépôts bancaires en devises a atteint 63 % en décembre 2021, et entre fin 2021 et février 2023, les résidents ont ajouté environ 28 milliards de dollars d'or à leurs avoirs. La « mauvaise » monnaie était dépensée ou changée au plus vite, la « bonne » mise de côté.</p>
+    <h3>L'Argentine, du réflexe de 1989 aux « dollars du matelas »</h3>
+    <p>En Argentine, ce réflexe est plus ancien encore. En juillet 1989, les prix ont augmenté d'environ 197 % en un seul mois : ils ont presque triplé en quelques semaines. Les Argentins changeaient leur argent contre des dollars dès la paie reçue, avant qu'il ne perde encore de la valeur. Le réflexe a survécu : fin 2025, ils gardaient environ 255 milliards de dollars en dehors du système bancaire, les fameux « dollars du matelas » (estimation de l'INDEC).</p>
+    <div class="alerte"><strong>Hyperinflation ou pas ?</strong> On parle d'<strong>hyperinflation</strong> à partir de 50 % de hausse des prix <strong>par mois</strong>. L'Argentine de juillet 1989 en est un cas. La Turquie de 2022 (85,5 % sur un an) et l'Argentine de 2023 (211,4 % sur l'année, 25,5 % en décembre) restent en dessous de ce seuil : ce sont de très fortes inflations, pas de l'hyperinflation.</div>
+    <h3>Gresham ou Thiers ? Les deux à la fois</h3>
+    <p>Dans ces deux pays, la monnaie nationale reste la monnaie légale : on l'utilise pour les salaires, les impôts et les achats courants, et on la dépense le plus vite possible. C'est le côté <strong>Gresham</strong>. Mais pour épargner, ou pour fixer le prix d'une maison, beaucoup choisissent le dollar ou l'or, qui prennent peu à peu la place de la monnaie locale dans ces rôles. C'est le côté <strong>Thiers</strong>. On paie avec la mauvaise, on épargne avec la bonne.</p>
+
+        <h3>Que font les États pour retenir leur monnaie ?</h3>
+    <p>Face à cette fuite, un État dispose de quelques leviers, qui ont tous un coût.</p>
+    <ul class="liste">
+      <li><strong>Imposer.</strong> Obliger à accepter la monnaie locale (cours légal) et limiter l'usage des devises. On retrouve alors l'univers de Gresham : monnaie forcée d'un côté, bonne monnaie cachée de l'autre.</li>
+      <li><strong>Contrôler les changes.</strong> Limiter l'achat de dollars. Le plus souvent, cela fait apparaître un marché parallèle où le dollar s'échange plus cher qu'au taux officiel : l'Argentine l'a connu avec son « dollar blue ».</li>
+      <li><strong>Rendre la monnaie locale attrayante.</strong> Remonter les taux d'intérêt, ou, comme la Turquie à partir du 20 décembre 2021, protéger l'épargne en lires contre la baisse de la lire face aux devises. La part des dépôts en devises est retombée de 63 % à 39 % en mars 2023, mais les achats d'or ont continué, et le coût du dispositif pèse sur le budget de l'État.</li>
+      <li><strong>Fixer ou abandonner sa monnaie.</strong> L'Argentine a fixé le peso au dollar en 1991. L'Équateur (en 2000) et le Salvador (en 2001) ont adopté le dollar américain comme monnaie officielle.</li>
+    </ul>
+
+        <h3>Ce que cela change pour toi</h3>
+    <ul class="liste">
+      <li><strong>Un thermomètre de confiance.</strong> Quand les habitants d'un pays courent vers le dollar ou l'or, c'est un signal : la part des dépôts en devises, l'écart entre le taux officiel et le taux du marché parallèle, l'inflation. Ces indicateurs aident à comprendre le risque d'un pays.</li>
+      <li><strong>Un rendement en monnaie locale n'est pas un rendement en euros.</strong> Exemple fictif : un placement rapporte 40 % en lires, mais la lire perd la moitié de sa valeur face à l'euro. En euros, 1,4 × 0,5 = 0,7 : on a perdu environ 30 %. Dans les pays à forte inflation, un chiffre flatteur en monnaie locale peut cacher une perte réelle.</li>
+      <li><strong>Le bitcoin, un cas débattu.</strong> On invoque parfois Gresham : on garde ses bitcoins en espérant qu'ils montent, et on dépense ses euros. Mais personne n'impose la même valeur aux deux : certains y voient plutôt un effet Thiers, comme dans les pays où la monnaie locale s'effondre. Le débat reste ouvert (voir la page <a href="crypto.html">Cryptomonnaies</a>).</li>
+      <li><strong>Des lois de comportement, pas des prévisions.</strong> Elles décrivent ce que les gens font dans certaines conditions. Elles ne disent ni quand une monnaie va s'effondrer, ni quoi acheter.</li>
+    </ul>
+    <div class="retenir">
+      <strong>5 idées à retenir</strong>
+      <ul>
+        <li>Tout dépend d'une question : est-ce que quelqu'un impose le prix entre les deux monnaies ?</li>
+        <li>Si oui (Gresham), on paie avec la mauvaise monnaie et on garde la bonne.</li>
+        <li>Si non (Thiers), la bonne monnaie reprend sa place et la mauvaise est refusée.</li>
+        <li>Dans un pays à forte inflation, les deux se produisent ensemble : on paie en monnaie locale, on épargne en dollars ou en or.</li>
+        <li>Une forte inflation n'est pas forcément de l'hyperinflation, qui commence à 50 % de hausse par mois.</li>
+      </ul>
+    </div>
+
+        <div class="pager"><a href="#chap4">← La loi de Thiers</a><a class="next" href="#chap6">L'effet Cantillon →</a></div>
+  </article>
+
+  <article class="chapitre" id="chap6">
+    <h2>L'effet Cantillon : qui reçoit la monnaie en premier ?</h2>
+    <p class="accroche">« Quand on crée de la monnaie, qui en profite d'abord ? »</p>
+    <p>Richard Cantillon (vers 1680-1734), banquier et économiste d'origine irlandaise installé à Paris, a observé une chose subtile dans son <em>Essai sur la nature du commerce en général</em> (publié en 1755) : quand de la monnaie nouvelle est créée, elle n'arrive pas partout en même temps ni de façon égale. Ceux qui la <strong>reçoivent en premier</strong> peuvent dépenser avant que les prix ne montent. Ceux qui la reçoivent en dernier trouvent des prix déjà plus élevés pour des revenus qui n'ont pas encore bougé.</p>
+    <p>Un exemple simplifié : la banque centrale crée de la monnaie et la verse d'abord à des institutions financières, qui achètent des obligations ou des actions. Le prix de ces actifs monte. Plus tard, une partie de cet argent circule vers des commerçants, puis vers des salariés, dont les revenus augmentent plus lentement. Selon cette lecture, le QE profiterait d'abord à ceux qui détiennent des actifs.</p>
+    <p>Cette idée est débattue. Pour certains économistes, notamment dans la tradition autrichienne (voir la page <a href="courants.html#chap3">Courants de pensée</a>), c'est une des conséquences majeures de la création monétaire. D'autres rappellent que le QE a aussi évité des faillites, soutenu l'emploi et empêché une déflation, et que mesurer l'effet exact de la création monétaire sur les inégalités est difficile. Ce qui est sûr, c'est que la monnaie ne se répartit jamais « d'un coup, également » : l'ordre de distribution compte.</p>
+    <p class="renvoi">Dans l'histoire : <a href="monnaie.html#chap4">la dette, le QE et le QT</a>.</p>
+    <div class="retenir">
+      <strong>3 idées à retenir</strong>
+      <ul>
+        <li>La monnaie nouvelle n'arrive pas partout en même temps, ni de façon égale.</li>
+        <li>Ceux qui la reçoivent en premier peuvent dépenser avant que les prix ne montent.</li>
+        <li>L'idée est débattue : le QE a aussi évité des faillites et soutenu l'emploi, et mesurer l'effet exact est difficile.</li>
+      </ul>
+    </div>
+    <div class="pager"><a href="#chap5">← Gresham et Thiers aujourd'hui</a><a class="next" href="#chap7">Le dilemme de Triffin →</a></div>
+  </article>
+
+  <article class="chapitre" id="chap7">
+    <h2>Le dilemme de Triffin : le piège d'une monnaie mondiale</h2>
+    <p class="accroche">« Peut-on fournir une monnaie au monde sans la fragiliser ? »</p>
+    <p>En 1960, l'économiste belgo-américain Robert Triffin (1911-1993) publie <em>L'Or et la crise du dollar</em> et décrit un paradoxe, que l'on appelle le <strong>dilemme de Triffin</strong>. Le monde a besoin de toujours plus de dollars pour commercer et pour garder des réserves. Pour les lui fournir, les États-Unis doivent envoyer des dollars à l'étranger, donc dépenser plus qu'ils ne gagnent avec le reste du monde : ils sont en déficit extérieur. Mais plus il y a de dollars en circulation, plus on doute que les États-Unis aient assez d'or pour tous les échanger à 35 dollars l'once.</p>
+    <p>Autrement dit : <strong>pour que la monnaie de réserve soit disponible, il faut qu'elle soit abondante ; mais plus elle est abondante, moins elle est sûre</strong>. Ce dilemme explique en grande partie la rupture de 1971. Il continue de se poser, sous une autre forme, aujourd'hui : un pays qui émet la monnaie de réserve mondiale doit accepter des déficits, avec des conséquences politiques et financières.</p>
+    <p class="renvoi">Dans l'histoire : <a href="monnaie.html#chap3">l'or et Bretton Woods</a>, puis <a href="monnaie.html#chap5">le dollar aujourd'hui</a>.</p>
+    <div class="retenir">
+      <strong>3 idées à retenir</strong>
+      <ul>
+        <li>Le monde a besoin de toujours plus de monnaie de réserve pour commercer.</li>
+        <li>Pour la fournir, le pays émetteur doit être en déficit ; mais plus elle est abondante, moins elle est sûre.</li>
+        <li>Ce dilemme explique en grande partie la rupture de 1971 et continue de se poser aujourd'hui.</li>
+      </ul>
+    </div>
+    <p class="note-hist"><strong>Pour aller plus loin :</strong> Robert Mundell, « Uses and Abuses of Gresham's Law in the History of Money » (1998) ; Peter Bernholz, <em>Monetary Regimes and Inflation</em> (2003). Pour les courants de pensée, voir <a href="courants.html#chap3">Courants de pensée</a>.</p>
+
+    <h3>Le jargon traduit</h3>
+    <dl class="glossaire">
+      <dt>Point focal (point de Schelling)</dt><dd>Une solution que chacun choisit parce qu'il s'attend à ce que les autres la choisissent aussi.</dd>
+      <dt>Effet de réseau</dt><dd>Le fait qu'un bien ou un service devient plus utile à mesure que davantage de gens l'utilisent.</dd>
+      <dt>Loi de Metcalfe</dt><dd>La règle selon laquelle la valeur d'un réseau croît comme le carré du nombre d'utilisateurs (une approximation).</dd>
+      <dt>Cours légal</dt><dd>L'obligation d'accepter une monnaie en paiement, à sa valeur affichée.</dd>
+      <dt>Valeur faciale (ou nominale)</dt><dd>La valeur inscrite sur la pièce ou le billet.</dd>
+      <dt>Valeur intrinsèque</dt><dd>La valeur du métal contenu dans une pièce.</dd>
+      <dt>Loi de Gresham</dt><dd>« La mauvaise monnaie chasse la bonne » : quand la loi impose la même valeur à deux monnaies, on garde la meilleure et on dépense la moins bonne.</dd>
+      <dt>Loi de Thiers</dt><dd>« La bonne monnaie chasse la mauvaise » : quand chacun est libre de choisir, on préfère la monnaie en laquelle on a confiance.</dd>
+      <dt>Thésauriser</dt><dd>Mettre de côté de l'argent ou de l'or plutôt que de le dépenser.</dd>
+      <dt>Dépréciation</dt><dd>La baisse de valeur d'une monnaie, notamment face à une autre.</dd>
+      <dt>Dollarisation</dt><dd>L'usage d'une devise étrangère, souvent le dollar, à la place de la monnaie locale pour épargner, fixer des prix ou payer.</dd>
+      <dt>Hyperinflation</dt><dd>Une hausse des prix d'au moins 50 % par mois, selon la définition classique.</dd>
+      <dt>Marché parallèle</dt><dd>Un marché où une devise s'échange à un prix différent du taux officiel.</dd>
+      <dt>Effet Cantillon</dt><dd>Le fait que ceux qui reçoivent la monnaie nouvelle en premier en profitent avant que les prix ne montent.</dd>
+      <dt>Dilemme de Triffin</dt><dd>Le paradoxe d'une monnaie de réserve mondiale : pour la fournir, il faut des déficits, qui finissent par miner la confiance.</dd>
+    </dl>
+    <div class="alerte"><strong>Chiffres et sources.</strong> Les chiffres de cette leçon sont des ordres de grandeur, arrondis ; l'inflation, les taux de change et les politiques des États évoluent.
+      <ul>
+        <li><strong>Gresham, assignats et pièces américaines</strong> : environ 45 milliards de livres d'assignats émis entre 1790 et 1796 ; retrait rapide des pièces d'argent américaines après 1965. Source : <a href="https://fraser.stlouisfed.org/files/docs/historical/frbclev/econcomm/econcomm_20051001.pdf" target="_blank" rel="noopener">Fed de Cleveland, « The Tale of Gresham's Law » (2005)</a>.</li>
+        <li><strong>Turquie</strong> : inflation de 85,5 % sur un an en octobre 2022 (plus haut niveau depuis 1998) ; part des dépôts bancaires en devises de 63 % en décembre 2021, retombée à 39 % en mars 2023 ; avoirs en or des résidents en hausse d'environ 28 milliards de dollars entre fin 2021 et février 2023. Sources : <a href="https://think.ing.com/snaps/turkey-inflation-likely-peaked-in-october" target="_blank" rel="noopener">ING Think</a>, <a href="https://www.allianz-trade.com/en_global/news-insights/economic-insights/us-credit.html" target="_blank" rel="noopener">Allianz Research</a> et <a href="https://www.imf.org/en/publications/cr/issues/2023/08/17/republic-of-trkiye-2022-article-iv-consultation-press-release-and-staff-report-538023" target="_blank" rel="noopener">FMI, consultation 2022 avec la Turquie</a> (la lire a perdu la moitié de sa valeur en quelques semaines fin 2021).</li>
+        <li><strong>Argentine</strong> : hausse des prix d'environ 197 % en un seul mois (juillet 1989) ; 211,4 % sur l'année 2023, dont 25,5 % en décembre 2023 ; environ 255 milliards de dollars détenus par des Argentins hors du système bancaire fin 2025. Sources : <a href="https://independent.org/news/article.asp?id=14797" target="_blank" rel="noopener">Independent Institute</a>, <a href="https://www.investing.com/news/economy/argentina-annual-inflation-tops-211-highest-since-early-90s-3272788" target="_blank" rel="noopener">Reuters</a> et <a href="https://www.bloomberglinea.com/latinoamerica/argentina/dolares-bajo-el-colchon-por-que-no-llegan-a-la-economia-real-en-argentina/" target="_blank" rel="noopener">Bloomberg Línea</a> (tous d'après l'INDEC).</li>
+      </ul>
+    </div>
+
+    <h3 id="quiz">Teste-toi</h3>
+    <div class="q" data-good="2">
+      <p>1. Deux inconnus doivent se retrouver sans se parler et vont souvent au même endroit évident. Comment appelle-t-on cela ?</p>
+      <button>Un effet de réseau</button>
+      <button>Une loi de Gresham</button>
+      <button>Un point focal (point de Schelling)</button>
+      <div class="fb" aria-live="polite"></div>
+    </div>
+    <div class="q" data-good="1">
+      <p>2. Combien de liens possibles y a-t-il entre 100 utilisateurs d'un réseau ?</p>
+      <button>100</button>
+      <button>4 950</button>
+      <button>10 000</button>
+      <div class="fb" aria-live="polite"></div>
+    </div>
+    <div class="q" data-good="2">
+      <p>3. Pourquoi faut-il prendre la loi de Metcalfe avec prudence ?</p>
+      <button>Parce qu'elle sous-estime toujours la valeur des réseaux</button>
+      <button>Parce qu'elle n'est plus enseignée</button>
+      <button>Parce que tous les liens ne se valent pas : elle surestime souvent la valeur d'un réseau</button>
+      <div class="fb" aria-live="polite"></div>
+    </div>
+    <div class="q" data-good="0">
+      <p>4. Selon la loi de Gresham, quand la loi impose la même valeur à une bonne et à une mauvaise pièce, que fait-on ?</p>
+      <button>On garde la bonne pièce et on dépense la mauvaise</button>
+      <button>On dépense la bonne et on garde la mauvaise</button>
+      <button>On refuse toutes les pièces</button>
+      <div class="fb" aria-live="polite"></div>
+    </div>
+    <div class="q" data-good="1">
+      <p>5. Dans quelle situation la « bonne monnaie » peut-elle chasser la mauvaise ?</p>
+      <button>Quand l'État impose la même valeur aux deux</button>
+      <button>Quand les gens sont libres de choisir la monnaie qu'ils utilisent</button>
+      <button>Jamais</button>
+      <div class="fb" aria-live="polite"></div>
+    </div>
+    <div class="q" data-good="0">
+      <p>6. Quelle phrase résume le mieux la différence entre les lois de Gresham et de Thiers ?</p>
+      <button>La mauvaise monnaie chasse la bonne si les deux s'échangent au même prix, sinon c'est l'inverse</button>
+      <button>La bonne monnaie chasse toujours la mauvaise</button>
+      <button>Les deux lois disent exactement la même chose</button>
+      <div class="fb" aria-live="polite"></div>
+    </div>
+    <div class="q" data-good="1">
+      <p>7. Que font beaucoup de Turcs entre fin 2021 et 2023, quand la lire s'effondre ?</p>
+      <button>Ils placent tout leur argent en lires</button>
+      <button>Ils achètent des devises et de l'or</button>
+      <button>Ils arrêtent d'épargner</button>
+      <div class="fb" aria-live="polite"></div>
+    </div>
+    <div class="q" data-good="2">
+      <p>8. Pourquoi l'Argentine de 2023 n'est-elle pas une hyperinflation au sens strict ?</p>
+      <button>Parce que les prix n'ont pas bougé</button>
+      <button>Parce que le peso n'existe plus</button>
+      <button>Parce que la hausse mensuelle (25,5 % en décembre) reste sous le seuil de 50 %</button>
+      <div class="fb" aria-live="polite"></div>
+    </div>
+    <div class="q" data-good="0">
+      <p>9. En Argentine aujourd'hui, que voit-on ?</p>
+      <button>Les deux lois à la fois : on paie en pesos, on épargne en dollars</button>
+      <button>Seulement la loi de Gresham</button>
+      <button>Seulement la loi de Thiers</button>
+      <div class="fb" aria-live="polite"></div>
+    </div>
+    <div class="q" data-good="1">
+      <p>10. Un placement rapporte 40 % en lires, mais la lire perd la moitié de sa valeur face à l'euro. Résultat en euros ?</p>
+      <button>Un gain de 40 %</button>
+      <button>Une perte d'environ 30 %</button>
+      <button>Un gain de 20 %</button>
+      <div class="fb" aria-live="polite"></div>
+    </div>
+    <div class="q" data-good="0">
+      <p>11. Que dit l'effet Cantillon ?</p>
+      <button>Ceux qui reçoivent la monnaie créée en premier en profitent avant que les prix ne montent</button>
+      <button>La monnaie se répartit toujours également</button>
+      <button>La monnaie perd sa valeur dès qu'elle est créée</button>
+      <div class="fb" aria-live="polite"></div>
+    </div>
+    <div class="q" data-good="2">
+      <p>12. Quel est le dilemme de Triffin ?</p>
+      <button>Un pays ne peut pas avoir à la fois du chômage et de l'inflation</button>
+      <button>Les taux d'intérêt ne peuvent pas être négatifs</button>
+      <button>Pour fournir au monde une monnaie de réserve, il faut des déficits qui finissent par miner la confiance dans cette monnaie</button>
+      <div class="fb" aria-live="polite"></div>
+    </div>
+
+    <div class="pager"><a href="#chap6">← L'effet Cantillon</a><a class="next" href="liquidite-marches.html">Liquidité et marchés →</a></div>
+  </article>
+
+</main>
+
+<footer>
+  <p>&copy; 2026 EikoFinance. Tous droits réservés.</p>
+  <p>Contact : <a href="mailto:contacteikofinance@gmail.com">contacteikofinance@gmail.com</a></p>
+</footer>
+<script src="js/lesson.js"></script>
+</body>
+</html>
