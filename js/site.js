@@ -14,6 +14,8 @@
         items: [
           { title: "L'histoire de la monnaie", file: 'monnaie.html',
             desc: "Du troc aux monnaies d'aujourd'hui : étalon-or, Bretton Woods, économie de la dette, QE et QT." },
+          { title: 'Les idées clés pour comprendre la monnaie', file: 'idees-monnaie.html', maj: 'décembre 2026',
+            desc: "Point focal, effet de réseau, lois de Gresham et de Thiers, effet Cantillon, dilemme de Triffin : pourquoi une monnaie naît, tient et devient mondiale." },
           { title: 'Liquidité et marchés', file: 'liquidite-marches.html',
             desc: "M1, M2, M3, quête de rendement, appels de marge : pourquoi même les actifs « opposés » peuvent baisser ensemble." },
           { title: 'La vitesse de circulation de la monnaie', file: 'vitesse-monnaie.html',
@@ -239,22 +241,22 @@
       '.avertissement{background:#f6f1e4;border-left:5px solid #c9a24b;border-radius:6px;padding:.8rem 1rem;margin:2rem 0 1rem;font-size:.92rem;line-height:1.6;color:#1c2433}' +
       '.avertissement p{margin:0}.avertissement strong{color:#0b1f3a}.avertissement a{color:#13305a;font-weight:600}' +
       '.avertissement .avertissement-meta{margin-top:.4rem;font-size:.85rem;color:#4a5568}' +
-      '.maj-page{margin:2rem 0 1rem;font-size:.85rem;color:#4a5568}' +
+      '.maj-page{margin:2rem 0 1rem;font-size:.85rem;color:var(--text-muted,#4B5563)}' +
       '.sources{margin-top:2rem}.sources ul{line-height:1.8}' +
-      '.tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch}' +
-      '.eiko-table-btn{display:none;align-items:center;gap:.4rem;margin:0 0 .5rem;padding:.4rem .8rem;border:1px solid #c9a24b;border-radius:6px;background:#fff;color:#13305a;font:600 .85rem var(--font-body,inherit);cursor:pointer}' +
+      '.eiko-table-btn{display:none;align-items:center;gap:.4rem;margin:0 0 .5rem;padding:.4rem .8rem;border:1px solid var(--gold-accent,#C5A059);border-radius:6px;background:#fff;color:var(--primary-blue,#102A56);font:600 .85rem var(--font-body,inherit);cursor:pointer}' +
+      '.eiko-table-btn:hover{background:var(--primary-blue,#102A56);color:#fff}' +
       '@media (max-width:820px) and (orientation:portrait){.eiko-table-btn{display:inline-flex}}' +
       'html.eiko-land-open,html.eiko-land-open body{overflow:hidden}' +
       '.eiko-land{position:fixed;inset:0;z-index:10000;background:#fff;overflow:hidden}' +
       '.eiko-land-box{position:absolute;top:0;left:0;width:100vh;height:100vw;transform-origin:0 0;transform:rotate(90deg) translateY(-100%);display:flex;flex-direction:column;background:#fff}' +
       '@supports (width:100dvh){.eiko-land-box{width:100dvh;height:100dvw}}' +
       '@media (orientation:landscape){.eiko-land-box{width:100%;height:100%;transform:none}.eiko-land-hint{display:none}}' +
-      '.eiko-land-bar{display:flex;align-items:center;justify-content:space-between;gap:.8rem;padding:.5rem .8rem;background:#102A56;color:#fff;font-size:.85rem}' +
-      '.eiko-land-close{border:1px solid #c9a24b;background:transparent;color:#fff;border-radius:6px;padding:.35rem .7rem;font:600 .85rem var(--font-body,inherit);cursor:pointer;white-space:nowrap}' +
+      '.eiko-land-bar{display:flex;align-items:center;justify-content:space-between;gap:.8rem;padding:.5rem .8rem;background:var(--primary-blue,#102A56);color:#fff;font-size:.85rem}' +
+      '.eiko-land-close{border:1px solid var(--gold-accent,#C5A059);background:transparent;color:#fff;border-radius:6px;padding:.35rem .7rem;font:600 .85rem var(--font-body,inherit);cursor:pointer;white-space:nowrap}' +
       '.eiko-land-scroll{flex:1;overflow:auto;padding:.8rem;-webkit-overflow-scrolling:touch}' +
-      '.eiko-land table{border-collapse:collapse;width:100%;font-size:.95rem;line-height:1.5;color:#1c2433}' +
-      '.eiko-land th,.eiko-land td{border:1px solid #c8d0dc;padding:.55rem .7rem;text-align:left;vertical-align:top}' +
-      '.eiko-land thead th{background:#102A56;color:#fff}.eiko-land tbody th{background:#f4f6f9;font-weight:700}' +
+      '.eiko-land table{border-collapse:collapse;width:100%}' +
+      '.eiko-land th,.eiko-land td{border:1px solid #d9dee5;padding:.55rem .7rem;text-align:left;vertical-align:top}' +
+      '.eiko-land thead th{background:var(--primary-blue,#102A56);color:#fff}.eiko-land tbody th{background:var(--bg-subtle,#F4F6F9);color:var(--primary-blue,#102A56)}' +
       '.outils-band{background:var(--bg-subtle,#F4F6F9);padding:2.5rem 5%}' +
       '.outils-band h2{font-family:var(--font-title);color:var(--primary-blue);font-size:1.5rem;margin:0 0 .4rem}' +
       '.outils-intro{color:var(--text-muted);margin:0 0 .5rem}' +
@@ -972,6 +974,12 @@
     });
   }
 
+  /* Dernier chapitre de la leçon (pour les leçons à plusieurs chapitres : le bas de page est à la fin) */
+  function lastChapter(root) {
+    var arts = root.querySelectorAll('article.chapitre');
+    return arts.length ? arts[arts.length - 1] : null;
+  }
+
   function addNotice() {
     if (NO_NOTICE.indexOf(page) !== -1) return;
     var main = document.querySelector('main');
@@ -980,7 +988,7 @@
     if (current && NO_NOTICE_BRANCHES.indexOf(current.id) !== -1) {
       if (item && item.maj) {
         var maj = h('p', { class: 'maj-page', text: 'Mis à jour : ' + item.maj });
-        var art0 = main.querySelector('article.chapitre');
+        var art0 = lastChapter(main);
         if (art0) art0.appendChild(maj); else main.appendChild(maj);
       }
       return;
@@ -996,14 +1004,14 @@
       box.appendChild(h('p', { class: 'avertissement-meta', text: 'Mis à jour : ' + item.maj }));
     }
     /* Tout en bas de la leçon, après le pager : même largeur que le texte de l'article */
-    var art = main.querySelector('article.chapitre');
+    var art = lastChapter(main);
     if (art) art.appendChild(box);
     else main.appendChild(box);
   }
 
   function addSources() {
     if (!item || !item.sources || !item.sources.length) return;
-    var art = document.querySelector('article.chapitre');
+    var art = lastChapter(document);
     if (!art || art.querySelector('.sources')) return;
     injectStyles();
     var ul = h('ul');

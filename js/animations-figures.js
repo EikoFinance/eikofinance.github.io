@@ -43,6 +43,17 @@
       { s: G + '3) > rect', fx: 'fx-bar', d: [3.0, 3.0, 3.0], v: { s0: [1, 1.5, 3] } },
       { s: G + '5) > text:nth-child(n+3)', fx: 'fx-fade', d: [3.2, 4.7] }
     ],
+    /* 10. Gresham / Thiers : le panneau de gauche se joue d'abord, celui de droite ensuite */
+    gresham: [
+      { s: ':scope > rect:nth-child(2), :scope > rect:nth-child(18)', fx: 'fx-fade', d: [0, 3.2] },
+      { s: ':scope > text:nth-child(3), :scope > text:nth-child(4), :scope > text:nth-child(19), :scope > text:nth-child(20)', fx: 'fx-fade', d: [0.1, 0.15, 3.3, 3.35] },
+      { s: ':scope > rect:nth-child(5), :scope > rect:nth-child(7), :scope > rect:nth-child(21), :scope > rect:nth-child(23)', fx: 'fx-pop', d: [0.3, 0.6, 3.5, 3.8] },
+      { s: ':scope > text:nth-child(6), :scope > text:nth-child(8), :scope > text:nth-child(22), :scope > text:nth-child(24)', fx: 'fx-pop', d: [0.35, 0.65, 3.55, 3.85] },
+      { s: ':scope > line', fx: 'fx-draw', d: [0.9, 1.2, 4.1, 4.4] },
+      { s: ':scope > rect:nth-child(11), :scope > rect:nth-child(14), :scope > rect:nth-child(27), :scope > rect:nth-child(30)', fx: 'fx-pop', d: [1.5, 1.8, 4.7, 5.0] },
+      { s: ':scope > text:nth-child(12), :scope > text:nth-child(13), :scope > text:nth-child(15), :scope > text:nth-child(16), :scope > text:nth-child(28), :scope > text:nth-child(29), :scope > text:nth-child(31), :scope > text:nth-child(32)', fx: 'fx-pop', d: [1.55, 1.6, 1.85, 1.9, 4.75, 4.8, 5.05, 5.1] },
+      { s: ':scope > text:nth-child(17), :scope > text:nth-child(33)', fx: 'fx-fade', d: [2.3, 5.5] }
+    ],
     /* 9. Vitesse de la monnaie (bloc HTML de barres) : sommet, creux, dernier point */
     vitesse: [
       { s: ':scope > .vb > span', fx: 'fx-fade', d: [0, 0.35, 0.7] },
