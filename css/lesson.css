@@ -52,3 +52,14 @@ tbody th{background:var(--bg-subtle);color:var(--primary-blue)}
 .duo .pour{border-top:4px solid #2e7d4f}
 .duo .contre{border-top:4px solid #b3402e}
 @media(max-width:640px){.duo{grid-template-columns:1fr}}
+
+/* ---------- Ajouts : renvois entre leçons, notes, listes dans les encadrés ---------- */
+/* Renvoi vers une autre leçon (« Pourquoi… ? Voir la leçon suivante ») */
+.chapitre .renvoi{margin:1.2rem 0;padding:.75rem 1rem;border-left:4px solid var(--gold-accent);background:var(--bg-subtle);border-radius:0 8px 8px 0;font-size:.95rem;line-height:1.6}
+.chapitre .renvoi a{color:var(--primary-blue);font-weight:600}
+/* Note « Pour aller plus loin » (lectures) */
+.chapitre .note-hist{font-size:.9rem;color:var(--text-muted)}
+/* Listes à puces à l'intérieur d'un encadré « À savoir » / « Chiffres et sources » */
+.chapitre .alerte ul{margin:.7rem 0 0 1.2rem}
+.chapitre .alerte li{margin-bottom:.55rem;line-height:1.6}
+.chapitre .alerte li:last-child{margin-bottom:0}
