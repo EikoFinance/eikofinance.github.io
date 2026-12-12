@@ -43,6 +43,22 @@
       { s: G + '3) > rect', fx: 'fx-bar', d: [3.0, 3.0, 3.0], v: { s0: [1, 1.5, 3] } },
       { s: G + '5) > text:nth-child(n+3)', fx: 'fx-fade', d: [3.2, 4.7] }
     ],
+    /* 18. Macro : transmission d'une hausse des taux (page « Macroéconomie ») */
+    transmission: [
+      { s: ':scope > text:nth-child(2)', fx: 'fx-fade', d: [0] },
+      { s: ':scope > g:nth-child(3) > rect', fx: 'fx-pop', d: [0.2, 0.9, 1.6, 2.3] },
+      { s: ':scope > g:nth-child(3) > text', fx: 'fx-pop', d: [0.25, 0.3, 0.95, 1.0, 1.65, 1.7, 1.75, 2.35, 2.4] },
+      { s: ':scope > g:nth-child(4) > line', fx: 'fx-draw', d: [0.55, 1.25, 1.95] },
+      { s: ':scope > text:nth-child(5)', fx: 'fx-fade', d: [3.0] }
+    ],
+    /* 19. Macro : chaîne de causes possible en 2026 (énergie, inflation, taux, dette) */
+    chaine: [
+      { s: ':scope > text:nth-child(2)', fx: 'fx-fade', d: [0] },
+      { s: ':scope > g:nth-child(3) > rect', fx: 'fx-pop', d: [0.2, 0.9, 1.6, 2.3] },
+      { s: ':scope > g:nth-child(3) > text', fx: 'fx-pop', d: [0.25, 0.3, 0.95, 1.0, 1.65, 1.7, 2.35, 2.4, 2.45] },
+      { s: ':scope > g:nth-child(4) > line', fx: 'fx-draw', d: [0.55, 1.25, 1.95] },
+      { s: ':scope > text:nth-child(5)', fx: 'fx-fade', d: [3.0] }
+    ],
     /* 15. Grille de lecture géopolitique : quatre questions qui s'enchaînent (page « Géopolitique ») */
     grille: [
       { s: ':scope > g:nth-child(2) > rect', fx: 'fx-pop', d: [0, 0.7, 1.4, 2.1] },
