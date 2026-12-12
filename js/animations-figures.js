@@ -43,6 +43,25 @@
       { s: G + '3) > rect', fx: 'fx-bar', d: [3.0, 3.0, 3.0], v: { s0: [1, 1.5, 3] } },
       { s: G + '5) > text:nth-child(n+3)', fx: 'fx-fade', d: [3.2, 4.7] }
     ],
+    /* 20. Courants de pensée : frise de huit dates, avec auteurs et œuvres (page « Courants de pensée ») */
+    courants: [
+      { s: ':scope > text:nth-child(1)', fx: 'fx-fade', d: [0] },
+      { s: ':scope > line', fx: 'fx-line', d: [0.2] },
+      { s: ':scope > g:nth-child(3) > circle', fx: 'fx-pop', d: [0.35, 0.65, 0.9, 1.15, 1.4, 1.65, 1.9, 2.15] },
+      { s: ':scope > g:nth-child(4) > text', fx: 'fx-pop', d: [0.4, 0.7, 0.95, 1.2, 1.45, 1.7, 1.95, 2.2] },
+      { s: ':scope > g:nth-child(5) > text', fx: 'fx-pop',
+        d: [0.45, 0.5, 0.55, 0.75, 0.8, 1.0, 1.05, 1.1, 1.25, 1.3, 1.35, 1.5, 1.55, 1.6, 1.75, 1.8, 1.85, 2.0, 2.05, 2.1, 2.25, 2.3] },
+      { s: ':scope > text:nth-child(6)', fx: 'fx-fade', d: [2.9] }
+    ],
+    /* 21. Spirale keynésienne : quatre maillons, puis la spirale tourne en continu (« on recommence ») */
+    spirale: [
+      { s: ':scope > text:nth-child(2)', fx: 'fx-fade', d: [0] },
+      { s: ':scope > g:nth-child(3) > rect', fx: 'fx-pop-relay', d: [0.2, 0.9, 1.6, 2.3],
+        v: { r: ['3.6s', '4.6s', '5.6s', '6.6s'], cy: ['4s'], bs: ['#102A56', '#102A56', '#102A56', '#C5A059'], bw: [1, 1, 1, 2] } },
+      { s: ':scope > g:nth-child(3) > text', fx: 'fx-pop', d: [0.25, 0.3, 0.95, 1.0, 1.05, 1.65, 1.7, 2.35, 2.4, 2.45] },
+      { s: ':scope > g:nth-child(4) > line', fx: 'fx-draw', d: [0.55, 1.25, 1.95] },
+      { s: ':scope > text:nth-child(5)', fx: 'fx-fade', d: [3.0] }
+    ],
     /* 18. Macro : transmission d'une hausse des taux (page « Macroéconomie ») */
     transmission: [
       { s: ':scope > text:nth-child(2)', fx: 'fx-fade', d: [0] },
@@ -178,7 +197,7 @@
     ]
   };
 
-  var LOOPS = { reseau: 1, marge: 1, circuit: 1, synthese: 1 };   /* figures qui tournent en continu : en pause hors écran */
+  var LOOPS = { reseau: 1, marge: 1, circuit: 1, synthese: 1, spirale: 1 };   /* figures qui tournent en continu : en pause hors écran */
 
   function prepare(svg, plan) {
     plan.forEach(function (e) {
