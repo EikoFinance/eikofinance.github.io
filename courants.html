@@ -12,7 +12,9 @@
 <link rel="stylesheet" href="css/menu.css">
 <link rel="stylesheet" href="css/scene.css">
 <link rel="stylesheet" href="css/cartes.css">
+<link rel="stylesheet" href="css/animations-figures.css">
 <script src="js/site.js" defer></script>
+<script src="js/animations-figures.js" defer></script>
 <style>
 @media (min-width:769px) and (max-width:1500px){nav{padding-right:1rem}nav ul{gap:1rem;flex-wrap:wrap;justify-content:flex-end}nav a{font-size:.86rem}}
 .subnav{display:flex;gap:.3rem;align-items:center;overflow-x:auto;white-space:nowrap;background:var(--bg-subtle);border-bottom:1px solid #d9dee5;padding:.5rem 5%}
@@ -103,7 +105,7 @@ tbody th{background:var(--bg-subtle);color:var(--primary-blue)}
     <a class="card" href="macro.html"><h3>Macroéconomie</h3><p>Inflation, taux, dette : le tableau de bord d'un pays et les leviers de l'État et de la banque centrale.</p></a>
     <a class="card" href="economie-cycles.html"><h3>L'économie et les cycles</h3><p>Le circuit de l'argent et les cycles, expliqués avec Camille.</p></a>
   </section>
-  <div class="chapitre"><div class="alerte"><strong>Comment lire ce parcours :</strong> chaque courant est présenté avec ses meilleurs arguments, ses limites et ses critiques, sans dire qui a raison. Les économistes eux-mêmes en débattent encore. Contenu pédagogique : ce n'est ni un conseil politique, ni un conseil en investissement.</div></div>
+  <div class="chapitre"><div class="alerte"><strong>Comment lire ce parcours :</strong> chaque courant est présenté avec ses meilleurs arguments, ses limites et ses critiques, sans dire qui a raison. Les économistes eux-mêmes en débattent encore. Contenu pédagogique : ce n'est pas un conseil politique.</div></div>
 
   <!-- ================= CHAPITRE 1 ================= -->
   <article class="chapitre" id="chap1">
@@ -144,7 +146,7 @@ tbody th{background:var(--bg-subtle);color:var(--primary-blue)}
     <p>Dans la réalité, les systèmes sont rarement « purs ». La France, l'Allemagne, les pays nordiques ou les États-Unis sont des économies de marché avec une part d'État plus ou moins grande (assurance maladie, retraites, éducation, régulation). Le mot « socialisme » recouvre des réalités très différentes : la planification de l'Union soviétique (dissoute en 1991), le « socialisme de marché » de la Chine (qui a ouvert son économie à partir de 1978), ou la social-démocratie, qui accepte le marché mais redistribue davantage. Pour la France, on parle des « Trente Glorieuses » (1945-1975) comme d'une période de forte croissance dans une économie mixte.</p>
 
     <figure>
-      <svg viewBox="0 0 760 210" role="img" aria-label="Frise des grandes dates : 1776 Adam Smith, 1867 Marx, 1871 révolution marginaliste, 1936 Keynes, 1942 Schumpeter, 1962 Friedman, années 1970 stagflation, 2008 crise financière">
+      <svg class="anim-fig" data-anim="courants" viewBox="0 0 760 210" role="img" aria-label="Frise des grandes dates : 1776 Adam Smith, 1867 Marx, 1871 révolution marginaliste, 1936 Keynes, 1942 Schumpeter, 1962 Friedman, années 1970 stagflation, 2008 crise financière">
         <text x="380" y="22" text-anchor="middle" font-size="15" font-weight="700" fill="#102A56">Quelques repères dans le temps</text>
         <line x1="30" y1="105" x2="730" y2="105" stroke="#102A56" stroke-width="3"/>
         <g fill="#C5A059" stroke="#FFFFFF" stroke-width="2">
@@ -397,7 +399,7 @@ tbody th{background:var(--bg-subtle);color:var(--primary-blue)}
     <p>Dans un modèle très simplifié, si chacun dépense 80 % de tout euro reçu, le multiplicateur théorique est de 1 ÷ (1 − 0,8) = 5 : 1 € dépensé peut en générer jusqu'à 5 € d'activité au total. Dans la réalité, il est bien plus faible, car une partie de l'argent est épargnée, taxée ou dépensée à l'étranger, et l'effet dépend du contexte.</p>
 
     <figure>
-      <svg viewBox="0 0 600 150" role="img" aria-label="Schéma keynésien : la demande baisse, les entreprises produisent et embauchent moins, les revenus baissent, la demande baisse encore ; l'État peut relancer le circuit">
+      <svg class="anim-fig" data-anim="spirale" viewBox="0 0 600 150" role="img" aria-label="Schéma keynésien : la demande baisse, les entreprises produisent et embauchent moins, les revenus baissent, la demande baisse encore ; l'État peut relancer le circuit">
         <defs><marker id="k4" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#C5A059"/></marker></defs>
         <text x="300" y="18" text-anchor="middle" font-size="14" font-weight="700" fill="#102A56">La spirale de la demande, vue par Keynes</text>
         <g font-size="12" text-anchor="middle" fill="#1F2937">
