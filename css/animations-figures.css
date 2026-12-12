@@ -65,7 +65,7 @@
 @keyframes eiko-fig-pulse { 50% { transform: scale(1.4); } }
 @keyframes eiko-fig-relay {
     0%   { fill: var(--bf, #FFFFFF); stroke: var(--bs, #102A56); stroke-width: var(--bw, 1); }
-    8%, 30% { fill: #FFF6DC; stroke: #C5A059; stroke-width: 3; }
+    8%, 30% { fill: var(--hf, #FFF6DC); stroke: #C5A059; stroke-width: 3; }
     38%, 100% { fill: var(--bf, #FFFFFF); stroke: var(--bs, #102A56); stroke-width: var(--bw, 1); }
 }
 
