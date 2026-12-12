@@ -43,6 +43,26 @@
       { s: G + '3) > rect', fx: 'fx-bar', d: [3.0, 3.0, 3.0], v: { s0: [1, 1.5, 3] } },
       { s: G + '5) > text:nth-child(n+3)', fx: 'fx-fade', d: [3.2, 4.7] }
     ],
+    /* 22. Théorie des perspectives : la courbe se trace, puis un gain et une perte de 60 € se comparent */
+    perspectives: [
+      { s: ':scope > line:nth-child(1), :scope > line:nth-child(2)', fx: 'fx-fade', d: [0, 0.05] },
+      { s: ':scope > text:nth-child(4), :scope > text:nth-child(5), :scope > text:nth-child(6), :scope > text:nth-child(7)', fx: 'fx-fade', d: [0.2, 0.25, 0.3, 0.35] },
+      { s: ':scope > polyline', fx: 'fx-trace', d: [0.4], v: { du: ['2.2s'] } },
+      { s: ':scope > line:nth-child(8)', fx: 'fx-draw', d: [2.0] },
+      { s: ':scope > circle:nth-child(10)', fx: 'fx-pop', d: [2.4] },
+      { s: ':scope > text:nth-child(12)', fx: 'fx-pop', d: [2.45] },
+      { s: ':scope > line:nth-child(9)', fx: 'fx-draw', d: [2.9] },
+      { s: ':scope > circle:nth-child(11)', fx: 'fx-pop', d: [3.3] },
+      { s: ':scope > text:nth-child(13)', fx: 'fx-pop', d: [3.35] },
+      { s: ':scope > text:nth-child(14)', fx: 'fx-fade', d: [4.0] }
+    ],
+    /* 23. Cycle des émotions : la courbe se trace, chaque émotion s'allume au passage */
+    emotions: [
+      { s: ':scope > polyline', fx: 'fx-trace', d: [0.2], v: { du: ['3.2s'] } },
+      { s: ':scope > circle', fx: 'fx-pop', d: [0.9, 1.25, 1.6, 1.9, 2.15, 2.4, 2.65, 3.0] },
+      { s: ':scope > text:nth-child(-n+17)', fx: 'fx-pop', d: [0.95, 1.3, 1.65, 1.95, 2.2, 2.45, 2.7, 3.05] },
+      { s: ':scope > text:nth-child(18)', fx: 'fx-fade', d: [3.7] }
+    ],
     /* 20. Courants de pensée : frise de huit dates, avec auteurs et œuvres (page « Courants de pensée ») */
     courants: [
       { s: ':scope > text:nth-child(1)', fx: 'fx-fade', d: [0] },
