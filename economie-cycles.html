@@ -12,7 +12,9 @@
 <link rel="stylesheet" href="css/menu.css">
 <link rel="stylesheet" href="css/scene.css">
 <link rel="stylesheet" href="css/cartes.css">
+<link rel="stylesheet" href="css/animations-figures.css">
 <script src="js/site.js" defer></script>
+<script src="js/animations-figures.js" defer></script>
 <style>
 @media (min-width:769px) and (max-width:1500px){nav{padding-right:1rem}nav ul{gap:1rem;flex-wrap:wrap;justify-content:flex-end}nav a{font-size:.86rem}}
 .subnav{display:flex;gap:.3rem;align-items:center;overflow-x:auto;white-space:nowrap;background:var(--bg-subtle);border-bottom:1px solid #d9dee5;padding:.5rem 5%}
@@ -114,7 +116,7 @@ tbody th{background:var(--bg-subtle);color:var(--primary-blue)}
     <p>C'est exactement ce que vit chacun d'entre nous. Et c'est ce qu'on appelle l'<strong>inflation</strong>.</p>
 
     <figure>
-      <svg viewBox="0 0 600 170" role="img" aria-label="Schéma : quand les prix montent, 100 euros achètent moins de baguettes">
+      <svg class="anim-fig" data-anim="prix" viewBox="0 0 600 170" role="img" aria-label="Schéma : quand les prix montent, 100 euros achètent moins de baguettes">
         <rect x="20" y="20" width="240" height="130" rx="10" fill="#FFFFFF" stroke="#102A56"/>
         <text x="140" y="48" text-anchor="middle" font-size="16" font-weight="700" fill="#102A56">Avant</text>
         <text x="140" y="85" text-anchor="middle" font-size="15" fill="#1F2937">1 baguette = 1,00 €</text>
@@ -193,7 +195,7 @@ tbody th{background:var(--bg-subtle);color:var(--primary-blue)}
     <p>C'est le <strong>circuit économique</strong> : les ménages (nous tous) travaillent pour des entreprises, qui les paient en salaires. Les ménages dépensent ensuite ce revenu chez ces mêmes entreprises, qui s'en servent pour payer leurs fournisseurs, leurs salariés et leurs impôts.</p>
 
     <figure>
-      <svg viewBox="0 0 600 215" role="img" aria-label="Schéma du circuit économique : les ménages dépensent chez les entreprises, qui les paient en salaires ; les banques et l'État complètent le circuit">
+      <svg class="anim-fig" data-anim="circuit" viewBox="0 0 600 215" role="img" aria-label="Schéma du circuit économique : les ménages dépensent chez les entreprises, qui les paient en salaires ; les banques et l'État complètent le circuit">
         <defs><marker id="c2a" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#C5A059"/></marker></defs>
         <rect x="25" y="45" width="170" height="85" rx="10" fill="#FFFFFF" stroke="#102A56" stroke-width="2"/>
         <text x="110" y="82" text-anchor="middle" font-size="16" font-weight="700" fill="#102A56">Ménages</text><text x="110" y="104" text-anchor="middle" font-size="12" fill="#4B5563">Nous tous</text>
@@ -279,7 +281,7 @@ tbody th{background:var(--bg-subtle);color:var(--primary-blue)}
     <p>Puis les excès se résorbent, les taux baissent, la confiance revient peu à peu. Après le <strong>creux</strong>, la reprise démarre : un nouveau cycle commence.</p>
 
     <figure>
-      <svg viewBox="0 0 600 220" role="img" aria-label="Courbe d'un cycle économique en quatre phases : expansion, sommet, récession, creux">
+      <svg class="anim-fig" data-anim="cycle" viewBox="0 0 600 220" role="img" aria-label="Courbe d'un cycle économique en quatre phases : expansion, sommet, récession, creux">
         <text x="300" y="20" text-anchor="middle" font-size="14" font-weight="700" fill="#102A56">Les quatre phases d'un cycle</text>
         <path d="M40,130 C110,130 130,40 200,40 C270,40 290,130 360,130 C430,130 450,40 520,40" fill="none" stroke="#102A56" stroke-width="3.5"/>
         <g font-size="13" font-weight="700" text-anchor="middle" fill="#0A1C3B">
@@ -364,7 +366,7 @@ tbody th{background:var(--bg-subtle);color:var(--primary-blue)}
     <p>Mais ce n'est pas un bouton magique : les effets mettent du temps à se diffuser, parfois plus d'un an, et la banque centrale ne contrôle pas tout (prix de l'énergie, tensions géopolitiques, comportement des banques).</p>
 
     <figure>
-      <svg viewBox="0 0 600 210" role="img" aria-label="Comparaison : quand les taux sont bas le crédit est facile et l'activité repart, quand les taux sont hauts le crédit coûte cher et l'inflation ralentit">
+      <svg class="anim-fig" data-anim="taux" viewBox="0 0 600 210" role="img" aria-label="Comparaison : quand les taux sont bas le crédit est facile et l'activité repart, quand les taux sont hauts le crédit coûte cher et l'inflation ralentit">
         <text x="300" y="20" text-anchor="middle" font-size="14" font-weight="700" fill="#102A56">Taux bas, taux hauts : deux effets opposés</text>
         <rect x="20" y="35" width="270" height="160" rx="10" fill="#FFFFFF" stroke="#102A56" stroke-width="2"/>
         <rect x="310" y="35" width="270" height="160" rx="10" fill="#FFFFFF" stroke="#C5A059" stroke-width="2"/>
@@ -404,7 +406,6 @@ tbody th{background:var(--bg-subtle);color:var(--primary-blue)}
         <li>Je ne peux pas prédire le cycle, mais je peux comprendre mon environnement et mes propres contraintes.</li>
       </ul>
     </div>
-    <div class="alerte"><strong>À savoir :</strong> contenu pédagogique, pas un conseil en investissement ni un conseil financier personnalisé.</div>
 
     <h3>Le jargon traduit</h3>
     <dl class="glossaire">
