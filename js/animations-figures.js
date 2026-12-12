@@ -43,6 +43,31 @@
       { s: G + '3) > rect', fx: 'fx-bar', d: [3.0, 3.0, 3.0], v: { s0: [1, 1.5, 3] } },
       { s: G + '5) > text:nth-child(n+3)', fx: 'fx-fade', d: [3.2, 4.7] }
     ],
+    /* 15. Grille de lecture géopolitique : quatre questions qui s'enchaînent (page « Géopolitique ») */
+    grille: [
+      { s: ':scope > g:nth-child(2) > rect', fx: 'fx-pop', d: [0, 0.7, 1.4, 2.1] },
+      { s: ':scope > g:nth-child(2) > text', fx: 'fx-pop', d: [0.05, 0.12, 0.75, 0.82, 1.45, 1.52, 2.15, 2.22] },
+      { s: ':scope > g:nth-child(3) > line', fx: 'fx-draw', d: [0.45, 1.15, 1.85] }
+    ],
+    /* 16. Détroit d'Ormuz : le blocage se propage aux marchandises, puis à l'économie */
+    ormuz: [
+      { s: ':scope > g:nth-child(2) > rect:nth-child(1)', fx: 'fx-pop', d: [0] },
+      { s: ':scope > g:nth-child(2) > text:nth-child(2)', fx: 'fx-pop', d: [0.05] },
+      { s: ':scope > g:nth-child(3) > line:nth-child(-n+5)', fx: 'fx-draw', d: [0.5, 0.6, 0.7, 0.8, 0.9] },
+      { s: ':scope > g:nth-child(2) > rect:nth-child(3), :scope > g:nth-child(2) > rect:nth-child(5), :scope > g:nth-child(2) > rect:nth-child(7), :scope > g:nth-child(2) > rect:nth-child(9), :scope > g:nth-child(2) > rect:nth-child(11)', fx: 'fx-pop', d: [1.2, 1.3, 1.4, 1.5, 1.6] },
+      { s: ':scope > g:nth-child(2) > text:nth-child(4), :scope > g:nth-child(2) > text:nth-child(6), :scope > g:nth-child(2) > text:nth-child(8), :scope > g:nth-child(2) > text:nth-child(10), :scope > g:nth-child(2) > text:nth-child(12), :scope > g:nth-child(2) > text:nth-child(13)', fx: 'fx-pop', d: [1.25, 1.35, 1.45, 1.55, 1.65, 1.7] },
+      { s: ':scope > g:nth-child(3) > line:nth-child(n+6)', fx: 'fx-draw', d: [2.0, 2.1, 2.2, 2.3, 2.4] },
+      { s: ':scope > g:nth-child(2) > rect:nth-child(14)', fx: 'fx-pop', d: [2.8] },
+      { s: ':scope > g:nth-child(2) > text:nth-child(15)', fx: 'fx-pop', d: [2.85] }
+    ],
+    /* 17. Boucle de synthèse : quatre étapes, puis la boucle tourne en continu */
+    synthese: [
+      { s: ':scope > g:nth-child(2) > rect', fx: 'fx-pop-relay', d: [0, 1.0, 2.0, 3.0],
+        v: { r: ['4.6s', '6.4s', '8.2s', '10s'], cy: ['7.2s'], bs: ['#102A56', '#102A56', '#102A56', '#C5A059'], bw: [1, 1, 1, 2],
+             bf: ['#102A56', '#FFFFFF'], hf: ['#102A56', '#FFF6DC'] } },
+      { s: ':scope > g:nth-child(2) > text', fx: 'fx-pop', d: [0.05, 0.12, 1.05, 1.12, 2.05, 2.12, 3.05, 3.12] },
+      { s: ':scope > g:nth-child(3) > line', fx: 'fx-draw', d: [0.5, 1.5, 2.5, 3.5] }
+    ],
     /* 11. Prix : une baguette à 1,00 € puis à 1,10 € (page « Économie et cycles ») */
     prix: [
       { s: ':scope > rect:nth-child(1)', fx: 'fx-pop', d: [0] },
@@ -137,7 +162,7 @@
     ]
   };
 
-  var LOOPS = { reseau: 1, marge: 1, circuit: 1 };   /* figures qui tournent en continu : en pause hors écran */
+  var LOOPS = { reseau: 1, marge: 1, circuit: 1, synthese: 1 };   /* figures qui tournent en continu : en pause hors écran */
 
   function prepare(svg, plan) {
     plan.forEach(function (e) {
