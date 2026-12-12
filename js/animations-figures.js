@@ -43,6 +43,42 @@
       { s: G + '3) > rect', fx: 'fx-bar', d: [3.0, 3.0, 3.0], v: { s0: [1, 1.5, 3] } },
       { s: G + '5) > text:nth-child(n+3)', fx: 'fx-fade', d: [3.2, 4.7] }
     ],
+    /* 11. Prix : une baguette à 1,00 € puis à 1,10 € (page « Économie et cycles ») */
+    prix: [
+      { s: ':scope > rect:nth-child(1)', fx: 'fx-pop', d: [0] },
+      { s: ':scope > text:nth-child(2), :scope > text:nth-child(3), :scope > text:nth-child(4)', fx: 'fx-pop', d: [0.05, 0.25, 0.5] },
+      { s: ':scope > path:nth-child(5)', fx: 'fx-draw', d: [1.0] },
+      { s: ':scope > path:nth-child(6)', fx: 'fx-pop', d: [1.6] },
+      { s: ':scope > rect:nth-child(7)', fx: 'fx-pop', d: [1.8] },
+      { s: ':scope > text:nth-child(8), :scope > text:nth-child(9), :scope > text:nth-child(10)', fx: 'fx-pop', d: [1.85, 2.05, 2.5] }
+    ],
+    /* 12. Circuit économique : les flèches se tracent, puis ménages et entreprises s'allument à tour de rôle */
+    circuit: [
+      { s: ':scope > rect:nth-child(2), :scope > rect:nth-child(5)', fx: 'fx-pop-relay', d: [0, 0.5],
+        v: { r: ['3.6s', '5.6s'], cy: ['4s'], bs: ['#102A56'], bw: [2] } },
+      { s: ':scope > text:nth-child(3), :scope > text:nth-child(4), :scope > text:nth-child(6), :scope > text:nth-child(7)', fx: 'fx-pop', d: [0.05, 0.15, 0.55, 0.65] },
+      { s: ':scope > g:nth-child(8) > line', fx: 'fx-draw', d: [1.1, 1.9] },
+      { s: ':scope > text:nth-child(9)', fx: 'fx-fade', d: [1.4] },
+      { s: ':scope > text:nth-child(10)', fx: 'fx-fade', d: [2.2] },
+      { s: ':scope > rect:nth-child(11), :scope > text:nth-child(12)', fx: 'fx-pop', d: [2.9, 2.95] },
+      { s: ':scope > rect:nth-child(13), :scope > text:nth-child(14)', fx: 'fx-pop', d: [3.2, 3.25] }
+    ],
+    /* 13. Cycle économique : la courbe se trace, les quatre phases s'allument au passage */
+    cycle: [
+      { s: ':scope > text:nth-child(1)', fx: 'fx-fade', d: [0] },
+      { s: ':scope > path:nth-child(2)', fx: 'fx-trace', d: [0.3], v: { du: ['3s'] } },
+      { s: ':scope > g:nth-child(3) > circle', fx: 'fx-pop', d: [1.3, 1.7, 2.1, 2.6] },
+      { s: ':scope > g:nth-child(3) > text', fx: 'fx-pop', d: [1.35, 1.75, 2.15, 2.65] },
+      { s: ':scope > g:nth-child(4) > text', fx: 'fx-fade', d: [1.4, 1.5, 1.8, 1.9, 2.2, 2.3, 2.7, 2.8] }
+    ],
+    /* 14. Taux bas / taux hauts : le premier panneau, puis le second */
+    taux: [
+      { s: ':scope > text:nth-child(1)', fx: 'fx-fade', d: [0] },
+      { s: ':scope > rect:nth-child(2)', fx: 'fx-pop', d: [0.3] },
+      { s: ':scope > g:nth-child(4) > text:nth-child(-n+5)', fx: 'fx-pop', d: [0.4, 0.8, 1.1, 1.4, 1.7] },
+      { s: ':scope > rect:nth-child(3)', fx: 'fx-pop', d: [2.4] },
+      { s: ':scope > g:nth-child(4) > text:nth-child(n+6)', fx: 'fx-pop', d: [2.5, 2.9, 3.2, 3.5, 3.8] }
+    ],
     /* 10. Gresham / Thiers : le panneau de gauche se joue d'abord, celui de droite ensuite */
     gresham: [
       { s: ':scope > rect:nth-child(2), :scope > rect:nth-child(18)', fx: 'fx-fade', d: [0, 3.2] },
@@ -101,7 +137,7 @@
     ]
   };
 
-  var LOOPS = { reseau: 1, marge: 1 };   /* figures qui tournent en continu : en pause hors écran */
+  var LOOPS = { reseau: 1, marge: 1, circuit: 1 };   /* figures qui tournent en continu : en pause hors écran */
 
   function prepare(svg, plan) {
     plan.forEach(function (e) {
