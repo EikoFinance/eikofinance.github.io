@@ -43,6 +43,15 @@
       { s: G + '3) > rect', fx: 'fx-bar', d: [3.0, 3.0, 3.0], v: { s0: [1, 1.5, 3] } },
       { s: G + '5) > text:nth-child(n+3)', fx: 'fx-fade', d: [3.2, 4.7] }
     ],
+    /* 27. Cascade des loyers bruts vers les loyers nets : la barre de départ monte, chaque charge « tombe », le net clôt la cascade */
+    cascade: [
+      { s: ':scope > line', fx: 'fx-fade', d: [0] },
+      { s: ':scope > rect:nth-child(2), :scope > rect:nth-child(23)', fx: 'fx-rise', d: [0.2, 3.6] },
+      { s: ':scope > rect:nth-child(5), :scope > rect:nth-child(8), :scope > rect:nth-child(11), :scope > rect:nth-child(14), :scope > rect:nth-child(17), :scope > rect:nth-child(20)', fx: 'fx-drop', d: [1.0, 1.4, 1.8, 2.2, 2.6, 3.0] },
+      { s: ':scope > text:nth-child(3), :scope > text:nth-child(6), :scope > text:nth-child(9), :scope > text:nth-child(12), :scope > text:nth-child(15), :scope > text:nth-child(18), :scope > text:nth-child(21), :scope > text:nth-child(24)', fx: 'fx-pop', d: [0.7, 1.35, 1.75, 2.15, 2.55, 2.95, 3.35, 4.1] },
+      { s: ':scope > text:nth-child(4), :scope > text:nth-child(7), :scope > text:nth-child(10), :scope > text:nth-child(13), :scope > text:nth-child(16), :scope > text:nth-child(19), :scope > text:nth-child(22), :scope > text:nth-child(25)', fx: 'fx-pop', d: [0.3, 1.05, 1.45, 1.85, 2.25, 2.65, 3.05, 3.7] },
+      { s: ':scope > text:nth-child(26)', fx: 'fx-fade', d: [4.5] }
+    ],
     /* 26. Remonter après une perte : le capital de départ, puis il tombe à 50, puis à 20 (page « Cryptomonnaies ») */
     rebond: [
       { s: ':scope > text:nth-child(1)', fx: 'fx-fade', d: [0] },
