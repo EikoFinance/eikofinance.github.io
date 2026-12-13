@@ -43,6 +43,18 @@
       { s: G + '3) > rect', fx: 'fx-bar', d: [3.0, 3.0, 3.0], v: { s0: [1, 1.5, 3] } },
       { s: G + '5) > text:nth-child(n+3)', fx: 'fx-fade', d: [3.2, 4.7] }
     ],
+    /* 28. SCPI : distribution (+), variation du prix de part (−), performance globale (=) */
+    performance: [
+      { s: ':scope > text:nth-child(1)', fx: 'fx-fade', d: [0] },
+      { s: ':scope > line', fx: 'fx-fade', d: [0.1] },
+      { s: ':scope > rect:nth-child(3)', fx: 'fx-rise', d: [0.3] },
+      { s: ':scope > rect:nth-child(4)', fx: 'fx-drop', d: [1.7] },
+      { s: ':scope > rect:nth-child(5)', fx: 'fx-rise', d: [3.1] },
+      { s: ':scope > g:nth-child(6) > text', fx: 'fx-pop', d: [0.9, 2.3, 3.7] },
+      { s: ':scope > g:nth-child(7) > text', fx: 'fx-pop', d: [0.4, 0.45, 1.8, 1.85, 3.2, 3.25] },
+      { s: ':scope > text:nth-child(8)', fx: 'fx-pop', d: [1.3] },
+      { s: ':scope > text:nth-child(9)', fx: 'fx-pop', d: [2.8] }
+    ],
     /* 27. Cascade des loyers bruts vers les loyers nets : la barre de départ monte, chaque charge « tombe », le net clôt la cascade */
     cascade: [
       { s: ':scope > line', fx: 'fx-fade', d: [0] },
