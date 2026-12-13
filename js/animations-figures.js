@@ -43,6 +43,19 @@
       { s: G + '3) > rect', fx: 'fx-bar', d: [3.0, 3.0, 3.0], v: { s0: [1, 1.5, 3] } },
       { s: G + '5) > text:nth-child(n+3)', fx: 'fx-fade', d: [3.2, 4.7] }
     ],
+    /* 29. Courbe en J (private equity) : la valeur baisse, atteint un creux, puis remonte */
+    courbej: [
+      { s: ':scope > text:nth-child(1)', fx: 'fx-fade', d: [0] },
+      { s: ':scope > line:nth-child(2), :scope > line:nth-child(3)', fx: 'fx-fade', d: [0.1, 0.15] },
+      { s: ':scope > line:nth-child(4)', fx: 'fx-fade', d: [0.3] },
+      { s: ':scope > text:nth-child(5)', fx: 'fx-fade', d: [0.4] },
+      { s: ':scope > g:nth-child(8) > text:nth-child(-n+5)', fx: 'fx-fade', d: [0.5, 0.6, 0.7, 0.8, 0.9] },
+      { s: ':scope > polyline', fx: 'fx-trace', d: [0.8], v: { du: ['3.2s'] } },
+      { s: ':scope > g:nth-child(7) > circle:nth-child(1)', fx: 'fx-pop', d: [1.9] },
+      { s: ':scope > g:nth-child(8) > text:nth-child(6)', fx: 'fx-pop', d: [2.0] },
+      { s: ':scope > g:nth-child(7) > circle:nth-child(2)', fx: 'fx-pop', d: [3.9] },
+      { s: ':scope > g:nth-child(8) > text:nth-child(7)', fx: 'fx-pop', d: [4.0] }
+    ],
     /* 28. SCPI : distribution (+), variation du prix de part (−), performance globale (=) */
     performance: [
       { s: ':scope > text:nth-child(1)', fx: 'fx-fade', d: [0] },
