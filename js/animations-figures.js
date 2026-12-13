@@ -43,6 +43,15 @@
       { s: G + '3) > rect', fx: 'fx-bar', d: [3.0, 3.0, 3.0], v: { s0: [1, 1.5, 3] } },
       { s: G + '5) > text:nth-child(n+3)', fx: 'fx-fade', d: [3.2, 4.7] }
     ],
+    /* 25. Courbe des prix à terme : même point de départ, deux pentes opposées (contango / backwardation) */
+    terme: [
+      { s: ':scope > text:nth-child(1)', fx: 'fx-fade', d: [0] },
+      { s: ':scope > line', fx: 'fx-fade', d: [0.1, 0.15] },
+      { s: ':scope > g:nth-child(8) > text:nth-child(3)', fx: 'fx-fade', d: [0.3] },
+      { s: ':scope > circle', fx: 'fx-pop', d: [0.4, 0.45] },
+      { s: ':scope > polyline', fx: 'fx-trace', d: [0.7, 0.7], v: { du: ['2s'] } },
+      { s: ':scope > g:nth-child(8) > text:nth-child(-n+2)', fx: 'fx-pop', d: [2.7, 3.0] }
+    ],
     /* 24. Échelle risque / rendement : la barre se remplit, les quatre actifs apparaissent, le plus volatil pulse (page « Actions ») */
     echelle: [
       { s: ':scope > text:nth-child(2)', fx: 'fx-fade', d: [0.1] },
