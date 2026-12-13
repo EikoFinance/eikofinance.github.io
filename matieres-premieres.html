@@ -13,10 +13,12 @@
 <link rel="stylesheet" href="css/lesson.css">
 <link rel="stylesheet" href="css/scene.css">
 <link rel="stylesheet" href="css/cartes.css">
+<link rel="stylesheet" href="css/animations-figures.css">
 <style>
 /* page leçon : styles dans css/lesson.css */
 </style>
 <script src="js/site.js" defer></script>
+<script src="js/animations-figures.js" defer></script>
 </head>
 <body>
 <header>
@@ -106,7 +108,7 @@
     <p class="accroche">« Pourquoi un fonds sur le pétrole peut-il perdre de l'argent alors que le pétrole ne bouge pas ? »</p>
     <p>On n'achète presque jamais le pétrole « en vrac » : stocker des barils coûte cher. Les marchés financiers passent par des <strong>contrats à terme</strong> (<em>futures</em>) : un engagement d'acheter ou de vendre une quantité donnée à une date d'échéance et à un prix fixés aujourd'hui. Le prix du contrat le plus proche est proche du prix « au comptant » (<em>spot</em>), mais les contrats plus lointains peuvent coûter plus cher, ou moins cher.</p>
     <figure>
-      <svg viewBox="0 0 600 220" role="img" aria-label="Deux courbes de prix à terme selon l'échéance : contango (les échéances lointaines coûtent plus cher) et backwardation (elles coûtent moins cher)">
+      <svg class="anim-fig" data-anim="terme" viewBox="0 0 600 220" role="img" aria-label="Deux courbes de prix à terme selon l'échéance : contango (les échéances lointaines coûtent plus cher) et backwardation (elles coûtent moins cher)">
         <text x="300" y="20" text-anchor="middle" font-size="15" font-weight="700" fill="#102A56">La courbe des prix à terme</text>
         <line x1="60" y1="35" x2="60" y2="175" stroke="#4B5563"/><line x1="60" y1="175" x2="570" y2="175" stroke="#4B5563"/>
         <polyline points="70,120 170,108 270,94 370,78 470,60 560,44" fill="none" stroke="#C5A059" stroke-width="3.2"/>
