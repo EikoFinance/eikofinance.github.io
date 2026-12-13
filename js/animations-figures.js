@@ -43,6 +43,15 @@
       { s: G + '3) > rect', fx: 'fx-bar', d: [3.0, 3.0, 3.0], v: { s0: [1, 1.5, 3] } },
       { s: G + '5) > text:nth-child(n+3)', fx: 'fx-fade', d: [3.2, 4.7] }
     ],
+    /* 24. Échelle risque / rendement : la barre se remplit, les quatre actifs apparaissent, le plus volatil pulse (page « Actions ») */
+    echelle: [
+      { s: ':scope > text:nth-child(2)', fx: 'fx-fade', d: [0.1] },
+      { s: ':scope > text:nth-child(3)', fx: 'fx-fade', d: [1.6] },
+      { s: ':scope > rect', fx: 'fx-grow', d: [0.2], v: { du: ['1.4s'] } },
+      { s: ':scope > g:nth-child(5) > circle:nth-child(-n+3)', fx: 'fx-pop', d: [0.5, 0.8, 1.1] },
+      { s: ':scope > g:nth-child(5) > circle:nth-child(4)', fx: 'fx-pop-pulse', d: [1.4], v: { r: ['2.2s'] } },
+      { s: ':scope > g:nth-child(6) > text', fx: 'fx-pop', d: [0.55, 0.6, 0.85, 0.9, 1.15, 1.2, 1.45, 1.5] }
+    ],
     /* 22. Théorie des perspectives : la courbe se trace, puis un gain et une perte de 60 € se comparent */
     perspectives: [
       { s: ':scope > line:nth-child(1), :scope > line:nth-child(2)', fx: 'fx-fade', d: [0, 0.05] },
