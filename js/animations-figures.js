@@ -43,6 +43,14 @@
       { s: G + '3) > rect', fx: 'fx-bar', d: [3.0, 3.0, 3.0], v: { s0: [1, 1.5, 3] } },
       { s: G + '5) > text:nth-child(n+3)', fx: 'fx-fade', d: [3.2, 4.7] }
     ],
+    /* 26. Remonter après une perte : le capital de départ, puis il tombe à 50, puis à 20 (page « Cryptomonnaies ») */
+    rebond: [
+      { s: ':scope > text:nth-child(1)', fx: 'fx-fade', d: [0] },
+      { s: ':scope > line', fx: 'fx-fade', d: [0.1] },
+      { s: ':scope > rect', fx: 'fx-bar', d: [0.3, 1.2, 3.0], v: { s0: [1, 2, 5] } },
+      { s: ':scope > g:nth-child(6) > text', fx: 'fx-pop', d: [0.8, 2.7, 4.5] },
+      { s: ':scope > g:nth-child(7) > text', fx: 'fx-pop', d: [0.5, 2.7, 2.75, 4.5, 4.55] }
+    ],
     /* 25. Courbe des prix à terme : même point de départ, deux pentes opposées (contango / backwardation) */
     terme: [
       { s: ':scope > text:nth-child(1)', fx: 'fx-fade', d: [0] },
