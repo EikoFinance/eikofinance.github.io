@@ -63,3 +63,6 @@ tbody th{background:var(--bg-subtle);color:var(--primary-blue)}
 .chapitre .alerte ul{margin:.7rem 0 0 1.2rem}
 .chapitre .alerte li{margin-bottom:.55rem;line-height:1.6}
 .chapitre .alerte li:last-child{margin-bottom:0}
+
+/* Schémas plus étroits que leur cadre (max-width en ligne dans certaines pages) : centrés au lieu d'être calés à gauche */
+figure svg{margin-left:auto;margin-right:auto}
