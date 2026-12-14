@@ -13,7 +13,9 @@
 <link rel="stylesheet" href="css/lesson.css">
 <link rel="stylesheet" href="css/scene.css">
 <link rel="stylesheet" href="css/cartes.css">
+<link rel="stylesheet" href="css/animations-figures.css">
 <script src="js/site.js" defer></script>
+<script src="js/animations-figures.js" defer></script>
 </head>
 <body>
 <header>
@@ -78,7 +80,7 @@
 <h2 id="chiffres">Ce que disent les chiffres</h2>
 <p>Une étude de l'AMF, menée sur près de 15 000 clients actifs de plateformes agréées de CFD et de forex entre 2009 et 2012, a constaté que près de <strong>9 clients sur 10 perdaient de l'argent</strong> sur quatre ans (89 % environ), avec une perte moyenne d'environ 10 900 € par client. Elle montre aussi que plus un client multiplie les transactions, plus sa perte tend à être élevée. Les chiffres sont anciens, mais les plateformes publient aujourd'hui encore, comme l'impose la réglementation, que 7 à 8 clients sur 10 perdent de l'argent sur ces produits.</p>
 <figure>
-<svg aria-label="Environ 9 clients sur 10 perdent de l'argent sur les CFD et le forex" role="img" viewbox="0 0 600 130">
+<svg class="anim-fig" data-anim="clients" aria-label="Environ 9 clients sur 10 perdent de l'argent sur les CFD et le forex" role="img" viewbox="0 0 600 130">
 <text fill="#102A56" font-size="14" font-weight="700" text-anchor="middle" x="300" y="20">Sur 10 clients actifs, environ 9 ont perdu de l'argent (CFD et forex, étude AMF)</text>
 <g><circle cx="75" cy="62" fill="#b3402e" r="17"></circle><circle cx="125" cy="62" fill="#b3402e" r="17"></circle><circle cx="175" cy="62" fill="#b3402e" r="17"></circle><circle cx="225" cy="62" fill="#b3402e" r="17"></circle><circle cx="275" cy="62" fill="#b3402e" r="17"></circle><circle cx="325" cy="62" fill="#b3402e" r="17"></circle><circle cx="375" cy="62" fill="#b3402e" r="17"></circle><circle cx="425" cy="62" fill="#b3402e" r="17"></circle><circle cx="475" cy="62" fill="#b3402e" r="17"></circle><circle cx="525" cy="62" fill="#2e7d4f" r="17"></circle></g>
 <text fill="#4B5563" font-size="12" text-anchor="middle" x="300" y="118">Clients perdants en rouge, clients gagnants en vert.</text>
@@ -115,7 +117,7 @@
 <h2 id="levier">Le levier, en chiffres</h2>
 <p>Le levier permet de prendre une position bien plus grosse que son capital : tu déposes une garantie (la <strong>marge</strong>), et le courtier te prête le reste. L'effet est simple : les gains comme les pertes sont calculés sur la <strong>position entière</strong>, pas sur ta marge.</p>
 <figure>
-<svg aria-label="Avec un levier de 10, une baisse de 10 pour cent du prix fait perdre l'intégralité du capital" role="img" viewbox="0 0 600 215">
+<svg class="anim-fig" data-anim="levier" aria-label="Avec un levier de 10, une baisse de 10 pour cent du prix fait perdre l'intégralité du capital" role="img" viewbox="0 0 600 215">
 <text fill="#102A56" font-size="14" font-weight="700" text-anchor="middle" x="300" y="20">L'effet de levier : un exemple avec un levier de 10</text>
 <line stroke="#4B5563" x1="30" x2="570" y1="170" y2="170"></line>
 <rect fill="#102A56" height="12" rx="2" width="100" x="70" y="158"></rect>
