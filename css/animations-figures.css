@@ -41,29 +41,29 @@
 }
 
 /* ---------- Images clés ---------- */
-@keyframes eiko-fig-pop   { from { opacity: 0; transform: translateY(8px) scale(.96); } to { opacity: 1; transform: none; } }
-@keyframes eiko-fig-fade  { from { opacity: 0; } to { opacity: 1; } }
-@keyframes eiko-fig-slide { from { opacity: 0; transform: translateX(-10px); } to { opacity: 1; transform: none; } }
-@keyframes eiko-fig-line  { from { opacity: 0; transform: scaleX(0); } 10% { opacity: 1; } to { opacity: 1; transform: none; } }
+@keyframes eiko-fig-pop   { from { opacity: 0; transform: translateY(8px) scale(.96); } to { opacity: var(--o, 1); transform: none; } }
+@keyframes eiko-fig-fade  { from { opacity: 0; } to { opacity: var(--o, 1); } }
+@keyframes eiko-fig-slide { from { opacity: 0; transform: translateX(-10px); } to { opacity: var(--o, 1); transform: none; } }
+@keyframes eiko-fig-line  { from { opacity: 0; transform: scaleX(0); } 10% { opacity: var(--o, 1); } to { opacity: var(--o, 1); transform: none; } }
 @keyframes eiko-fig-draw  {
     0%   { opacity: 0; stroke-dashoffset: var(--len, 1); }
-    60%  { opacity: 1; }
-    100% { opacity: 1; stroke-dashoffset: 0; }
+    60%  { opacity: var(--o, 1); }
+    100% { opacity: var(--o, 1); stroke-dashoffset: 0; }
 }
 @keyframes eiko-fig-trace {
     0%   { opacity: 0; stroke-dashoffset: var(--len, 1); }
-    4%   { opacity: 1; }
-    100% { opacity: 1; stroke-dashoffset: 0; }
+    4%   { opacity: var(--o, 1); }
+    100% { opacity: var(--o, 1); stroke-dashoffset: 0; }
 }
-@keyframes eiko-fig-rise  { from { opacity: 0; transform: scaleY(0); } 15% { opacity: 1; } to { opacity: 1; transform: none; } }
-@keyframes eiko-fig-drop  { from { opacity: 0; transform: scaleY(0); } 15% { opacity: 1; } to { opacity: 1; transform: none; } }
-@keyframes eiko-fig-grow  { from { opacity: 0; transform: scaleX(0); } 10% { opacity: 1; } to { opacity: 1; transform: none; } }
+@keyframes eiko-fig-rise  { from { opacity: 0; transform: scaleY(0); } 15% { opacity: var(--o, 1); } to { opacity: var(--o, 1); transform: none; } }
+@keyframes eiko-fig-drop  { from { opacity: 0; transform: scaleY(0); } 15% { opacity: var(--o, 1); } to { opacity: var(--o, 1); transform: none; } }
+@keyframes eiko-fig-grow  { from { opacity: 0; transform: scaleX(0); } 10% { opacity: var(--o, 1); } to { opacity: var(--o, 1); transform: none; } }
 /* Barres : elles apparaissent à la hauteur --s0, puis s'ajustent à leur hauteur finale
    (QE : hauteurs égales qui grandissent ; QT : hauteurs égales qui se réduisent) */
 @keyframes eiko-fig-bar {
     0%   { opacity: 0; transform: scaleY(var(--s0, 1)); }
-    30%  { opacity: 1; transform: scaleY(var(--s0, 1)); }
-    100% { opacity: 1; transform: scaleY(1); }
+    30%  { opacity: var(--o, 1); transform: scaleY(var(--s0, 1)); }
+    100% { opacity: var(--o, 1); transform: scaleY(1); }
 }
 /* Éclat doré sur le contour des cartes (le trait est hérité du groupe parent) */
 @keyframes eiko-fig-flash { 35%, 60% { stroke: #C5A059; stroke-width: 3.5; } }
@@ -76,5 +76,5 @@
 
 /* Respect du réglage « réduire les animations » */
 @media (prefers-reduced-motion: reduce) {
-    .anim-fig .fx { animation: none !important; opacity: 1 !important; stroke-dasharray: none !important; }
+    .anim-fig .fx { animation: none !important; opacity: var(--o, 1) !important; stroke-dasharray: none !important; }
 }
