@@ -9,6 +9,10 @@
   if (!('IntersectionObserver' in window)) return;
 
   var G = ':scope > g:nth-child(';
+  /* Raccourci : N('rect', [2, 5]) -> « :scope > rect:nth-child(2), :scope > rect:nth-child(5) » */
+  function N(tag, list) {
+    return list.map(function (n) { return ':scope > ' + tag + ':nth-child(' + n + ')'; }).join(', ');
+  }
   var PLANS = {
     /* 1. Le troc : trois personnes, la boucle se dessine puis s'illumine */
     troc: [
@@ -42,6 +46,96 @@
       { s: G + '5) > text:nth-child(-n+2)', fx: 'fx-fade', d: [0.5, 2.0] },
       { s: G + '3) > rect', fx: 'fx-bar', d: [3.0, 3.0, 3.0], v: { s0: [1, 1.5, 3] } },
       { s: G + '5) > text:nth-child(n+3)', fx: 'fx-fade', d: [3.2, 4.7] }
+    ],
+    /* 32. Analyse graphique : anatomie des deux bougies */
+    bougies: [
+      { s: N('line', [1]), fx: 'fx-draw', d: [0.2] },
+      { s: N('rect', [2]), fx: 'fx-rise', d: [0.5] },
+      { s: N('line', [3, 5, 7, 9]), fx: 'fx-draw', d: [0.9, 1.1, 1.3, 1.5] },
+      { s: N('text', [4, 6, 8, 10]), fx: 'fx-pop', d: [0.95, 1.15, 1.35, 1.55] },
+      { s: N('text', [11]), fx: 'fx-pop', d: [1.7] },
+      { s: N('line', [12]), fx: 'fx-draw', d: [2.2] },
+      { s: N('rect', [13]), fx: 'fx-drop', d: [2.5] },
+      { s: N('line', [14, 16, 18, 20]), fx: 'fx-draw', d: [3.0, 3.2, 3.4, 3.6] },
+      { s: N('text', [15, 17, 19, 21]), fx: 'fx-pop', d: [3.05, 3.25, 3.45, 3.65] },
+      { s: N('text', [22]), fx: 'fx-pop', d: [3.8] },
+      { s: N('text', [23, 24, 25]), fx: 'fx-pop', d: [4.2, 4.25, 4.3] },
+      { s: N('text', [26, 27]), fx: 'fx-pop', d: [4.5, 4.55] }
+    ],
+    /* 33. Théorie de Dow : hausse, baisse, range, l'un après l'autre */
+    dow: [
+      { s: ':scope > polyline', fx: 'fx-trace', d: [0.2, 1.9, 3.8], v: { du: ['1.4s'] } },
+      { s: ':scope > circle', fx: 'fx-pop',
+        d: [0.3, 0.6, 0.8, 1.1, 1.25, 1.55, 2.0, 2.3, 2.5, 2.8, 2.95, 3.25, 3.9, 4.1, 4.35, 4.6, 4.9, 5.2] },
+      { s: ':scope > text', fx: 'fx-pop', d: [1.65, 1.75, 3.35, 3.45, 5.3, 5.4] },
+      { s: ':scope > line', fx: 'fx-fade', d: [3.6, 3.65] }
+    ],
+    /* 34. Figures chartistes (une petite figure : ligne de cou, tracé, flèche de cassure) */
+    figure: [
+      { s: N('line', [1]), fx: 'fx-fade', d: [0] },
+      { s: ':scope > polyline', fx: 'fx-trace', d: [0.2], v: { du: ['1.6s'] } },
+      { s: N('line', [3]), fx: 'fx-draw', d: [1.9] },
+      { s: ':scope > polygon', fx: 'fx-pop', d: [2.5] }
+    ],
+    range: [
+      { s: ':scope > line', fx: 'fx-fade', d: [0, 0.05] },
+      { s: ':scope > polyline', fx: 'fx-trace', d: [0.2], v: { du: ['1.6s'] } }
+    ],
+    /* 35. Supports et résistances : les touches s'allument, puis l'inversion des rôles */
+    supports: [
+      { s: N('line', [1, 2]), fx: 'fx-fade', d: [0.1, 0.2] },
+      { s: N('text', [4, 5]), fx: 'fx-fade', d: [0.3, 0.4] },
+      { s: ':scope > polyline', fx: 'fx-trace', d: [0.6], v: { du: ['2.4s'] } },
+      { s: ':scope > circle', fx: 'fx-pop', d: [1.0, 1.6, 2.2, 0.7, 1.3, 1.9] },
+      { s: N('line', [6]), fx: 'fx-draw', d: [3.0] },
+      { s: N('text', [7, 8]), fx: 'fx-pop', d: [3.2, 3.3] }
+    ],
+    /* 36. Gap haussier : trois bougies, l'écart, trois bougies au-dessus */
+    gap: [
+      { s: N('line', [1, 3, 5]), fx: 'fx-draw', d: [0.2, 0.5, 0.8] },
+      { s: N('rect', [2, 4, 6]), fx: 'fx-pop', d: [0.3, 0.6, 0.9] },
+      { s: N('rect', [13]), fx: 'fx-pop', d: [1.5] },
+      { s: N('line', [14, 15]), fx: 'fx-draw', d: [1.6, 1.7] },
+      { s: N('text', [16, 17]), fx: 'fx-pop', d: [1.8, 2.0] },
+      { s: N('line', [7, 9, 11]), fx: 'fx-draw', d: [2.6, 2.9, 3.2] },
+      { s: N('rect', [8, 10, 12]), fx: 'fx-pop', d: [2.7, 3.0, 3.3] },
+      { s: N('text', [18]), fx: 'fx-fade', d: [3.9] }
+    ],
+    /* 37. Moyennes mobiles : prix, moyenne courte, moyenne longue, puis les deux croisements */
+    moyennes: [
+      { s: ':scope > line:nth-child(-n+5)', fx: 'fx-fade', d: [0, 0.05, 0.1, 0.15, 0.2] },
+      { s: ':scope > polyline', fx: 'fx-trace', d: [0.3, 1.2, 0.8], v: { du: ['2.2s'] } },
+      { s: ':scope > circle', fx: 'fx-pop', d: [2.4, 3.5] },
+      { s: N('text', [10, 12]), fx: 'fx-pop', d: [2.5, 3.6] },
+      { s: ':scope > line:nth-child(n+13), :scope > text:nth-child(n+13)', fx: 'fx-fade', d: [0.2, 0.25, 0.3, 0.35, 0.4, 0.45] }
+    ],
+    /* 38. Volume : les barres de volume montent au rythme du prix, la cassure s'affiche à la fin */
+    volume: [
+      { s: N('line', [1, 2, 55]), fx: 'fx-fade', d: [0, 0.1, 0.2] },
+      { s: N('text', [3]), fx: 'fx-fade', d: [0.2] },
+      { s: ':scope > polyline', fx: 'fx-trace', d: [0.3], v: { du: ['3s'] } },
+      { s: ':scope > rect', fx: 'fx-rise', d: { from: 0.4, step: 0.05 } },
+      { s: N('text', [56]), fx: 'fx-pop', d: [3.4] },
+      { s: N('text', [57]), fx: 'fx-fade', d: [3.8] }
+    ],
+    /* 39. RSI : prix, zones de surachat et de survente, puis la courbe RSI */
+    rsi: [
+      { s: ':scope > polyline:nth-child(1)', fx: 'fx-trace', d: [0.2], v: { du: ['2.6s'] } },
+      { s: N('rect', [2, 3]), fx: 'fx-fade', d: [0.4, 0.5] },
+      { s: N('line', [4, 5, 6]), fx: 'fx-fade', d: [0.5, 0.55, 0.6] },
+      { s: N('text', [7, 8, 10]), fx: 'fx-fade', d: [0.5, 0.55, 0.6] },
+      { s: ':scope > polyline:nth-child(9)', fx: 'fx-trace', d: [0.8], v: { du: ['2.6s'] } },
+      { s: N('text', [11]), fx: 'fx-fade', d: [3.6] }
+    ],
+    /* 40. MACD : prix, histogramme, ligne MACD, ligne de signal, puis la légende */
+    macd: [
+      { s: ':scope > polyline:nth-child(1)', fx: 'fx-trace', d: [0.2], v: { du: ['2.8s'] } },
+      { s: N('line', [2]), fx: 'fx-fade', d: [0.3] },
+      { s: N('text', [145]), fx: 'fx-fade', d: [0.4] },
+      { s: ':scope > rect:nth-child(n+3):nth-child(-n+142)', fx: 'fx-fade', d: { from: 0.4, step: 0.02 } },
+      { s: ':scope > polyline:nth-child(143)', fx: 'fx-trace', d: [0.9], v: { du: ['2.6s'] } },
+      { s: ':scope > polyline:nth-child(144)', fx: 'fx-trace', d: [1.3], v: { du: ['2.6s'] } },
+      { s: ':scope > line:nth-child(n+146), :scope > text:nth-child(n+146), :scope > rect:nth-child(150)', fx: 'fx-fade', d: [3.2, 3.25, 3.3, 3.35, 3.4, 3.45] }
     ],
     /* 30. Trading : 9 clients sur 10 perdent de l'argent (neuf points rouges, puis un seul vert qui pulse) */
     clients: [
@@ -295,6 +389,7 @@
   var LOOPS = { reseau: 1, marge: 1, circuit: 1, synthese: 1, spirale: 1 };   /* figures qui tournent en continu : en pause hors écran */
 
   function prepare(svg, plan) {
+    var base = parseFloat(svg.getAttribute('data-delay')) || 0;   /* décalage propre à la figure (s) */
     plan.forEach(function (e) {
       svg.querySelectorAll(e.s).forEach(function (el, i) {
         if (e.fx === 'fx-draw' || e.fx === 'fx-trace') {          /* longueur réelle du tracé (path, line, polyline) */
@@ -303,7 +398,12 @@
           el.style.setProperty('--len', String(len ? Math.ceil(len * 100) / 100 : 1));
         }
         el.classList.add('fx', e.fx);
-        el.style.setProperty('--d', (e.d[i] !== undefined ? e.d[i] : e.d[e.d.length - 1]) + 's');
+        var dly = Array.isArray(e.d)
+          ? (e.d[i] !== undefined ? e.d[i] : e.d[e.d.length - 1])    /* liste de délais */
+          : e.d.from + i * e.d.step;                                  /* suite régulière : { from, step } */
+        el.style.setProperty('--d', (base + dly) + 's');
+        var op = el.getAttribute('opacity');                          /* garde la transparence d'origine */
+        if (op !== null && op !== '') el.style.setProperty('--o', op);
         if (e.v) Object.keys(e.v).forEach(function (k) {
           var a = e.v[k];
           el.style.setProperty('--' + k, a[i] !== undefined ? a[i] : a[a.length - 1]);
