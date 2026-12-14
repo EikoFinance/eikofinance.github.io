@@ -43,6 +43,21 @@
       { s: G + '3) > rect', fx: 'fx-bar', d: [3.0, 3.0, 3.0], v: { s0: [1, 1.5, 3] } },
       { s: G + '5) > text:nth-child(n+3)', fx: 'fx-fade', d: [3.2, 4.7] }
     ],
+    /* 30. Trading : 9 clients sur 10 perdent de l'argent (neuf points rouges, puis un seul vert qui pulse) */
+    clients: [
+      { s: ':scope > text:nth-child(1)', fx: 'fx-fade', d: [0] },
+      { s: ':scope > g:nth-child(2) > circle:nth-child(-n+9)', fx: 'fx-pop', d: [0.3, 0.48, 0.66, 0.84, 1.02, 1.2, 1.38, 1.56, 1.74] },
+      { s: ':scope > g:nth-child(2) > circle:nth-child(10)', fx: 'fx-pop-pulse', d: [2.3], v: { r: ['2.9s'] } },
+      { s: ':scope > text:nth-child(3)', fx: 'fx-fade', d: [2.8] }
+    ],
+    /* 31. Trading : l'effet de levier ×10 (capital, position, perte de tout le capital) */
+    levier: [
+      { s: ':scope > text:nth-child(1)', fx: 'fx-fade', d: [0] },
+      { s: ':scope > line', fx: 'fx-fade', d: [0.1] },
+      { s: ':scope > rect:nth-child(3), :scope > rect:nth-child(4), :scope > rect:nth-child(5)', fx: 'fx-rise', d: [0.3, 1.2, 2.6] },
+      { s: ':scope > g:nth-child(6) > text', fx: 'fx-pop', d: [0.7, 1.8, 3.1] },
+      { s: ':scope > g:nth-child(7) > text', fx: 'fx-pop', d: [0.4, 1.3, 2.7, 2.75] }
+    ],
     /* 29. Courbe en J (private equity) : la valeur baisse, atteint un creux, puis remonte */
     courbej: [
       { s: ':scope > text:nth-child(1)', fx: 'fx-fade', d: [0] },
