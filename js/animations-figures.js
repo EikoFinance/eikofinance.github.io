@@ -47,6 +47,22 @@
       { s: G + '3) > rect', fx: 'fx-bar', d: [3.0, 3.0, 3.0], v: { s0: [1, 1.5, 3] } },
       { s: G + '5) > text:nth-child(n+3)', fx: 'fx-fade', d: [3.2, 4.7] }
     ],
+    /* 41. Budget : l'escalier en quatre marches (budget, dettes chères, réserve, investir) */
+    etapes: [
+      { s: N('rect', [1, 4, 7, 10]), fx: 'fx-rise', d: [0.2, 1.0, 1.8, 2.6] },
+      { s: N('text', [2, 3, 5, 6, 8, 9, 11, 12]), fx: 'fx-pop', d: [0.6, 0.7, 1.4, 1.5, 2.2, 2.3, 3.0, 3.1] },
+      { s: N('text', [13]), fx: 'fx-fade', d: [3.7] }
+    ],
+    /* 42. Budget : deux répartitions d'un revenu, segment après segment */
+    repartition: [
+      { s: N('text', [1]), fx: 'fx-fade', d: [0] },
+      { s: N('text', [2]), fx: 'fx-fade', d: [0.1] },
+      { s: N('text', [12]), fx: 'fx-fade', d: [1.9] },
+      { s: N('rect', [3, 6, 9, 13, 16, 19]), fx: 'fx-grow', d: [0.3, 0.7, 1.1, 2.0, 2.4, 2.8], v: { du: ['0.6s'] } },
+      { s: N('text', [4, 5, 7, 8, 10, 11, 14, 15, 17, 18, 20, 21]), fx: 'fx-pop',
+        d: [0.7, 0.75, 1.1, 1.15, 1.5, 1.55, 2.4, 2.45, 2.8, 2.85, 3.2, 3.25] },
+      { s: ':scope > rect:nth-child(n+22), :scope > text:nth-child(n+22)', fx: 'fx-fade', d: [3.5, 3.55, 3.6, 3.65, 3.7, 3.75] }
+    ],
     /* 32. Analyse graphique : anatomie des deux bougies */
     bougies: [
       { s: N('line', [1]), fx: 'fx-draw', d: [0.2] },
