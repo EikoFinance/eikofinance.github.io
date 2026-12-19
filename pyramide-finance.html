@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>La pyramide financière - EikoFinance</title>
-<meta name="description" content="La pyramide de Maslow appliquée à la finance personnelle : quatre étages pour savoir par où commencer et ce qui vient ensuite.">
+<meta name="description" content="La pyramide financière en quatre étages : sécuriser (budget, dettes, réserve), stabiliser, faire croître, libérer et transmettre. Exemples chiffrés, schémas animés, test et quiz.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -13,6 +13,7 @@
 <link rel="stylesheet" href="css/lesson.css">
 <link rel="stylesheet" href="css/scene.css">
 <link rel="stylesheet" href="css/cartes.css">
+<link rel="stylesheet" href="css/animations-figures.css">
 <style>
 .split{display:grid;grid-template-columns:minmax(260px,.9fr) 1.1fr;gap:1.6rem;align-items:start;margin:1rem 0 1.6rem}
 @media(max-width:800px){.split{grid-template-columns:1fr}}
@@ -44,8 +45,15 @@
 .meter i{display:block;height:100%;background:var(--gold-accent);width:0;transition:width .3s}
 .verdict{margin:1rem 0 1.4rem;background:var(--bg-subtle);border-left:4px solid var(--gold-accent);border-radius:6px;padding:.9rem 1.1rem;color:var(--text-muted);font-size:.95rem;max-width:80ch}
 .verdict strong{color:var(--primary-blue)}
+.graph svg{width:100%;max-width:560px;height:auto;background:#fff;border:1px solid #D9DEE5;border-radius:8px}
+.pyr .fx{transform-box:border-box}
+.fpanel.swap{animation:eiko-fig-fade .35s ease}
+.fpanel .go a.chap{background:var(--gold-accent);color:var(--dark-blue);border-color:var(--gold-accent)}
+.fpanel .go a.chap:hover{background:var(--gold-bright)}
+@media(prefers-reduced-motion:reduce){.fpanel.swap{animation:none}.meter i{transition:none}}
 </style>
 <script src="js/site.js" defer></script>
+<script src="js/animations-figures.js" defer></script>
 </head>
 <body>
 <header>
@@ -71,24 +79,26 @@
 
   <section class="scene scene-hero img-pyramide">
     <h1>La pyramide financière : par où commencer ?</h1>
-    <p>La pyramide de Maslow appliquée à l'argent : quatre étages pour fixer tes priorités, et un test pour situer ton prochain pas.</p>
+    <p>La pyramide de Maslow appliquée à l'argent : quatre étages, un chapitre par étage avec des exemples chiffrés et des schémas, puis un test pour situer ton prochain pas.</p>
     <a href="#pyramide" class="btn-gold">Découvrir la pyramide</a>
   </section>
 
   <section class="card-grid" aria-label="Sommaire de la page">
-    <a class="card" href="#pyramide"><h3>Les quatre étages</h3><p>De la sécurité à la transmission.</p></a>
-    <a class="card" href="#test"><h3>Où en es-tu ?</h3><p>Un test pour situer ton prochain pas.</p></a>
-    <a class="card" href="#quiz"><h3>Teste-toi</h3><p>Quatre questions pour vérifier.</p></a>
+    <a class="card" href="#pyramide"><h3>La pyramide</h3><p>Les quatre étages en un coup d'œil.</p></a>
+    <a class="card" href="#etage1"><h3>1. Sécuriser</h3><p>Budget, dettes, réserve, assurances.</p></a>
+    <a class="card" href="#etage2"><h3>2. Stabiliser</h3><p>Logement, projets, proches.</p></a>
+    <a class="card" href="#etage3"><h3>3. Faire croître</h3><p>Horizon, diversification, frais.</p></a>
+    <a class="card" href="#etage4"><h3>4. Libérer et transmettre</h3><p>Retraite, fiscalité, donation.</p></a>
+    <a class="card" href="#test"><h3>Où en es-tu ?</h3><p>Un test, puis 12 questions de quiz.</p></a>
   </section>
 
-  <article class="chapitre">
-
-    <h2 id="pyramide">Les quatre étages de la pyramide</h2>
+  <article class="chapitre" id="pyramide">
+    <h2>Les quatre étages de la pyramide</h2>
     <p class="accroche">« On ne construit pas le toit avant les fondations. »</p>
     <p>En 1943, le psychologue Abraham Maslow a proposé de classer les besoins humains en étages : on s'occupe d'abord de la survie et de la sécurité, puis de besoins plus élevés. Appliquée à l'argent, cette image donne un <strong>ordre de priorité</strong>. Beaucoup de gens choisissent un placement avant d'avoir stabilisé leur budget : c'est construire le toit avant les fondations. Clique sur un étage pour voir ce qu'il contient.</p>
 
     <div class="split">
-      <div class="pyr" role="group" aria-label="Les quatre étages de la pyramide">
+      <div class="pyr anim-fig" data-anim="pyramide" role="group" aria-label="Les quatre étages de la pyramide">
         <button type="button" class="f4" data-f="3" aria-pressed="false">4. Libérer<small>et transmettre</small></button>
         <button type="button" class="f3" data-f="2" aria-pressed="false">3. Faire croître<small>investir et diversifier</small></button>
         <button type="button" class="f2" data-f="1" aria-pressed="false">2. Stabiliser<small>projets et proches</small></button>
@@ -99,7 +109,185 @@
 
     <div class="alerte"><strong>Une grille de lecture, pas une loi :</strong> chez Maslow aussi, les besoins ne se satisfont pas strictement dans l'ordre, et la pyramide est discutée. Dans la vie réelle, tu peux avancer sur deux étages en même temps. Mais certaines règles tiennent : investir en ayant des dettes chères ou sans réserve oblige à vendre au pire moment.</div>
 
-    <h2 id="test">Où en es-tu ?</h2>
+    <h3>La pyramide en un coup d'œil</h3>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Étage</th><th>La question</th><th>Un premier geste concret</th><th>Le piège à éviter</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">1. Sécuriser</th><td>Puis-je encaisser un imprévu sans m'endetter ?</td><td>Noter ses dépenses d'un mois, puis ouvrir un livret pour la réserve</td><td>Investir avant d'avoir une réserve</td></tr>
+          <tr><th scope="row">2. Stabiliser</th><td>Mon quotidien et mes proches sont-ils à l'abri ?</td><td>Programmer un virement automatique le jour de la paie</td><td>Un projet sans date ni montant</td></tr>
+          <tr><th scope="row">3. Faire croître</th><td>Mon argent travaille-t-il à un risque que je supporte ?</td><td>Fixer sa répartition selon l'horizon, puis comparer les frais</td><td>Chercher le placement miracle, ou vendre par peur</td></tr>
+          <tr><th scope="row">4. Libérer et transmettre</th><td>Ai-je le choix de mon temps, et la suite est-elle préparée ?</td><td>Estimer sa pension et l'écart à combler</td><td>Attendre le dernier moment</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="renvoi">Chaque étage a maintenant son chapitre, avec des exemples chiffrés. Tu peux les lire dans l'ordre, ou aller directement à celui qui te concerne.</p>
+    <div class="pager"><a href="suivi-budget.html">← Suivi de budget</a><a class="next" href="#etage1">Étage 1 : Sécuriser →</a></div>
+  </article>
+
+  <article class="chapitre" id="etage1">
+    <h2>Étage 1 : Sécuriser</h2>
+    <p class="accroche">« Puis-je encaisser un imprévu sans m'endetter ? »</p>
+    <p>C'est l'étage le plus important, parce que tous les autres reposent dessus. Une machine à laver qui lâche, une réparation de voiture, un mois sans salaire : ce ne sont pas des catastrophes, mais sans marge de sécurité, elles obligent à emprunter ou à vendre un placement au mauvais moment. Cet étage compte quatre chantiers, à mener dans l'ordre.</p>
+
+    <h3>1. Connaître ses revenus et ses dépenses</h3>
+    <p>On ne choisit pas sa route sans savoir où l'on est. Reprends les trois derniers mois de ton relevé bancaire et classe chaque dépense : les <strong>dépenses fixes</strong> (loyer, assurances, abonnements), les <strong>dépenses variables</strong> (courses, transport, énergie) et les <strong>envies</strong> (sorties, achats plaisir). Deux chiffres en sortent. Le premier, tes <strong>dépenses essentielles</strong> (les fixes et les variables indispensables), servira à calibrer ta réserve. Le second est ce qu'il te reste chaque mois.</p>
+    <p>Ce n'est pas une punition : c'est une carte. Quelques minutes par mois suffisent, et la leçon <a href="suivi-budget.html">Suivi de budget</a> montre comment faire.</p>
+
+    <h3>2. Rembourser les dettes chères</h3>
+    <p>Une <strong>dette chère</strong> est un crédit au taux élevé : découvert bancaire, crédit renouvelable, crédit à la consommation. Les intérêts s'ajoutent chaque mois et annulent tout ce que tu pourrais gagner ailleurs. Le calcul est simple :</p>
+    <figure class="graph">
+      <svg class="anim-fig" data-anim="dette" viewBox="0 0 420 176" role="img" aria-label="Deux barres : une dette à 18 pour cent coûte 180 euros d'intérêts par an pour 1 000 euros, un livret à 1,7 pour cent en rapporte 17" xmlns="http://www.w3.org/2000/svg" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="12"><text x="210" y="22" text-anchor="middle" font-size="12" font-weight="700" fill="#0A1C3B">Pour 1 000 € : une dette coûte, un livret rapporte</text><text x="110" y="60" text-anchor="end" font-size="12" font-weight="700" fill="#0A1C3B">Dette à 18 %</text><text x="110" y="73" text-anchor="end" font-size="9" font-weight="400" fill="#5B6577">(exemple)</text><rect x="120" y="46" width="180" height="30" rx="4" fill="#B3402E"/><text x="129" y="66" text-anchor="start" font-size="11" font-weight="700" fill="#FFFFFF">−180 € par an</text><text x="110" y="108" text-anchor="end" font-size="12" font-weight="700" fill="#0A1C3B">Livret à 1,7 %</text><text x="110" y="121" text-anchor="end" font-size="9" font-weight="400" fill="#5B6577">(Livret A)</text><rect x="120" y="94" width="17" height="30" rx="3" fill="#2E7D4F"/><text x="146" y="114" text-anchor="start" font-size="11" font-weight="700" fill="#2E7D4F">+17 € par an</text><text x="210" y="152" text-anchor="middle" font-size="10" font-weight="400" fill="#5B6577">Rembourser la dette « rapporte » 18 %, sans risque :</text><text x="210" y="166" text-anchor="middle" font-size="10" font-weight="700" fill="#0A1C3B">plus de dix fois ce que rapporte le livret.</text></svg>
+      <figcaption>Exemple chiffré : une dette à 18 % par an (hypothèse) et un livret à 1,7 %, pour 1 000 €.</figcaption>
+    </figure>
+    <p>Rembourser une dette à 18 % revient à placer cet argent à 18 % par an, sans aucun risque. Aucun placement sûr n'offre cela. Pour t'en débarrasser, deux méthodes : l'<strong>avalanche</strong> (on commence par le taux le plus élevé, la plus économique) ou la <strong>boule de neige</strong> (on commence par la plus petite dette, pour entretenir la motivation). Un crédit immobilier à taux fixe n'est pas une dette « chère » au même titre : il se traite à l'étage 2.</p>
+
+    <h3>3. Constituer la réserve de précaution</h3>
+    <p>La <strong>réserve de précaution</strong> est l'argent qui te permet de traverser un imprévu sans t'endetter. Le repère courant : <strong>trois mois</strong> de dépenses essentielles pour une situation stable, <strong>six mois</strong> si tu n'as qu'un revenu ou si tes revenus varient, parfois davantage pour un indépendant. Ce sont des repères, à adapter à ta situation.</p>
+    <figure class="graph">
+      <svg class="anim-fig" data-anim="reserve" viewBox="0 0 420 212" role="img" aria-label="Trois barres horizontales : réserve de 3 mois (5 400 euros), 6 mois (10 800 euros) et 12 mois (21 600 euros) pour 1 800 euros de dépenses essentielles par mois" xmlns="http://www.w3.org/2000/svg" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="12"><text x="210" y="22" text-anchor="middle" font-size="13" font-weight="700" fill="#0A1C3B">Réserve de précaution : de 3 à 12 mois</text><text x="210" y="38" text-anchor="middle" font-size="10" font-weight="400" fill="#5B6577">Exemple : 1 800 € de dépenses essentielles par mois</text><text x="140" y="73" text-anchor="end" font-size="12" font-weight="700" fill="#0A1C3B">3 mois</text><text x="140" y="86" text-anchor="end" font-size="9" font-weight="400" fill="#5B6577">revenus stables</text><rect x="150" y="60" width="60" height="28" rx="4" fill="#6489C0"/><text x="158" y="79" text-anchor="start" font-size="11" font-weight="700" fill="#FFFFFF">5 400 €</text><text x="140" y="117" text-anchor="end" font-size="12" font-weight="700" fill="#0A1C3B">6 mois</text><text x="140" y="130" text-anchor="end" font-size="9" font-weight="400" fill="#5B6577">un seul revenu</text><rect x="150" y="104" width="120" height="28" rx="4" fill="#3E63A8"/><text x="158" y="123" text-anchor="start" font-size="11" font-weight="700" fill="#FFFFFF">10 800 €</text><text x="140" y="161" text-anchor="end" font-size="12" font-weight="700" fill="#0A1C3B">12 mois</text><text x="140" y="174" text-anchor="end" font-size="9" font-weight="400" fill="#5B6577">revenu très variable</text><rect x="150" y="148" width="240" height="28" rx="4" fill="#102A56"/><text x="158" y="167" text-anchor="start" font-size="11" font-weight="700" fill="#FFFFFF">21 600 €</text><text x="210" y="200" text-anchor="middle" font-size="10" font-weight="400" fill="#5B6577">Même 12 mois tiennent dans un Livret A (plafond de 22 950 €).</text></svg>
+      <figcaption>Pour 1 800 € de dépenses essentielles par mois : 3 mois = 5 400 €, 6 mois = 10 800 €, 12 mois = 21 600 €.</figcaption>
+    </figure>
+    <p>Elle doit rester <strong>disponible</strong> et <strong>sans risque</strong> : on ne la place pas en actions. Les livrets réglementés conviennent bien. Le Livret A (plafond de 22 950 €) et le LDDS (12 000 €) rapportent 1,7 % depuis le 1er août 2026, sans impôt, et leur taux est révisé deux fois par an. Le LEP, réservé aux revenus modestes, est à 2,5 % (plafond de 10 000 €). L'objectif n'est pas de gagner de l'argent, mais de ne pas en perdre au pire moment.</p>
+    <p>Garde-la sur un compte distinct de ton compte courant, pour ne pas la dépenser sans y penser. Si tu l'utilises, reconstitue-la avant de reprendre tes autres projets. Et une fois la cible atteinte, ne la grossis pas indéfiniment : l'excédent peut passer à l'étage suivant.</p>
+
+    <h3>4. Les assurances de base</h3>
+    <p>Trois protections évitent qu'un accident se transforme en dette : l'<strong>assurance habitation</strong> (obligatoire pour un locataire), l'<strong>assurance du véhicule</strong> (au minimum la responsabilité civile, obligatoire) et une <strong>complémentaire santé</strong> (que l'employeur doit proposer aux salariés du secteur privé, à comparer sinon). Regarde ce qu'elles couvrent vraiment, pas seulement leur prix.</p>
+    <div class="alerte"><strong>Piège classique :</strong> investir avant d'avoir une réserve. Au premier imprévu, il faut vendre, parfois en pleine baisse. L'inverse existe aussi : garder une réserve démesurée sur un livret pendant que le reste de la pyramide attend.</div>
+    <div class="retenir">
+      <strong>3 idées à retenir</strong>
+      <ul>
+        <li>Connais tes dépenses essentielles : elles fixent la taille de ta réserve.</li>
+        <li>Une dette à taux élevé se rembourse avant de placer : c'est le meilleur « rendement » sans risque.</li>
+        <li>La réserve (3 à 6 mois, repère) reste disponible et sans risque, sur un livret.</li>
+      </ul>
+    </div>
+    <p class="renvoi">Pour approfondir : <a href="budget-epargne.html">Budget et épargne de précaution</a> · <a href="suivi-budget.html">Suivi de budget</a>.</p>
+    <div class="pager"><a href="#pyramide">← La pyramide</a><a class="next" href="#etage2">Étage 2 : Stabiliser →</a></div>
+  </article>
+
+  <article class="chapitre" id="etage2">
+    <h2>Étage 2 : Stabiliser</h2>
+    <p class="accroche">« Mon quotidien et mes proches sont-ils à l'abri ? »</p>
+    <p>Le premier étage te protège d'un choc ponctuel. Le deuxième protège ce qui dure : ton logement, tes projets, ta famille. L'idée est simple : que les grandes décisions de vie ne s'effondrent pas au premier trimestre difficile.</p>
+
+    <h3>1. Un logement supportable, même si les revenus baissent</h3>
+    <p>Le logement est la plus grosse dépense de la plupart des foyers. Pour un achat, les banques appliquent une règle du Haut Conseil de stabilité financière : le <strong>taux d'effort</strong> (les mensualités, assurance comprise, rapportées à tes revenus) ne doit pas dépasser <strong>35 %</strong>, sur 25 ans au plus (27 ans dans certains cas). Les banques peuvent y déroger pour une petite part de leurs dossiers. Pour une location, on retient souvent le tiers des revenus comme repère.</p>
+    <p>Mais un taux conforme n'est pas forcément confortable. Fais un <strong>test de résistance</strong> : avec 3 000 € de revenus par mois, 35 % représentent 1 050 € de mensualité. Si tes revenus baissent de 20 % (2 400 €), ces mêmes 1 050 € pèsent près de 44 % du revenu. Demande-toi si ce scénario reste tenable.</p>
+
+    <h3>2. Épargner régulièrement, et automatiquement</h3>
+    <p>Ce qui reste à la fin du mois est rarement épargné. Inverse l'ordre : <strong>paie-toi en premier</strong>. Programme un virement automatique le jour du salaire, même modeste. Une somme régulière bat une grosse somme exceptionnelle, parce qu'elle devient une habitude et ne dépend pas de ta motivation du moment. Commence par compléter ta réserve, puis oriente le virement vers tes projets.</p>
+
+    <h3>3. Des projets datés et chiffrés</h3>
+    <p>Un projet sans date ni montant reste un vœu. Pour le transformer en plan, il faut deux chiffres : <strong>combien</strong> et <strong>pour quand</strong>. Divise l'un par l'autre, et tu obtiens ton effort mensuel.</p>
+    <figure class="graph">
+      <svg class="anim-fig" data-anim="projet" viewBox="0 0 420 210" role="img" aria-label="Vingt-quatre barres qui montent chaque mois de 500 euros jusqu'à l'objectif de 12 000 euros" xmlns="http://www.w3.org/2000/svg" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="12"><text x="210" y="20" text-anchor="middle" font-size="12" font-weight="700" fill="#0A1C3B">Un projet daté et chiffré : 12 000 € en 24 mois</text><line x1="20" y1="52" x2="400" y2="52" stroke="#C5A059" stroke-width="1.5" stroke-dasharray="4 4"/><text x="22" y="45" text-anchor="start" font-size="10" font-weight="700" fill="#8A6D1F">Objectif : 12 000 €</text><rect x="24.0" y="167" width="11.5" height="5" rx="2" fill="#102A56"/><rect x="39.5" y="162" width="11.5" height="10" rx="2" fill="#102A56"/><rect x="55.0" y="157" width="11.5" height="15" rx="2" fill="#102A56"/><rect x="70.5" y="152" width="11.5" height="20" rx="2" fill="#102A56"/><rect x="86.0" y="147" width="11.5" height="25" rx="2" fill="#102A56"/><rect x="101.5" y="142" width="11.5" height="30" rx="2" fill="#102A56"/><rect x="117.0" y="137" width="11.5" height="35" rx="2" fill="#102A56"/><rect x="132.5" y="132" width="11.5" height="40" rx="2" fill="#102A56"/><rect x="148.0" y="127" width="11.5" height="45" rx="2" fill="#102A56"/><rect x="163.5" y="122" width="11.5" height="50" rx="2" fill="#102A56"/><rect x="179.0" y="117" width="11.5" height="55" rx="2" fill="#102A56"/><rect x="194.5" y="112" width="11.5" height="60" rx="2" fill="#102A56"/><rect x="210.0" y="107" width="11.5" height="65" rx="2" fill="#102A56"/><rect x="225.5" y="102" width="11.5" height="70" rx="2" fill="#102A56"/><rect x="241.0" y="97" width="11.5" height="75" rx="2" fill="#102A56"/><rect x="256.5" y="92" width="11.5" height="80" rx="2" fill="#102A56"/><rect x="272.0" y="87" width="11.5" height="85" rx="2" fill="#102A56"/><rect x="287.5" y="82" width="11.5" height="90" rx="2" fill="#102A56"/><rect x="303.0" y="77" width="11.5" height="95" rx="2" fill="#102A56"/><rect x="318.5" y="72" width="11.5" height="100" rx="2" fill="#102A56"/><rect x="334.0" y="67" width="11.5" height="105" rx="2" fill="#102A56"/><rect x="349.5" y="62" width="11.5" height="110" rx="2" fill="#102A56"/><rect x="365.0" y="57" width="11.5" height="115" rx="2" fill="#102A56"/><rect x="380.5" y="52" width="11.5" height="120" rx="2" fill="#C5A059"/><line x1="20" y1="172" x2="400" y2="172" stroke="#8892A6" stroke-width="1.5"/><text x="30" y="187" text-anchor="middle" font-size="9" font-weight="400" fill="#5B6577">mois 1</text><text x="200" y="187" text-anchor="middle" font-size="9" font-weight="400" fill="#5B6577">mois 12</text><text x="386" y="187" text-anchor="middle" font-size="9" font-weight="400" fill="#5B6577">mois 24</text><text x="210" y="204" text-anchor="middle" font-size="10" font-weight="700" fill="#0A1C3B">12 000 € ÷ 24 mois = 500 € à mettre de côté chaque mois</text></svg>
+      <figcaption>Exemple : 12 000 € à réunir en 24 mois, soit 500 € par mois (hypothèse simple, sans intérêts).</figcaption>
+    </figure>
+    <p>Si 500 € par mois est trop élevé, tu as trois leviers : allonger le délai, réduire le montant visé, ou revoir le projet. Une règle guide aussi le choix du support : <strong>plus le projet est proche, plus l'argent doit rester disponible et sans risque</strong>. Pour 24 mois, un livret convient. Les placements plus risqués se réservent aux horizons longs (étage 3).</p>
+
+    <h3>4. Protéger ses proches</h3>
+    <p>Que se passe-t-il si tu ne peux plus travailler ? Les indemnités de la Sécurité sociale, et parfois celles de ton employeur, ne remplacent qu'une partie du salaire : il faut connaître l'écart. C'est le rôle de la <strong>prévoyance</strong> (incapacité, invalidité, décès). Si tu empruntes, l'<strong>assurance emprunteur</strong> protège aussi ta famille. Enfin, pense à tes <strong>bénéficiaires</strong> : une assurance-vie dont la clause bénéficiaire n'est plus à jour peut ne pas aller à la personne que tu souhaites.</p>
+    <div class="alerte"><strong>Piège classique :</strong> un projet sans date ni montant n'entre jamais dans le budget. Autre piège : ne regarder que la mensualité d'un crédit, sans le coût total (assurance, frais, durée).</div>
+    <div class="retenir">
+      <strong>3 idées à retenir</strong>
+      <ul>
+        <li>Un logement doit rester supportable quand les revenus baissent : fais le test de résistance.</li>
+        <li>Paie-toi en premier : un virement automatique le jour du salaire.</li>
+        <li>Projet = montant ÷ nombre de mois. Plus il est proche, plus l'argent reste disponible.</li>
+      </ul>
+    </div>
+    <p class="renvoi">Pour approfondir : <a href="immobilier.html">L'immobilier</a> · <a href="interets-composes.html">Intérêts composés</a>.</p>
+    <div class="pager"><a href="#etage1">← Étage 1 : Sécuriser</a><a class="next" href="#etage3">Étage 3 : Faire croître →</a></div>
+  </article>
+
+  <article class="chapitre" id="etage3">
+    <h2>Étage 3 : Faire croître</h2>
+    <p class="accroche">« Mon argent travaille-t-il pour moi, à un risque que je supporte ? »</p>
+    <p>Tu arrives ici avec un budget connu, pas de dette chère, une réserve et des projets financés. Tu peux alors accepter qu'une partie de ton argent fluctue, sans devoir la vendre en urgence. C'est là que l'investissement prend son sens : faire croître un capital sur le long terme, en échange d'un risque que tu choisis.</p>
+
+    <h3>1. Choisir selon l'horizon et la tolérance aux baisses</h3>
+    <p>Deux questions guident la répartition. <strong>L'horizon</strong> : quand auras-tu besoin de cet argent ? <strong>La tolérance</strong> : comment réagirais-tu à une baisse de 30 % de ton portefeuille ? Les marchés d'actions ont connu plusieurs baisses de cet ordre (2000-2002, 2008, 2020). Plus l'horizon est long, plus tu peux supporter ces creux, parce qu'on a le temps d'attendre le rebond. Plus il est court, plus la stabilité compte.</p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Horizon du projet</th><th>Ce qui compte surtout</th><th>Familles de supports (à titre illustratif)</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Moins de 3 ans</th><td>Ne pas perdre, rester disponible</td><td>Livrets, comptes à terme, fonds monétaires</td></tr>
+          <tr><th scope="row">3 à 8 ans</th><td>Un équilibre entre stabilité et croissance</td><td>Fonds diversifiés ou obligataires, avec une part limitée d'actions</td></tr>
+          <tr><th scope="row">Plus de 8 ans</th><td>La croissance, en acceptant les creux</td><td>Actions diversifiées, par exemple via des ETF larges</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Ces tranches sont des repères pédagogiques, pas des recommandations personnalisées.</p>
+
+    <h3>2. Diversifier</h3>
+    <p>Diversifier, c'est ne pas dépendre d'un seul pari : plusieurs <strong>classes d'actifs</strong> (actions, obligations, immobilier, liquidités), plusieurs <strong>zones géographiques</strong>, plusieurs <strong>secteurs</strong>, et surtout plusieurs entreprises. Un ETF large sur le monde donne accès à plus d'un millier d'entreprises en un seul achat. Attention : empiler dix placements qui se ressemblent n'est pas diversifier.</p>
+
+    <h3>3. Surveiller les frais</h3>
+    <p>Les frais se prélèvent chaque année, que le marché monte ou baisse, et ils se cumulent. Un seul point de pourcentage change beaucoup de choses sur la durée :</p>
+    <figure class="graph">
+      <svg class="anim-fig" data-anim="frais" viewBox="0 0 420 248" role="img" aria-label="Deux courbes sur 30 ans pour 10 000 euros : 43 219 euros à 5 pour cent par an, 32 434 euros à 4 pour cent, soit un quart de moins" xmlns="http://www.w3.org/2000/svg" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="12"><text x="210" y="20" text-anchor="middle" font-size="12" font-weight="700" fill="#0A1C3B">10 000 € placés 30 ans : l'effet d'un point de frais</text><line x1="52" y1="40" x2="52" y2="186" stroke="#8892A6" stroke-width="1.5"/><line x1="52" y1="186" x2="340" y2="186" stroke="#8892A6" stroke-width="1.5"/><text x="48" y="189.0" text-anchor="end" font-size="9" font-weight="400" fill="#5B6577">0</text><text x="48" y="126.8" text-anchor="end" font-size="9" font-weight="400" fill="#5B6577">20 000 €</text><text x="48" y="64.6" text-anchor="end" font-size="9" font-weight="400" fill="#5B6577">40 000 €</text><text x="52.0" y="200" text-anchor="middle" font-size="9" font-weight="400" fill="#5B6577">0</text><text x="144.0" y="200" text-anchor="middle" font-size="9" font-weight="400" fill="#5B6577">10 ans</text><text x="236.0" y="200" text-anchor="middle" font-size="9" font-weight="400" fill="#5B6577">20 ans</text><text x="328.0" y="200" text-anchor="middle" font-size="9" font-weight="400" fill="#5B6577">30 ans</text><polyline points="52.0,154.9 61.2,153.3 70.4,151.7 79.6,150.0 88.8,148.2 98.0,146.3 107.2,144.3 116.4,142.2 125.6,140.0 134.8,137.7 144.0,135.3 153.2,132.8 162.4,130.1 171.6,127.3 180.8,124.4 190.0,121.3 199.2,118.1 208.4,114.7 217.6,111.1 226.8,107.4 236.0,103.5 245.2,99.3 254.4,95.0 263.6,90.4 272.8,85.7 282.0,80.6 291.2,75.4 300.4,69.8 309.6,64.0 318.8,57.9 328.0,51.5" fill="none" stroke="#C5A059" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><polyline points="52.0,154.9 61.2,153.6 70.4,152.4 79.6,151.0 88.8,149.6 98.0,148.1 107.2,146.6 116.4,145.1 125.6,143.4 134.8,141.7 144.0,139.9 153.2,138.1 162.4,136.2 171.6,134.2 180.8,132.1 190.0,130.0 199.2,127.7 208.4,125.4 217.6,123.0 226.8,120.5 236.0,117.8 245.2,115.1 254.4,112.3 263.6,109.3 272.8,106.3 282.0,103.1 291.2,99.7 300.4,96.3 309.6,92.7 318.8,89.0 328.0,85.1" fill="none" stroke="#102A56" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><line x1="334" y1="51.5" x2="334" y2="85.1" stroke="#B3402E" stroke-width="2"/><text x="341" y="72.3" text-anchor="start" font-size="11" font-weight="700" fill="#B3402E">−25 %</text><text x="341" y="52.5" text-anchor="start" font-size="10" font-weight="700" fill="#8A6D1F">43 219 €</text><text x="341" y="94.1" text-anchor="start" font-size="10" font-weight="700" fill="#102A56">32 434 €</text><line x1="60" y1="222" x2="82" y2="222" stroke="#C5A059" stroke-width="3"/><text x="88" y="225" text-anchor="start" font-size="10" font-weight="400" fill="#0A1C3B">Rendement de 5 % par an</text><line x1="60" y1="237" x2="82" y2="237" stroke="#102A56" stroke-width="3"/><text x="88" y="240" text-anchor="start" font-size="10" font-weight="400" fill="#0A1C3B">4 % par an : 5 % moins 1 point de frais</text></svg>
+      <figcaption>Exemple chiffré : 10 000 € placés pendant 30 ans, à 5 % par an ou à 4 % après un point de frais (rendement constant, hypothèse).</figcaption>
+    </figure>
+    <p>Dans cet exemple (rendement constant de 5 % par an, hypothèse simplificatrice), un point de frais par an prive d'environ <strong>un quart</strong> du capital final au bout de 30 ans, soit près de 10 800 € sur 10 000 € placés. Regarde toujours les frais d'entrée, de gestion et de transaction : ils sont détaillés dans la leçon <a href="frais.html">Les frais</a>.</p>
+
+    <h3>4. Investir régulièrement et garder son sang-froid</h3>
+    <p>Investir une somme fixe chaque mois lisse ton prix d'achat : tu achètes plus de parts quand les prix sont bas, moins quand ils sont hauts, et tu évites de deviner le « bon moment », que personne ne connaît à l'avance. Le plus dur n'est pas de choisir, c'est de tenir pendant un krach : vendre par peur au plus bas transforme une baisse temporaire en perte définitive. Écris ton plan à l'avance (répartition, montant mensuel, rééquilibrage annuel) et relis-le quand les marchés baissent.</p>
+    <p>Enfin, l'<strong>enveloppe</strong> (PEA, assurance-vie, compte-titres, PER) compte autant que le support : elle détermine la fiscalité et la disponibilité de l'argent. Elle se choisit en fonction de ton projet (leçon <a href="fiscalite.html">Placements et enveloppes fiscales</a>).</p>
+    <div class="alerte"><strong>Piège classique :</strong> chercher le placement miracle au lieu de diversifier, ou vendre par peur au plus bas.</div>
+    <div class="retenir">
+      <strong>3 idées à retenir</strong>
+      <ul>
+        <li>Plus l'horizon est long, plus tu peux accepter les baisses ; plus il est court, plus la stabilité compte.</li>
+        <li>Les frais se cumulent : un point de plus par an coûte environ un quart du capital sur 30 ans (exemple).</li>
+        <li>Un plan écrit à l'avance et des versements réguliers aident à tenir pendant les krachs.</li>
+      </ul>
+    </div>
+    <p class="renvoi">Pour approfondir : <a href="frais.html">Les frais</a> · <a href="portefeuille.html">Construire son portefeuille</a> · <a href="portefeuilles-historiques.html">Les portefeuilles historiques</a> · <a href="biais-investisseur.html">Les biais de l'investisseur</a> · <a href="monte-carlo.html">Simulation Monte Carlo</a>.</p>
+    <div class="pager"><a href="#etage2">← Étage 2 : Stabiliser</a><a class="next" href="#etage4">Étage 4 : Libérer et transmettre →</a></div>
+  </article>
+
+  <article class="chapitre" id="etage4">
+    <h2>Étage 4 : Libérer et transmettre</h2>
+    <p class="accroche">« Ma situation me laisse-t-elle le choix de mon temps, et prépare-t-elle la suite ? »</p>
+    <p>Le dernier étage a deux visages. Le premier est la <strong>liberté</strong> : pouvoir choisir son temps, à la retraite ou avant, parce que ton capital et tes revenus couvrent tes dépenses. Le second est la <strong>transmission</strong> : décider de ce qui reste, et à qui. Ces deux sujets demandent des années de préparation, donc on y pense tôt.</p>
+
+    <h3>1. Estimer sa retraite et l'écart à combler</h3>
+    <p>Commence par savoir ce que tu toucheras. Ton relevé de carrière et une estimation de ta pension sont disponibles sur le site officiel info-retraite.fr. Compare cette pension à ce dont tu auras besoin pour vivre : la différence est l'<strong>écart à combler</strong>. Un repère le traduit en capital : l'écart mensuel multiplié par 300.</p>
+    <figure class="graph">
+      <svg class="anim-fig" data-anim="ecart" viewBox="0 0 420 170" role="img" aria-label="Quatre cases : un besoin de 2 500 euros par mois moins une pension de 1 700 euros égale un écart de 800 euros par mois, multiplié par 300 donne un capital visé d'environ 240 000 euros" xmlns="http://www.w3.org/2000/svg" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="12"><defs><marker id="arE" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#C5A059"/></marker></defs><text x="210" y="22" text-anchor="middle" font-size="12" font-weight="700" fill="#0A1C3B">Combien de capital pour combler l'écart de retraite ?</text><rect x="8" y="56" width="82" height="60" rx="8" fill="#102A56"/><text x="49" y="82" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">Besoin</text><text x="49" y="102" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">2 500 €/mois</text><line x1="93" y1="86" x2="109" y2="86" stroke="#C5A059" stroke-width="2.5" marker-end="url(#arE)"/><text x="103" y="49" text-anchor="middle" font-size="9" font-weight="700" fill="#5B6577">moins</text><rect x="112" y="56" width="82" height="60" rx="8" fill="#FFFFFF" stroke="#102A56" stroke-width="2"/><text x="153" y="82" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0A1C3B">Pension</text><text x="153" y="102" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0A1C3B">1 700 €/mois</text><line x1="197" y1="86" x2="213" y2="86" stroke="#C5A059" stroke-width="2.5" marker-end="url(#arE)"/><text x="207" y="49" text-anchor="middle" font-size="9" font-weight="700" fill="#5B6577">égale</text><rect x="216" y="56" width="82" height="60" rx="8" fill="#FFFFFF" stroke="#B3402E" stroke-width="2"/><text x="257" y="82" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0A1C3B">Écart</text><text x="257" y="102" text-anchor="middle" font-size="10.5" font-weight="700" fill="#B3402E">800 €/mois</text><line x1="301" y1="86" x2="317" y2="86" stroke="#C5A059" stroke-width="2.5" marker-end="url(#arE)"/><text x="311" y="49" text-anchor="middle" font-size="9" font-weight="700" fill="#5B6577">× 300</text><rect x="320" y="56" width="82" height="60" rx="8" fill="#C5A059"/><text x="361" y="82" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0A1C3B">Capital visé</text><text x="361" y="102" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0A1C3B">≈ 240 000 €</text><text x="210" y="138" text-anchor="middle" font-size="10" font-weight="700" fill="#0A1C3B">Écart mensuel × 300 = 12 mois × 25 ans de dépenses</text><text x="210" y="153" text-anchor="middle" font-size="9" font-weight="400" fill="#5B6577">(règle des 4 %, un repère discuté, pas une garantie)</text></svg>
+      <figcaption>Exemple : besoin de 2 500 € par mois, pension estimée à 1 700 €, écart de 800 € par mois.</figcaption>
+    </figure>
+    <p>Ce « × 300 » vient de la <strong>règle des 4 %</strong> : on peut retirer chaque année environ 4 % d'un capital bien placé pour financer ses dépenses, soit 25 fois les dépenses annuelles (12 mois × 25 ans = 300). C'est un repère discuté. Il date d'une étude américaine de 1994 (William Bengen), suppose un horizon d'environ 30 ans, et dépend des marchés, de l'inflation et des frais. Beaucoup de professionnels prévoient une marge de sécurité. Prends-le comme un ordre de grandeur, pas comme une promesse.</p>
+
+    <h3>2. Construire des revenus complémentaires</h3>
+    <p>L'écart peut se combler de plusieurs façons : travailler un peu plus longtemps, épargner davantage, ou bâtir du <strong>capital qui produit des revenus</strong> (dividendes, loyers, intérêts). Méfie-toi du mot « passif » : un loyer demande de la gestion et peut rester vacant, un dividende peut baisser. Chaque source a son risque, et mieux vaut en combiner plusieurs.</p>
+
+    <h3>3. Optimiser la fiscalité</h3>
+    <p>Optimiser, c'est choisir la bonne enveloppe et le bon moment, dans le cadre de la loi, et non contourner l'impôt. La même somme n'est pas taxée de la même façon selon qu'elle est dans un PEA, une assurance-vie, un PER ou un compte-titres. Les règles changent souvent : vérifie les taux et les plafonds à jour avant de décider (leçon <a href="fiscalite.html">Placements et enveloppes fiscales</a>).</p>
+
+    <h3>4. Organiser la transmission</h3>
+    <p>Transmettre se prépare avant d'en avoir besoin. En ligne directe, chaque parent peut donner <strong>100 000 € à chaque enfant tous les 15 ans</strong> sans droits de donation. Un parent qui donne à 50, 65 puis 80 ans peut ainsi transmettre 300 000 € par enfant sans droits :</p>
+    <figure class="graph">
+      <svg class="anim-fig" data-anim="donation" viewBox="0 0 420 178" role="img" aria-label="Une frise à trois dates, 50, 65 et 80 ans, avec une donation de 100 000 euros par enfant à chaque date, soit 300 000 euros par parent et par enfant" xmlns="http://www.w3.org/2000/svg" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="12"><text x="210" y="22" text-anchor="middle" font-size="12" font-weight="700" fill="#0A1C3B">Une donation qui se renouvelle tous les 15 ans</text><line x1="40" y1="84" x2="380" y2="84" stroke="#8892A6" stroke-width="3"/><circle cx="90" cy="84" r="9" fill="#C5A059" stroke="#FFFFFF" stroke-width="3"/><circle cx="210" cy="84" r="9" fill="#C5A059" stroke="#FFFFFF" stroke-width="3"/><circle cx="330" cy="84" r="9" fill="#C5A059" stroke="#FFFFFF" stroke-width="3"/><text x="90" y="60" text-anchor="middle" font-size="11" font-weight="700" fill="#0A1C3B">50 ans</text><text x="210" y="60" text-anchor="middle" font-size="11" font-weight="700" fill="#0A1C3B">65 ans</text><text x="330" y="60" text-anchor="middle" font-size="11" font-weight="700" fill="#0A1C3B">80 ans</text><text x="90" y="114" text-anchor="middle" font-size="11" font-weight="700" fill="#0A1C3B">100 000 €</text><text x="90" y="127" text-anchor="middle" font-size="9" font-weight="400" fill="#5B6577">par enfant</text><text x="210" y="114" text-anchor="middle" font-size="11" font-weight="700" fill="#0A1C3B">100 000 €</text><text x="210" y="127" text-anchor="middle" font-size="9" font-weight="400" fill="#5B6577">par enfant</text><text x="330" y="114" text-anchor="middle" font-size="11" font-weight="700" fill="#0A1C3B">100 000 €</text><text x="330" y="127" text-anchor="middle" font-size="9" font-weight="400" fill="#5B6577">par enfant</text><text x="150" y="76" text-anchor="middle" font-size="9" font-weight="400" fill="#5B6577">15 ans</text><text x="270" y="76" text-anchor="middle" font-size="9" font-weight="400" fill="#5B6577">15 ans</text><text x="210" y="152" text-anchor="middle" font-size="10" font-weight="700" fill="#0A1C3B">3 donations espacées de 15 ans : 300 000 € par parent</text><text x="210" y="166" text-anchor="middle" font-size="9" font-weight="400" fill="#5B6577">et par enfant, sans droits (abattement en vigueur fin 2026)</text></svg>
+      <figcaption>Illustration : trois donations espacées de 15 ans, à 100 000 € par enfant chacune.</figcaption>
+    </figure>
+    <p>L'<strong>assurance-vie</strong> suit d'autres règles : pour les primes versées avant 70 ans, chaque bénéficiaire désigné profite d'un abattement de 152 500 € au décès, d'où l'importance d'une <strong>clause bénéficiaire</strong> à jour. Ces montants sont ceux en vigueur fin 2026. Ils font l'objet de propositions de réforme, donc vérifie-les avant d'agir. Un notaire ou un conseiller en gestion de patrimoine peut valider ta situation personnelle.</p>
+    <div class="alerte"><strong>Piège classique :</strong> attendre le dernier moment. La retraite et la transmission se préparent des années à l'avance, et certains avantages se renouvellent avec le temps, comme l'abattement de donation tous les 15 ans.</div>
+    <div class="retenir">
+      <strong>3 idées à retenir</strong>
+      <ul>
+        <li>Estime ta pension et l'écart à combler : écart mensuel × 300 donne un ordre de grandeur du capital (règle des 4 %).</li>
+        <li>Optimiser la fiscalité, c'est bien choisir l'enveloppe, dans le cadre de la loi.</li>
+        <li>La transmission se prépare tôt : l'abattement de donation se renouvelle tous les 15 ans.</li>
+      </ul>
+    </div>
+    <p class="renvoi">Pour approfondir : <a href="retraite.html">Préparer sa retraite</a> · <a href="fiscalite.html">Placements et enveloppes fiscales</a> · <a href="transmission.html">Transmission et dons</a>.</p>
+    <div class="pager"><a href="#etage3">← Étage 3 : Faire croître</a><a class="next" href="#test">Où en es-tu ? →</a></div>
+  </article>
+
+  <article class="chapitre" id="test">
+    <h2>Où en es-tu ?</h2>
     <p>Coche ce qui est déjà vrai pour toi. Rien n'est enregistré en dehors de ton navigateur.</p>
     <div class="chk" id="chk"></div>
     <div class="verdict" id="verdict"></div>
@@ -110,6 +298,29 @@
         <li>Chaque étage prépare le suivant : la réserve de précaution rend l'investissement supportable.</li>
         <li>La pyramide fixe des priorités, elle ne se suit pas à la lettre.</li>
         <li>Les étages 3 et 4 reposent sur la durée : plus tôt tu t'y mets, plus c'est simple.</li>
+      </ul>
+    </div>
+
+    <h3>Le jargon traduit</h3>
+    <dl class="glossaire">
+      <dt>Réserve de précaution</dt><dd>L'argent mis de côté, disponible et sans risque, pour traverser un imprévu sans s'endetter.</dd>
+      <dt>Dette chère</dt><dd>Un crédit au taux élevé (découvert, crédit renouvelable, crédit à la consommation) dont les intérêts dépassent ce que rapporte un placement sûr.</dd>
+      <dt>Taux d'effort</dt><dd>La part des revenus consacrée aux mensualités d'un crédit, assurance comprise.</dd>
+      <dt>Prévoyance</dt><dd>L'ensemble des garanties qui compensent une perte de revenus en cas d'incapacité, d'invalidité ou de décès.</dd>
+      <dt>Horizon de placement</dt><dd>La durée pendant laquelle on peut laisser l'argent investi avant d'en avoir besoin.</dd>
+      <dt>Diversification</dt><dd>Répartir son argent sur plusieurs actifs, zones et entreprises pour ne pas dépendre d'un seul pari.</dd>
+      <dt>Rééquilibrage</dt><dd>Revenir à la répartition prévue quand les marchés l'ont fait dériver, par exemple une fois par an.</dd>
+      <dt>Règle des 4 %</dt><dd>Le repère selon lequel on peut retirer environ 4 % d'un capital par an pour vivre, soit 25 fois ses dépenses annuelles.</dd>
+      <dt>Clause bénéficiaire</dt><dd>La disposition d'une assurance-vie qui désigne qui recevra le capital au décès.</dd>
+      <dt>Abattement</dt><dd>Une part de la valeur transmise qui n'est pas taxée (par exemple 100 000 € par parent et par enfant pour une donation).</dd>
+    </dl>
+
+    <div class="alerte"><strong>Chiffres et sources.</strong> Les exemples chiffrés (dette à 18 %, rendement de 5 %, projet de 12 000 €, écart de 800 €) sont des hypothèses pédagogiques. Les règles et les taux sont ceux en vigueur fin 2026 ; ils évoluent.
+      <ul>
+        <li><strong>Épargne réglementée</strong> : Livret A et LDDS à 1,7 % depuis le 1er août 2026, LEP à 2,5 % ; plafonds de 22 950 €, 12 000 € et 10 000 €. Sources : <a href="https://www.service-public.gouv.fr/particuliers/actualites/A15818" target="_blank" rel="noopener">Service-public.gouv.fr</a> et <a href="https://www.banque-france.fr/system/files/2026-07/ER2025_A4_Cadre-juridique.pdf" target="_blank" rel="noopener">Banque de France, cadre juridique de l'épargne réglementée</a>.</li>
+        <li><strong>Crédit immobilier</strong> : taux d'effort maximal de 35 % et durée de 25 ans (27 ans dans certains cas), avec une marge de dérogation pour les banques. Sources : <a href="https://acpr.banque-france.fr/system/files/2026-07/202607_AS183_Financement_habitat_2025.pdf" target="_blank" rel="noopener">ACPR, financement de l'habitat</a> et <a href="https://cafpi.fr/credit-immobilier/actualites/hcsf-2026-pas-d-assouplissement-des-regles-du-credit-immobilier-ce-que-cela-change-pour-votre-projet" target="_blank" rel="noopener">Cafpi, règles HCSF 2026</a>.</li>
+        <li><strong>Règle des 4 %</strong> : William P. Bengen, « Determining Withdrawal Rates Using Historical Data », <em>Journal of Financial Planning</em>, 1994.</li>
+        <li><strong>Donation et assurance-vie</strong> : abattement de 100 000 € par parent et par enfant tous les 15 ans ; 152 500 € par bénéficiaire pour les primes versées avant 70 ans. Source : <a href="https://www.lafinancepourtous.com//IMG/pdf/Donation_Succession.pdf" target="_blank" rel="noopener">La finance pour tous, donation et succession</a>.</li>
       </ul>
     </div>
 
@@ -128,15 +339,71 @@
       <button>Parce que c'est interdit</button>
       <div class="fb" aria-live="polite"></div>
     </div>
+    <div class="q" data-good="1">
+      <p>3. Tu as une dette à 18 % et 1 000 € disponibles. Qu'est-ce qui améliore le plus ta situation, sans risque ?</p>
+      <button>Placer les 1 000 € sur un livret à 1,7 %</button>
+      <button>Rembourser 1 000 € de la dette</button>
+      <button>Acheter des actions</button>
+      <div class="fb" aria-live="polite"></div>
+    </div>
+    <div class="q" data-good="0">
+      <p>4. Où place-t-on de préférence une réserve de précaution ?</p>
+      <button>Sur un support disponible et sans risque, comme un livret réglementé</button>
+      <button>Sur des actions, pour qu'elle rapporte davantage</button>
+      <button>Sur un support bloqué dix ans</button>
+      <div class="fb" aria-live="polite"></div>
+    </div>
+    <div class="q" data-good="1">
+      <p>5. Avec 3 000 € de revenus par mois, quelle est la mensualité maximale d'un crédit immobilier selon la règle des 35 % ?</p>
+      <button>600 €</button>
+      <button>1 050 €</button>
+      <button>1 500 €</button>
+      <div class="fb" aria-live="polite"></div>
+    </div>
+    <div class="q" data-good="1">
+      <p>6. Un projet de 12 000 € à réunir en 24 mois demande quel effort mensuel ?</p>
+      <button>300 €</button>
+      <button>500 €</button>
+      <button>1 000 €</button>
+      <div class="fb" aria-live="polite"></div>
+    </div>
+    <div class="q" data-good="0">
+      <p>7. Pourquoi un point de frais par an pèse-t-il lourd sur 30 ans ?</p>
+      <button>Parce qu'il se prélève chaque année et se cumule sur un capital qui grandit</button>
+      <button>Parce que les frais ne se paient qu'à la sortie</button>
+      <button>Parce qu'il n'a aucun effet sur le long terme</button>
+      <div class="fb" aria-live="polite"></div>
+    </div>
+    <div class="q" data-good="1">
+      <p>8. Pendant un krach, que fait l'investisseur qui a un plan écrit et une réserve ?</p>
+      <button>Il vend tout pour limiter la baisse</button>
+      <button>Il s'en tient à son plan, sans vendre par peur</button>
+      <button>Il n'achète que ce qui monte</button>
+      <div class="fb" aria-live="polite"></div>
+    </div>
+    <div class="q" data-good="1">
+      <p>9. Écart de retraite de 800 € par mois : quel capital selon la règle des 4 % ?</p>
+      <button>Environ 96 000 €</button>
+      <button>Environ 240 000 €</button>
+      <button>Environ 960 000 €</button>
+      <div class="fb" aria-live="polite"></div>
+    </div>
+    <div class="q" data-good="1">
+      <p>10. Combien un parent peut-il donner à chaque enfant, tous les 15 ans, sans droits de donation (abattement en ligne directe) ?</p>
+      <button>10 000 €</button>
+      <button>100 000 €</button>
+      <button>300 000 €</button>
+      <div class="fb" aria-live="polite"></div>
+    </div>
     <div class="q" data-good="2">
-      <p>3. La pyramide de Maslow s'applique-t-elle à la lettre à la finance ?</p>
+      <p>11. La pyramide de Maslow s'applique-t-elle à la lettre à la finance ?</p>
       <button>Oui, on ne peut jamais avancer sur deux étages à la fois</button>
       <button>Non, elle ne sert à rien</button>
       <button>Non, c'est une grille de lecture : on peut avancer sur deux étages, mais certaines bases restent prioritaires</button>
       <div class="fb" aria-live="polite"></div>
     </div>
     <div class="q" data-good="1">
-      <p>4. Qu'ont en commun les étages 3 et 4 ?</p>
+      <p>12. Qu'ont en commun les étages 3 et 4 ?</p>
       <button>Ils ne concernent que les patrimoines élevés</button>
       <button>Ils se préparent avant tout par la régularité et le temps</button>
       <button>Ils excluent la fiscalité</button>
@@ -146,18 +413,24 @@
       <ol>
         <li>Le premier étage met de l'argent de côté pour les imprévus. Sans lui, un placement risque d'être vendu au mauvais moment.</li>
         <li>Le risque vient de la contrainte de vendre, pas du placement en soi.</li>
+        <li>Rembourser une dette à 18 % économise 180 € d'intérêts par an pour 1 000 €, contre 17 € gagnés sur un livret à 1,7 %.</li>
+        <li>La réserve doit rester disponible et sans risque : un livret réglementé convient, pas des actions ni un support bloqué.</li>
+        <li>35 % de 3 000 € = 1 050 € par mois, assurance comprise.</li>
+        <li>12 000 € ÷ 24 mois = 500 € par mois.</li>
+        <li>Le point de frais s'applique chaque année sur un capital qui grandit : sur 30 ans, il coûte environ un quart du capital final dans l'exemple.</li>
+        <li>Le plan écrit et la réserve évitent de vendre par peur au plus bas, ce qui transformerait une baisse temporaire en perte définitive.</li>
+        <li>800 € × 12 mois = 9 600 € par an ; 9 600 € ÷ 4 % = 240 000 € (ou 800 € × 300).</li>
+        <li>L'abattement en ligne directe est de 100 000 € par parent et par enfant, et se renouvelle tous les 15 ans.</li>
         <li>C'est un repère pour fixer des priorités, pas une loi stricte.</li>
         <li>Investir, préparer sa retraite et transmettre reposent sur la durée : plus on s'y prend tôt, plus c'est simple.</li>
       </ol>
     </details>
 
-    <div class="pager">
-      <a href="suivi-budget.html">← Suivi de budget</a>
-      <a class="next" href="frais.html">Les frais →</a>
-    </div>
+    <div class="pager"><a href="#etage4">← Étage 4 : Libérer et transmettre</a><a class="next" href="frais.html">Les frais →</a></div>
   </article>
 
 </main>
+
 
 <footer>
   <p>&copy; 2026 EikoFinance. Tous droits réservés.</p>
@@ -167,22 +440,22 @@
 <script>
 (function(){
   var F=[
-    {t:'1. Sécuriser',q:'Puis-je encaisser un imprévu sans m\u2019endetter ?',
+    {t:'1. Sécuriser',ch:'#etage1',q:'Puis-je encaisser un imprévu sans m\u2019endetter ?',
      li:['Connaître ses revenus et ses dépenses du mois, ligne par ligne','Rembourser les dettes chères : crédit à la consommation, découvert, crédit renouvelable','Constituer une réserve de précaution, souvent évaluée à plusieurs mois de dépenses','Avoir les assurances de base : habitation, responsabilité civile, santé complémentaire'],
      pit:'Investir avant d\u2019avoir une réserve : au premier imprévu, il faut vendre, parfois en pleine baisse.',
      go:[['Budget et épargne de précaution','budget-epargne.html'],['Suivi de budget','suivi-budget.html']],
      c:['Je connais mes revenus et mes dépenses du mois','Je n\u2019ai pas de dette chère en cours','J\u2019ai une réserve de plusieurs mois de dépenses','Mes assurances de base sont en place']},
-    {t:'2. Stabiliser',q:'Mon quotidien et mes proches sont-ils à l\u2019abri ?',
+    {t:'2. Stabiliser',ch:'#etage2',q:'Mon quotidien et mes proches sont-ils à l\u2019abri ?',
      li:['Un logement dont le coût reste supportable, même si les revenus baissent','Une épargne régulière, mise de côté dès l\u2019arrivée du salaire','Des projets datés et chiffrés (voiture, travaux, études des enfants)','La protection de la famille : prévoyance, bénéficiaires désignés'],
      pit:'Un projet sans date ni montant reste un vœu : il n\u2019entre jamais dans le budget.',
      go:[['L\u2019immobilier','immobilier.html'],['Intérêts composés','interets-composes.html']],
      c:['Mon logement reste supportable si mes revenus baissent','J\u2019épargne chaque mois, de façon automatique','Mes projets sont datés et chiffrés','Mes proches sont protégés si j\u2019ai un imprévu']},
-    {t:'3. Faire croître',q:'Mon argent travaille-t-il pour moi, à un risque que je supporte ?',
+    {t:'3. Faire croître',ch:'#etage3',q:'Mon argent travaille-t-il pour moi, à un risque que je supporte ?',
      li:['Choisir une répartition adaptée à son horizon et à sa tolérance aux baisses','Diversifier : plusieurs classes d\u2019actifs, plusieurs zones, plusieurs entreprises','Surveiller les frais, qui rongent le rendement année après année','Investir régulièrement et garder son sang-froid dans les krachs'],
      pit:'Chercher le placement miracle au lieu de diversifier, ou vendre par peur au plus bas.',
      go:[['Les frais','frais.html'],['Construire son portefeuille','portefeuille.html'],['Les portefeuilles historiques','portefeuilles-historiques.html'],['Les biais de l\u2019investisseur','biais-investisseur.html'],['Simulation Monte Carlo','monte-carlo.html']],
      c:['Je sais ce que je possède et dans quelle enveloppe','Je connais les frais de mes placements','Mon portefeuille est diversifié selon mon horizon','J\u2019investis régulièrement, même quand les marchés baissent']},
-    {t:'4. Libérer et transmettre',q:'Ma situation me donne-t-elle le choix de mon temps, et prépare-t-elle la suite ?',
+    {t:'4. Libérer et transmettre',ch:'#etage4',q:'Ma situation me donne-t-elle le choix de mon temps, et prépare-t-elle la suite ?',
      li:['Estimer sa retraite et l\u2019écart à combler','Construire des revenus complémentaires, du capital qui produit des revenus','Optimiser la fiscalité de ses placements','Organiser la transmission : donations, succession, clause bénéficiaire'],
      pit:'Attendre le dernier moment : la transmission et la retraite se préparent des années à l\u2019avance.',
      go:[['Préparer sa retraite','retraite.html'],['Placements et enveloppes fiscales','fiscalite.html'],['Transmission et dons','transmission.html']],
@@ -191,7 +464,8 @@
   var det=document.getElementById('detail'),btns=document.querySelectorAll('.pyr button');
   function show(i){
     var f=F[i];
-    det.innerHTML='<h3>'+f.t+'</h3><p class="qq">'+f.q+'</p><ul>'+f.li.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul><div class="pit"><b>Piège classique.</b> '+f.pit+'</div><div class="go">'+f.go.map(function(g){return '<a href="'+g[1]+'">'+g[0]+'</a>';}).join('')+'</div>';
+    det.innerHTML='<h3>'+f.t+'</h3><p class="qq">'+f.q+'</p><ul>'+f.li.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul><div class="pit"><b>Piège classique.</b> '+f.pit+'</div><div class="go"><a class="chap" href="'+f.ch+'">Lire le chapitre</a>'+f.go.map(function(g){return '<a href="'+g[1]+'">'+g[0]+'</a>';}).join('')+'</div>';
+    det.classList.remove('swap');void det.offsetWidth;det.classList.add('swap');
     btns.forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-f')==String(i)?'true':'false');});
   }
   btns.forEach(function(b){b.addEventListener('click',function(){show(+b.getAttribute('data-f'));});});
@@ -223,7 +497,10 @@
     if(next<0)v.innerHTML='<strong>Les quatre étages sont solides.</strong> Il reste à entretenir : revoir sa situation une fois par an, et ajuster quand la vie change.';
     else v.innerHTML='<strong>Ton prochain étage : '+F[next].t+'.</strong> C\u2019est là qu\u2019un effort aura le plus d\u2019effet. Les leçons associées sont indiquées dans le détail de l\u2019étage, plus haut.';
   }
-  update();
+  var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if('IntersectionObserver' in window&&!reduced){
+    new IntersectionObserver(function(en,ob){if(en[0].isIntersecting){update();ob.disconnect();}},{threshold:.2}).observe(box);
+  }else{update();}
 })();
 </script>
 </body>
