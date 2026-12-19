@@ -144,6 +144,23 @@
         d: [0.7, 0.75, 1.1, 1.15, 1.5, 1.55, 2.4, 2.45, 2.8, 2.85, 3.2, 3.25] },
       { s: ':scope > rect:nth-child(n+22), :scope > text:nth-child(n+22)', fx: 'fx-fade', d: [3.5, 3.55, 3.6, 3.65, 3.7, 3.75] }
     ],
+    /* 44. Frais : la valeur finale de 10 000 € selon les frais, une barre après l'autre (page « Les frais ») */
+    fraisbarres: [
+      { s: N('text', [1]), fx: 'fx-fade', d: [0] },
+      { s: N('text', [2, 5, 9, 13, 17]), fx: 'fx-pop', d: [0.3, 1.2, 2.1, 3.0, 3.9] },
+      { s: N('rect', [3, 6, 10, 14, 18]), fx: 'fx-grow', d: [0.4, 1.3, 2.2, 3.1, 4.0], v: { du: ['0.8s'] } },
+      { s: N('text', [4, 7, 11, 15, 19]), fx: 'fx-pop', d: [1.15, 2.05, 2.95, 3.85, 4.75] },
+      { s: N('text', [8, 12, 16, 20]), fx: 'fx-pop', d: [2.15, 3.05, 3.95, 4.85] },
+      { s: N('text', [21]), fx: 'fx-fade', d: [5.4] }
+    ],
+    /* 45. Frais : 221 € par mois, deux contrats ; les courbes partent du même point et s'écartent */
+    fraiscas: [
+      { s: N('text', [20]), fx: 'fx-fade', d: [0] },
+      { s: ':scope > line:nth-child(-n+8), :scope > text:nth-child(-n+8)', fx: 'fx-fade', d: [0.1, 0.1, 0.15, 0.15, 0.2, 0.2, 0.25, 0.25] },
+      { s: ':scope > text:nth-child(n+9):nth-child(-n+13)', fx: 'fx-fade', d: [0.3, 0.32, 0.34, 0.36, 0.4] },
+      { s: ':scope > line:nth-child(16), :scope > text:nth-child(17), :scope > line:nth-child(18), :scope > text:nth-child(19)', fx: 'fx-fade', d: [0.45, 0.5, 0.55, 0.6] },
+      { s: ':scope > polyline', fx: 'fx-trace', d: [0.7, 0.7], v: { du: ['3s'] } }
+    ],
     /* 32. Analyse graphique : anatomie des deux bougies */
     bougies: [
       { s: N('line', [1]), fx: 'fx-draw', d: [0.2] },
