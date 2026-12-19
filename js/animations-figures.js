@@ -47,6 +47,87 @@
       { s: G + '3) > rect', fx: 'fx-bar', d: [3.0, 3.0, 3.0], v: { s0: [1, 1.5, 3] } },
       { s: G + '5) > text:nth-child(n+3)', fx: 'fx-fade', d: [3.2, 4.7] }
     ],
+    /* >>> pyramide */
+    /* 43. Pyramide financière : les étages se construisent de la base vers le sommet (page « La pyramide financière ») */
+    pyramide: [
+      { s: ':scope > button:nth-child(4)', fx: 'fx-rise', d: [0.1] },
+      { s: ':scope > button:nth-child(3)', fx: 'fx-rise', d: [0.5] },
+      { s: ':scope > button:nth-child(2)', fx: 'fx-rise', d: [0.9] },
+      { s: ':scope > button:nth-child(1)', fx: 'fx-rise', d: [1.3] }
+    ],
+    /* Budget : réserve de précaution, de 3 à 12 mois de dépenses essentielles (étage 1) */
+    reserve: [
+      { s: ':scope > text:nth-child(1)', fx: 'fx-fade', d: [0] },
+      { s: ':scope > text:nth-child(2)', fx: 'fx-fade', d: [0.1] },
+      { s: ':scope > text:nth-child(3), :scope > text:nth-child(4)', fx: 'fx-pop', d: [0.3, 0.35] },
+      { s: ':scope > rect:nth-child(5)', fx: 'fx-grow', d: [0.4], v: { du: ['0.7s'] } },
+      { s: ':scope > text:nth-child(6)', fx: 'fx-pop', d: [0.9] },
+      { s: ':scope > text:nth-child(7), :scope > text:nth-child(8)', fx: 'fx-pop', d: [1.1, 1.15] },
+      { s: ':scope > rect:nth-child(9)', fx: 'fx-grow', d: [1.2], v: { du: ['0.7s'] } },
+      { s: ':scope > text:nth-child(10)', fx: 'fx-pop', d: [1.7] },
+      { s: ':scope > text:nth-child(11), :scope > text:nth-child(12)', fx: 'fx-pop', d: [1.9, 1.95] },
+      { s: ':scope > rect:nth-child(13)', fx: 'fx-grow', d: [2.0], v: { du: ['1.0s'] } },
+      { s: ':scope > text:nth-child(14)', fx: 'fx-pop', d: [2.8] },
+      { s: ':scope > text:nth-child(15)', fx: 'fx-fade', d: [3.4] }
+    ],
+    /* Budget : ce que coûte une dette chère et ce que rapporte un livret, pour 1 000 € (étage 1) */
+    dette: [
+      { s: ':scope > text:nth-child(1)', fx: 'fx-fade', d: [0] },
+      { s: ':scope > text:nth-child(2), :scope > text:nth-child(3)', fx: 'fx-pop', d: [0.3, 0.35] },
+      { s: ':scope > rect:nth-child(4)', fx: 'fx-grow', d: [0.5], v: { du: ['1.0s'] } },
+      { s: ':scope > text:nth-child(5)', fx: 'fx-pop', d: [1.4] },
+      { s: ':scope > text:nth-child(6), :scope > text:nth-child(7)', fx: 'fx-pop', d: [1.9, 1.95] },
+      { s: ':scope > rect:nth-child(8)', fx: 'fx-grow', d: [2.1], v: { du: ['0.3s'] } },
+      { s: ':scope > text:nth-child(9)', fx: 'fx-pop', d: [2.5] },
+      { s: ':scope > text:nth-child(10), :scope > text:nth-child(11)', fx: 'fx-fade', d: [3.1, 3.2] }
+    ],
+    /* Budget : un projet daté et chiffré, 12 000 € en 24 mois (étage 2) */
+    projet: [
+      { s: ':scope > text:nth-child(1)', fx: 'fx-fade', d: [0] },
+      { s: ':scope > line:nth-child(28)', fx: 'fx-fade', d: [0.1] },
+      { s: ':scope > line:nth-child(2)', fx: 'fx-fade', d: [0.2] },
+      { s: ':scope > text:nth-child(3)', fx: 'fx-fade', d: [0.3] },
+      { s: ':scope > text:nth-child(29), :scope > text:nth-child(30), :scope > text:nth-child(31)', fx: 'fx-fade', d: [0.4, 0.5, 0.6] },
+      { s: ':scope > rect:nth-child(4), :scope > rect:nth-child(5), :scope > rect:nth-child(6), :scope > rect:nth-child(7), :scope > rect:nth-child(8), :scope > rect:nth-child(9), :scope > rect:nth-child(10), :scope > rect:nth-child(11), :scope > rect:nth-child(12), :scope > rect:nth-child(13), :scope > rect:nth-child(14), :scope > rect:nth-child(15), :scope > rect:nth-child(16), :scope > rect:nth-child(17), :scope > rect:nth-child(18), :scope > rect:nth-child(19), :scope > rect:nth-child(20), :scope > rect:nth-child(21), :scope > rect:nth-child(22), :scope > rect:nth-child(23), :scope > rect:nth-child(24), :scope > rect:nth-child(25), :scope > rect:nth-child(26), :scope > rect:nth-child(27)', fx: 'fx-rise', d: { from: 0.6, step: 0.08 } },
+      { s: ':scope > text:nth-child(32)', fx: 'fx-pop', d: [3.5] }
+    ],
+    /* Frais : 10 000 € placés 30 ans, l'effet d'un point de frais par an (étage 3) */
+    frais: [
+      { s: ':scope > text:nth-child(1)', fx: 'fx-fade', d: [0] },
+      { s: ':scope > line:nth-child(2), :scope > line:nth-child(3)', fx: 'fx-fade', d: [0.1, 0.15] },
+      { s: ':scope > text:nth-child(4), :scope > text:nth-child(5), :scope > text:nth-child(6), :scope > text:nth-child(7), :scope > text:nth-child(8), :scope > text:nth-child(9), :scope > text:nth-child(10)', fx: 'fx-fade', d: [0.2, 0.22, 0.24, 0.26, 0.28, 0.3, 0.32] },
+      { s: ':scope > line:nth-child(17), :scope > text:nth-child(18), :scope > line:nth-child(19), :scope > text:nth-child(20)', fx: 'fx-fade', d: [0.35, 0.4, 0.45, 0.5] },
+      { s: ':scope > polyline:nth-child(11), :scope > polyline:nth-child(12)', fx: 'fx-trace', d: [0.7, 1.0], v: { du: ['2.4s'] } },
+      { s: ':scope > text:nth-child(15), :scope > text:nth-child(16)', fx: 'fx-pop', d: [3.3, 3.4] },
+      { s: ':scope > line:nth-child(13)', fx: 'fx-draw', d: [3.7] },
+      { s: ':scope > text:nth-child(14)', fx: 'fx-pop', d: [4.0] }
+    ],
+    /* Retraite : de l'écart mensuel au capital visé, règle des 4 % (étage 4) */
+    ecart: [
+      { s: ':scope > text:nth-child(2)', fx: 'fx-fade', d: [0] },
+      { s: ':scope > rect:nth-child(3), :scope > text:nth-child(4), :scope > text:nth-child(5)', fx: 'fx-pop', d: [0.2, 0.25, 0.3] },
+      { s: ':scope > line:nth-child(6)', fx: 'fx-draw', d: [0.8] },
+      { s: ':scope > text:nth-child(7)', fx: 'fx-fade', d: [0.95] },
+      { s: ':scope > rect:nth-child(8), :scope > text:nth-child(9), :scope > text:nth-child(10)', fx: 'fx-pop', d: [1.2, 1.25, 1.3] },
+      { s: ':scope > line:nth-child(11)', fx: 'fx-draw', d: [1.8] },
+      { s: ':scope > text:nth-child(12)', fx: 'fx-fade', d: [1.95] },
+      { s: ':scope > rect:nth-child(13), :scope > text:nth-child(14), :scope > text:nth-child(15)', fx: 'fx-pop', d: [2.2, 2.25, 2.3] },
+      { s: ':scope > line:nth-child(16)', fx: 'fx-draw', d: [2.8] },
+      { s: ':scope > text:nth-child(17)', fx: 'fx-fade', d: [2.95] },
+      { s: ':scope > rect:nth-child(18), :scope > text:nth-child(19), :scope > text:nth-child(20)', fx: 'fx-pop', d: [3.2, 3.25, 3.3] },
+      { s: ':scope > text:nth-child(21), :scope > text:nth-child(22)', fx: 'fx-fade', d: [3.9, 4.0] }
+    ],
+    /* Transmission : une donation qui se renouvelle tous les 15 ans (étage 4) */
+    donation: [
+      { s: ':scope > text:nth-child(1)', fx: 'fx-fade', d: [0] },
+      { s: ':scope > line:nth-child(2)', fx: 'fx-line', d: [0.2] },
+      { s: ':scope > circle:nth-child(3), :scope > circle:nth-child(4), :scope > circle:nth-child(5)', fx: 'fx-pop', d: [0.5, 1.1, 1.7] },
+      { s: ':scope > text:nth-child(6), :scope > text:nth-child(7), :scope > text:nth-child(8)', fx: 'fx-pop', d: [0.55, 1.15, 1.75] },
+      { s: ':scope > text:nth-child(9), :scope > text:nth-child(10), :scope > text:nth-child(11), :scope > text:nth-child(12), :scope > text:nth-child(13), :scope > text:nth-child(14)', fx: 'fx-pop', d: [0.7, 0.75, 1.3, 1.35, 1.9, 1.95] },
+      { s: ':scope > text:nth-child(15), :scope > text:nth-child(16)', fx: 'fx-fade', d: [0.9, 1.5] },
+      { s: ':scope > text:nth-child(17), :scope > text:nth-child(18)', fx: 'fx-fade', d: [2.6, 2.7] }
+    ],
+    /* <<< pyramide */
     /* 41. Budget : l'escalier en quatre marches (budget, dettes chères, réserve, investir) */
     etapes: [
       { s: N('rect', [1, 4, 7, 10]), fx: 'fx-rise', d: [0.2, 1.0, 1.8, 2.6] },
